@@ -186,6 +186,7 @@ extension CodeGen {
             }
             dependencyConfigs[moduleName] = try ProjectConfig.readFromFile(basePath: dependencyPath)
         }
+        packageInfo = try packageInfo.resolvingRegistryDependencies()
 
         if wasm {
             platforms.append(.wasm)
@@ -301,6 +302,7 @@ extension CodeGen {
             fragment.outputBlock(#"enum Dependency: Codable {"#) {
                 fragment.output(#"case local(path: String)"#)
                 fragment.output(#"case remote(url: String, _ refSpec: RefSpec)"#)
+                fragment.output(#"case registry(id: String, lowerBound: String, upperBound: String)"#)
                 fragment.outputBlock(#"enum RefSpec: Codable {"#) {
                     fragment.output(#"case branch(name: String)"#)
                     fragment.output(#"case revision(name: String)"#)
@@ -327,6 +329,9 @@ extension CodeGen {
                         fragment.dedentedOutput(#"case let .remote(url, .range(lowerBound, upperBound)):"#)
                         fragment.output(#"if bindings { fatalError("not supported") }"#)
                         fragment.output(#"return .package(url: url, Version(lowerBound)!..<Version(upperBound)!)"#)
+                        fragment.dedentedOutput(#"case let .registry(id, lowerBound, upperBound):"#)
+                        fragment.output(#"if bindings { fatalError("not supported") }"#)
+                        fragment.output(#"return .package(id: id, Version(lowerBound)!..<Version(upperBound)!)"#)
                     }
                 }
             }
