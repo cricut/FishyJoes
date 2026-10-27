@@ -81,6 +81,42 @@ public struct FileTemplater {
             "GRADLE_OPTS": "-Dorg.gradle.daemon=false",
         ]
 
+        // MARK: Package in a subdirectory of a repository publishing several packages
+        // The templates prefix paths with __PACKAGE_DIR__ and tags with __TAG_PREFIX__. The other placeholders add whole
+        // lines or conditions at the end of a template line. All of them are empty for a package at the repository root,
+        // whose workflows are the same as before packages in a subdirectory were supported.
+        replacements["__PACKAGE_DIR__"] = config.packagePath.map { "\($0)/" } ?? ""
+        replacements["__TAG_PREFIX__"] = config.tagPrefix
+        if let packagePath = config.packagePath {
+            let watchedPaths = [packagePath] + config.requiredModules.compactMap { module in
+                swiftPackage?.dependencyMap[module].flatMap { try? ProjectConfig.readFromFile(basePath: $0.localPath).packagePath }
+            }
+            // The workflows at the repository root keep their names, other workflows may refer to them.
+            replacements["__WORKFLOW_NAME_PREFIX__"] = "\(config.module) "
+            replacements["__PULL_REQUEST_PATHS_FILTER__"] = "\n    paths:" + watchedPaths.map { "\n      - '\($0)/**'" }.joined()
+            replacements["__PACKAGE_DEFAULTS__"] = "\n\ndefaults:\n  run:\n    working-directory: \(packagePath)"
+            // The package's directory, the default working directory, doesn't exist before checkout.
+            replacements["__WORKING_DIRECTORY_BEFORE_CHECKOUT__"] = "\n        working-directory: .  # The package's directory doesn't exist before checkout."
+            // Artifacts are downloaded relative to the repository root, not the default working directory.
+            replacements["__DOWNLOAD_ARTIFACTS_PATH__"] = "\n        with:\n          path: \(packagePath)"
+        } else {
+            replacements["__WORKFLOW_NAME_PREFIX__"] = ""
+            replacements["__PULL_REQUEST_PATHS_FILTER__"] = ""
+            replacements["__PACKAGE_DEFAULTS__"] = ""
+            replacements["__WORKING_DIRECTORY_BEFORE_CHECKOUT__"] = ""
+            replacements["__DOWNLOAD_ARTIFACTS_PATH__"] = ""
+        }
+        if config.tagPrefix.isEmpty {
+            replacements["__STRIP_TAG_PREFIX__"] = ""
+            replacements["__RELEASE_TAG_PREFIX_SHELL_CONDITION__"] = ""
+            replacements["__RELEASE_TAG_PREFIX_CONDITION__"] = ""
+        } else {
+            // Only the package's own releases, tagged <tagPrefix><version>, publish it.
+            replacements["__STRIP_TAG_PREFIX__"] = "\n          VERSION=${VERSION#\(config.tagPrefix)}"
+            replacements["__RELEASE_TAG_PREFIX_SHELL_CONDITION__"] = " && \"$RELEASE_TAG\" == \(config.tagPrefix)*"
+            replacements["__RELEASE_TAG_PREFIX_CONDITION__"] = " && startsWith(github.event.release.tag_name, '\(config.tagPrefix)')"
+        }
+
         if let token = config.ciDependencyAuth?.token {
             credentialToken = token
             ciEnv["GITHUB_TOKEN"] = token
@@ -106,14 +142,12 @@ public struct FileTemplater {
 
         if let ciPreCheckoutHook = config.ciPreCheckoutHook {
             let preCheckoutHookLines = ciPreCheckoutHook.split(separator: "\n").map(String.init)
-            credentialStepLines.append(
-                contentsOf: [
-                    "- name: Pre-checkout hook",
-                    "  shell: bash",
-                    "  run: |" + join(lines: preCheckoutHookLines, indent: 10),
-                    "",
-                ]
-            )
+            credentialStepLines.append(contentsOf: ["- name: Pre-checkout hook", "  shell: bash"])
+            if config.packagePath != nil {
+                // The package's directory, the default working directory of its workflows, doesn't exist before checkout.
+                credentialStepLines.append("  working-directory: .")
+            }
+            credentialStepLines.append(contentsOf: ["  run: |" + join(lines: preCheckoutHookLines, indent: 10), ""])
         }
 
         credentialStepLines.append(

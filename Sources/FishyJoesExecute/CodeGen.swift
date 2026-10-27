@@ -504,15 +504,27 @@ extension CodeGen {
                 includeFilesNotMarkedAsGenerated: false
             )
             try packageInit.installTemplate()
-            try cmd("mkdir", "-p", ".github/workflows").run()
-            for workflow in try FileManager.default.contentsOfDirectory(atPath: ".github/workflows") {
-                if workflow.hasPrefix("GENERATED-") {
-                    try cmd("rm", ".github/workflows/\(workflow)").run()
+
+            // A package in a subdirectory installs its workflows, prefixed with its module name, at the repository root.
+            let workflowsPath: String
+            let workflowPrefix: String
+            if let packagePath = config.packagePath {
+                let repositoryRoot = packagePath.split(separator: "/").map { _ in ".." }.joined(separator: "/")
+                workflowsPath = "\(repositoryRoot)/.github/workflows"
+                workflowPrefix = "\(config.module)-"
+            } else {
+                workflowsPath = ".github/workflows"
+                workflowPrefix = ""
+            }
+            try cmd("mkdir", "-p", workflowsPath).run()
+            for workflow in try FileManager.default.contentsOfDirectory(atPath: workflowsPath) {
+                if workflow.hasPrefix("\(workflowPrefix)GENERATED-") {
+                    try cmd("rm", "\(workflowsPath)/\(workflow)").run()
                 }
             }
             for workflow in try FileManager.default.contentsOfDirectory(atPath: "bindings/workflows") {
                 if workflow.hasPrefix("GENERATED-"), workflow.hasSuffix(".yaml") {
-                    try cmd("cp", "bindings/workflows/\(workflow)", ".github/workflows/\(workflow)").run()
+                    try cmd("cp", "bindings/workflows/\(workflow)", "\(workflowsPath)/\(workflowPrefix)\(workflow)").run()
                 }
             }
         }
