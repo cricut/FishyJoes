@@ -1,11 +1,15 @@
 ---
 # __AUTOGEN_WARNING__
 
-name: "regenerate-check"
+name: "__WORKFLOW_NAME_PREFIX__regenerate-check"
 
 "on":
   workflow_dispatch:
-  pull_request:
+  pull_request:__PULL_REQUEST_PATHS_FILTER__
+
+defaults:
+  run:
+    working-directory: __PACKAGE_DIR__.
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
@@ -48,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: regenerated.patch
-          path: regenerated.patch
+          path: __PACKAGE_DIR__regenerated.patch
           if-no-files-found: ignore

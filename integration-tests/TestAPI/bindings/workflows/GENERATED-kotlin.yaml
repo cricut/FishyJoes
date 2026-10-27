@@ -11,6 +11,10 @@ name: "Kotlin"
   release:
     types: [published]
 
+defaults:
+  run:
+    working-directory: .
+
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
   cancel-in-progress: true
@@ -204,6 +208,7 @@ jobs:
     steps:
       - name: Configure git and vcpkg
         shell: pwsh
+        working-directory: .  # The package's directory doesn't exist before checkout.
         run: |
           git config --system core.longpaths true
           echo "VCPKG_ROOT=$(Split-Path -Parent $((gcm vcpkg).Path))" >> $env:GITHUB_ENV
@@ -340,6 +345,8 @@ jobs:
 
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
+        with:
+          path: .
 
       - name: Install artifacts
         shell: zsh {0}
@@ -365,11 +372,12 @@ jobs:
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '')
         run: |
           set -euxo pipefail
 
           VERSION=${GITHUB_REF#refs/*/}
+          VERSION=${VERSION#}
           if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)*$ ]]; then
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi

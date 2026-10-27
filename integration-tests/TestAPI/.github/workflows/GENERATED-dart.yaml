@@ -11,6 +11,10 @@ name: "Dart"
   release:
     types: [published]
 
+defaults:
+  run:
+    working-directory: .
+
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
   cancel-in-progress: true
@@ -193,6 +197,7 @@ jobs:
     steps:
       - name: Configure git and vcpkg
         shell: pwsh
+        working-directory: .  # The package's directory doesn't exist before checkout.
         run: |
           git config --system core.longpaths true
           echo "VCPKG_ROOT=$(Split-Path -Parent $((gcm vcpkg).Path))" >> $env:GITHUB_ENV
@@ -332,6 +337,8 @@ jobs:
 
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
+        with:
+          path: .
 
       - name: Install artifacts
         shell: zsh {0}
@@ -353,14 +360,16 @@ jobs:
 
           SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
 
-          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == * ]]; then
               VERSION="$RELEASE_TAG"
+              VERSION=${VERSION#}
           else
               VERSION=${GITHUB_REF#refs/*/}
+              VERSION=${VERSION#}
           fi
 
           if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
-            if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == * ]]; then
               echo "Unsupported release tag '$VERSION'" >&2
               exit 1
             fi
@@ -382,7 +391,7 @@ jobs:
           tar -tf bindings/packed-npm-packages/cricut-flutter-*.tgz
 
       - name: Checkout with release token
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '')
         uses: actions/checkout@v6
         with:
           token: ${{ github.token }}
@@ -390,7 +399,7 @@ jobs:
           clean: false
 
       - name: Prepare Dart publish tag
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '')
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -414,7 +423,7 @@ jobs:
           echo "Publish tag '$PUBLISH_TAG' prepared locally"
 
       - name: Push Dart publish tag
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '')
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -435,7 +444,7 @@ jobs:
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '')
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}

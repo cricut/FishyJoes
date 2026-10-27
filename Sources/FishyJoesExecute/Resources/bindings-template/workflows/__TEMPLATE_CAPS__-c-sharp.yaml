@@ -1,15 +1,19 @@
 ---
 # __AUTOGEN_WARNING__
 
-name: "C#"
+name: "__WORKFLOW_NAME_PREFIX__C#"
 
 "on":
   workflow_dispatch:
   label:
     types: [created]
-  pull_request:
+  pull_request:__PULL_REQUEST_PATHS_FILTER__
   release:
     types: [published]
+
+defaults:
+  run:
+    working-directory: __PACKAGE_DIR__.
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
@@ -70,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: mac_generated
-          path: bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
+          path: __PACKAGE_DIR__bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
           if-no-files-found: error
 
   build-test-c-sharp-linux:
@@ -140,7 +144,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ubuntu_generated
-          path: bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
+          path: __PACKAGE_DIR__bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
           if-no-files-found: error
 
   build-test-c-sharp-windows:
@@ -149,6 +153,7 @@ jobs:
     steps:
       - name: Configure git and vcpkg
         shell: pwsh
+        working-directory: .  # The package's directory doesn't exist before checkout.
         run: |
           git config --system core.longpaths true
           echo "VCPKG_ROOT=$(Split-Path -Parent $((gcm vcpkg).Path))" >> $env:GITHUB_ENV
@@ -209,7 +214,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows_generated
-          path: bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
+          path: __PACKAGE_DIR__bindings/c-sharp/generated/Cricut.__MODULE_NAME__/runtimes
           if-no-files-found: error
 
   c-sharp-publish:
@@ -240,6 +245,8 @@ jobs:
 
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
+        with:
+          path: __PACKAGE_DIR__.
 
       - name: Install artifacts
         shell: zsh {0}
@@ -262,6 +269,7 @@ jobs:
           set -euxo pipefail
 
           VERSION=${GITHUB_REF#refs/*/}
+          VERSION=${VERSION#__TAG_PREFIX__}
           if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)*$ ]]; then
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi
@@ -283,12 +291,12 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: nuget-package
-          path: bindings/c-sharp/nupkgs/*.nupkg
+          path: __PACKAGE_DIR__bindings/c-sharp/nupkgs/*.nupkg
           if-no-files-found: error
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '__TAG_PREFIX__')
         run: |
           set -euxo pipefail
 
