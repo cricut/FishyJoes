@@ -59,4 +59,14 @@ class SwiftPackageTests: XCTestCase {
             )
         )
     }
+
+    func testRegistryDependency() throws {
+        let jsonURL = try XCTUnwrap(Bundle.module.url(forResource: "Resources/package-registry", withExtension: "json"))
+
+        let parsed = try JSONDecoder().decode(SwiftPackage.self, from: Data(contentsOf: jsonURL))
+
+        // Modules are looked up by name, the registry identity keeps the case of the manifest.
+        XCTAssertEqual(parsed.dependencyMap["Core"]?.identity, "cricut.Core")
+        XCTAssertEqual(parsed.dependencyMap["Utilities"]?.identity, "utilities")
+    }
 }
