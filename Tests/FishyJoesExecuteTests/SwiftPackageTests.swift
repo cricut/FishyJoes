@@ -69,4 +69,33 @@ class SwiftPackageTests: XCTestCase {
         XCTAssertEqual(parsed.dependencyMap["Core"]?.identity, "cricut.Core")
         XCTAssertEqual(parsed.dependencyMap["Utilities"]?.identity, "utilities")
     }
+
+    func testRegistryDownloadPath() throws {
+        let downloads = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        defer { try? FileManager.default.removeItem(atPath: downloads) }
+        func makeRelease(_ path: String) throws {
+            try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true)
+            FileManager.default.createFile(atPath: "\(path)/Package.swift", contents: Data())
+        }
+
+        // Until Swift 6.4.2.
+        try makeRelease("\(downloads)/cricut/Core/0.1.5")
+        XCTAssertEqual(
+            SwiftPackage.registryDownloadPath(identity: "cricut.Core", version: "0.1.5", downloads: downloads),
+            "\(downloads)/cricut/Core/0.1.5"
+        )
+
+        // Since Swift 6.4.2, in a directory of the registry.
+        try makeRelease("\(downloads)/registry.example.com-0123abcd/cricut/Core/0.1.6")
+        XCTAssertEqual(
+            SwiftPackage.registryDownloadPath(identity: "cricut.Core", version: "0.1.6", downloads: downloads),
+            "\(downloads)/registry.example.com-0123abcd/cricut/Core/0.1.6"
+        )
+
+        // Not downloaded.
+        XCTAssertEqual(
+            SwiftPackage.registryDownloadPath(identity: "cricut.Widgets", version: "0.1.0", downloads: downloads),
+            "\(downloads)/cricut/Widgets/0.1.0"
+        )
+    }
 }
