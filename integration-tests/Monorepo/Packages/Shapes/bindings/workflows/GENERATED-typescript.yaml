@@ -86,7 +86,7 @@ jobs:
 
           VERSION=${GITHUB_REF#refs/*/}
           VERSION=${VERSION#shapes/}
-          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)*$ ]]; then
+          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi
           swift run -- fishy-joes --nodejs --fat --version $VERSION pack
@@ -176,7 +176,7 @@ jobs:
 
           VERSION=${GITHUB_REF#refs/*/}
           VERSION=${VERSION#shapes/}
-          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)*$ ]]; then
+          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi
           swift run -- fishy-joes --nodejs --wasm --version $VERSION pack
@@ -274,7 +274,7 @@ jobs:
 
           VERSION=${GITHUB_REF#refs/*/}
           VERSION=${VERSION#shapes/}
-          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)*$ ]]; then
+          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi
           "$SWIFT_WINDOWS_BASH" run -- fishy-joes --nodejs --version $VERSION pack
