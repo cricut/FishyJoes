@@ -39,6 +39,7 @@ class ProjectConfigTests: XCTestCase {
         XCTAssertEqual(config.requiredModules, [])
         XCTAssertEqual(config.extraDynamicLibraries, [])
         XCTAssertEqual(config.excludeSources, [])
+        XCTAssertEqual(config.additionalSources, [])
         XCTAssertNil(config.ciPreCheckoutHook)
         XCTAssertNil(config.ciPreBuildHook)
         XCTAssertNil(config.ciPostBuildHook)
@@ -84,6 +85,7 @@ class ProjectConfigTests: XCTestCase {
             requiredModules: [Core, Shapes]
             extraDynamicLibraries: [libextra.so]
             excludeSources: [Internal/, Generated.swift]
+            additionalSources: [Shared/Sources/, ../Other/Sources/]
             CIPreCheckoutHook: echo checkout
             CIPreBuildHook: echo build
             CIPostBuildHook: echo post
@@ -105,6 +107,7 @@ class ProjectConfigTests: XCTestCase {
         XCTAssertEqual(config.requiredModules, ["Core", "Shapes"])
         XCTAssertEqual(config.extraDynamicLibraries, ["libextra.so"])
         XCTAssertEqual(config.excludeSources, ["Internal/", "Generated.swift"])
+        XCTAssertEqual(config.additionalSources, ["Shared/Sources/", "../Other/Sources/"])
         XCTAssertEqual(config.ciPreCheckoutHook, "echo checkout")
         XCTAssertEqual(config.ciPreBuildHook, "echo build")
         XCTAssertEqual(config.ciPostBuildHook, "echo post")
@@ -142,6 +145,7 @@ class ProjectConfigTests: XCTestCase {
         assertRejected("module: M\nrequiredModules: [1, 2]")
         assertRejected("module: M\nextraDynamicLibraries: libextra.so")
         assertRejected("module: M\nexcludeSources: Internal/")
+        assertRejected("module: M\nadditionalSources: Shared/Sources/")
         assertRejected("module: M\nCIPreCheckoutHook: [echo]")
         assertRejected("module: M\nCIPreBuildHook: {run: echo}")
         assertRejected("module: M\nCIPostBuildHook: 1")
