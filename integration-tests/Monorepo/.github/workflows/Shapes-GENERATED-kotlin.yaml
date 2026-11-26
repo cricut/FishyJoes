@@ -76,6 +76,28 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://npm.pkg.github.com/'
 
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-maven-local'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Install local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          set -euxo pipefail
+
+          MAVEN_LOCAL="${USERPROFILE:-$HOME}/.m2/repository/com/cricut"
+          mkdir -p "$MAVEN_LOCAL"
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "$MAVEN_LOCAL/$module"
+              cp -R "$RUNNER_TEMP/local-dependencies/$module-maven-local" "$MAVEN_LOCAL/$module"
+          done
+
       - name: Pre-build hook
         shell: bash
         run: |
@@ -106,6 +128,16 @@ jobs:
           name: Shapes-mac_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
+
+      - name: Remove local dependencies
+        if: always() && inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "${USERPROFILE:-$HOME}/.m2/repository/com/cricut/$module"
+          done
 
   build-test-kotlin-linux:
     name: "Ubuntu: Build and test kotlin bindings"
@@ -156,6 +188,28 @@ jobs:
           ( yes || true ) | sudo sdkmanager --licenses >/dev/null
           swift run fishy-joes install-system-dependencies for-android
 
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-maven-local'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Install local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          set -euxo pipefail
+
+          MAVEN_LOCAL="${USERPROFILE:-$HOME}/.m2/repository/com/cricut"
+          mkdir -p "$MAVEN_LOCAL"
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "$MAVEN_LOCAL/$module"
+              cp -R "$RUNNER_TEMP/local-dependencies/$module-maven-local" "$MAVEN_LOCAL/$module"
+          done
+
       - name: Pre-build hook
         shell: bash
         run: |
@@ -198,6 +252,16 @@ jobs:
           name: Shapes-ubuntu_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
+
+      - name: Remove local dependencies
+        if: always() && inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "${USERPROFILE:-$HOME}/.m2/repository/com/cricut/$module"
+          done
 
   build-test-kotlin-windows:
     name: "Windows: Build and test kotlin bindings"
@@ -245,6 +309,28 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://npm.pkg.github.com/'
 
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-maven-local'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Install local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          set -euxo pipefail
+
+          MAVEN_LOCAL="${USERPROFILE:-$HOME}/.m2/repository/com/cricut"
+          mkdir -p "$MAVEN_LOCAL"
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "$MAVEN_LOCAL/$module"
+              cp -R "$RUNNER_TEMP/local-dependencies/$module-maven-local" "$MAVEN_LOCAL/$module"
+          done
+
       - name: Pre-build hook
         shell: bash
         run: |
@@ -282,6 +368,16 @@ jobs:
           name: Shapes-windows_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
+
+      - name: Remove local dependencies
+        if: always() && inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "${USERPROFILE:-$HOME}/.m2/repository/com/cricut/$module"
+          done
 
   kotlin-publish:
     name: Publish kotlin package
@@ -340,13 +436,51 @@ jobs:
           mv Shapes-ubuntu_libs/linux bindings/kotlin/generated/src/main/resources/
           mv Shapes-ubuntu_libs/lib bindings/kotlin/generated/src/main/resources/
 
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-maven-local'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Install local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          set -euxo pipefail
+
+          MAVEN_LOCAL="${USERPROFILE:-$HOME}/.m2/repository/com/cricut"
+          mkdir -p "$MAVEN_LOCAL"
+          for module in $LOCAL_DEPENDENCIES; do
+              rm -rf "$MAVEN_LOCAL/$module"
+              cp -R "$RUNNER_TEMP/local-dependencies/$module-maven-local" "$MAVEN_LOCAL/$module"
+          done
+
       - name: Test publish
         shell: zsh {0}
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euxo pipefail
 
           cd bindings/kotlin/generated
+          # The version of a release, which the packages depending on this one resolve from the Maven local repository
+          # when they're released in the same run (see the workflow_call trigger).
+          if [[ -n "$INPUT_VERSION" ]]; then
+              export VERSION="$INPUT_VERSION"
+              ./gradlew updateVersion
+          fi
           ./gradlew publishToMavenLocal
+
+      - name: Upload Maven local repository
+        if: inputs.stage == 'build'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Shapes-maven-local
+          path: ~/.m2/repository/com/cricut/Shapes
+          if-no-files-found: error
 
       - name: Publish
         shell: zsh {0}
