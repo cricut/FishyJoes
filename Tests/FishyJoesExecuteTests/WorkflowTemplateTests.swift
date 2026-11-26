@@ -55,6 +55,7 @@ class WorkflowTemplateTests: XCTestCase {
             XCTAssertTrue(workflow.contains("      local-dependencies:\n"), language)
             XCTAssertTrue(workflow.contains("pattern: 'Widgets-*_lib"), language)
         }
+        XCTAssertTrue(try render("kotlin", config: config).contains("name: Widgets-maven-local\n"))
     }
 
     func testRootWorkflows() throws {
