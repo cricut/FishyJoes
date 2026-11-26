@@ -10,15 +10,27 @@ name: "Shapes Dart"
   pull_request:
     paths:
       - 'Packages/Shapes/**'
-  release:
-    types: [published]
+  workflow_call:
+    inputs:
+      ref:
+        description: "The commit to build, tagged with the release by the publish stage."
+        type: string
+        required: true
+      version:
+        description: "The version of the release, without the tag prefix."
+        type: string
+        required: true
+      stage:
+        description: "'build' or 'publish'."
+        type: string
+        required: true
 
 defaults:
   run:
     working-directory: Packages/Shapes
 
 concurrency:
-  group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
+  group: build-${{ github.event.pull_request.number || github.ref }}-Shapes Dart${{ inputs.stage && format('-{0}-{1}', inputs.stage, github.run_id) || '' }}
   cancel-in-progress: true
 
 env:
@@ -31,6 +43,7 @@ env:
 jobs:
   build-test-dart-mac:
     name: "macOS: Build and test dart bindings"
+    if: inputs.stage != 'publish'
     runs-on: macos-26
     steps:
       - name: Pre-checkout hook
@@ -43,6 +56,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up node
         uses: actions/setup-node@v6
@@ -85,12 +99,13 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: mac_lib
+          name: Shapes-mac_lib
           path: Packages/Shapes/bindings/dart/generated/macos/native/
           if-no-files-found: error
 
   build-test-dart-linux:
     name: "Ubuntu: Build and test dart bindings"
+    if: inputs.stage != 'publish'
     runs-on: ubuntu-22.04
     steps:
       - name: Pre-checkout hook
@@ -103,6 +118,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up Swift
         uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4  # v0.2.1
@@ -163,12 +179,13 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: ubuntu_lib
+          name: Shapes-ubuntu_lib
           path: Packages/Shapes/bindings/dart/generated/linux/native/
           if-no-files-found: error
 
   build-test-dart-windows:
     name: "Windows: Build and test dart bindings"
+    if: inputs.stage != 'publish'
     runs-on: windows-2025
     steps:
       - name: Configure git and vcpkg
@@ -188,6 +205,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up node
         uses: actions/setup-node@v6
@@ -243,7 +261,7 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: windows_lib
+          name: Shapes-windows_lib
           path: Packages/Shapes/bindings/dart/generated/windows/native/
           if-no-files-found: error
 
@@ -254,6 +272,7 @@ jobs:
       - build-test-dart-mac
       - build-test-dart-linux
       - build-test-dart-windows
+    if: ${{ !cancelled() && !failure() }}
     permissions:
       contents: write
       packages: write
@@ -268,6 +287,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up Swift
         uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4  # v0.2.1
@@ -290,6 +310,8 @@ jobs:
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
         with:
+          # Only the libraries of this package, the release workflow builds several packages in the same run.
+          pattern: 'Shapes-*_lib'
           path: Packages/Shapes
 
       - name: Install artifacts
@@ -299,20 +321,20 @@ jobs:
 
           rm -rf bindings/dart/generated/{macos,linux,windows}/native
           # mkdir -p bindings/dart/generated/{macos,linux,windows}/native
-          mv mac_lib bindings/dart/generated/macos/native
-          mv ubuntu_lib bindings/dart/generated/linux/native
-          mv windows_lib bindings/dart/generated/windows/native
+          mv Shapes-mac_lib bindings/dart/generated/macos/native
+          mv Shapes-ubuntu_lib bindings/dart/generated/linux/native
+          mv Shapes-windows_lib bindings/dart/generated/windows/native
 
       - name: Determine version
         shell: zsh {0}
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ inputs.version && format('shapes/{0}', inputs.version) || '' }}
         run: |
           set -euxo pipefail
 
           SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
 
-          if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == shapes/* ]]; then
+          if [[ -n "$RELEASE_TAG" ]]; then
               VERSION="$RELEASE_TAG"
           else
               VERSION=${GITHUB_REF#refs/*/}
@@ -320,7 +342,7 @@ jobs:
           VERSION=${VERSION#shapes/}
 
           if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
-            if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == shapes/* ]]; then
+            if [[ -n "$RELEASE_TAG" ]]; then
               echo "Unsupported release tag '$VERSION'" >&2
               exit 1
             fi
@@ -342,15 +364,15 @@ jobs:
           tar -tf bindings/packed-npm-packages/cricut-flutter-*.tgz
 
       - name: Checkout with release token
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'shapes/')
+        if: inputs.stage == 'publish'
         uses: actions/checkout@v6
         with:
           token: ${{ github.token }}
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ inputs.version && format('shapes/{0}', inputs.version) || '' }}
           clean: false
 
       - name: Prepare Dart publish tag
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'shapes/')
+        if: inputs.stage == 'publish'
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -374,7 +396,7 @@ jobs:
           echo "Publish tag '$PUBLISH_TAG' prepared locally"
 
       - name: Push Dart publish tag
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'shapes/')
+        if: inputs.stage == 'publish'
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -392,14 +414,16 @@ jobs:
           name: Shapes-dart-binaries.tgz
           path: Packages/Shapes/bindings/dart/generated/packages/Shapes-dart-binaries.tgz
           if-no-files-found: error
+          # Uploaded by both stages of a release (see the workflow_call trigger).
+          overwrite: true
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'shapes/')
+        if: inputs.stage == 'publish'
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          TAG_NAME: ${{ github.event.release.tag_name }}
+          TAG_NAME: ${{ inputs.version && format('shapes/{0}', inputs.version) || '' }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -417,6 +441,8 @@ jobs:
 
           # Publish pure-dart tarball as a release artifact
           # https://docs.github.com/en/rest/releases/assets#upload-a-release-asset
+          # A re-run of a partially published release skips what exists.
+          gh api "/repos/$OWNER/$REPO/releases/$releaseID/assets" -q '.[].name' | grep -qxF "$tarballName" ||
           curl -f \
             -X POST \
             -H 'Content-Type: application/gzip' \
@@ -426,4 +452,6 @@ jobs:
             --data-binary @$tarballPath
 
           # publish flutter NPM package
+          npmPackage=$(tar -xOf bindings/packed-npm-packages/cricut-flutter-*.tgz package/package.json | jq -r .name)
+          npm view "$npmPackage@$VERSION" version >/dev/null 2>&1 ||
           npm publish bindings/packed-npm-packages/cricut-flutter-*.tgz

@@ -10,15 +10,27 @@ name: "Shapes Kotlin"
   pull_request:
     paths:
       - 'Packages/Shapes/**'
-  release:
-    types: [published]
+  workflow_call:
+    inputs:
+      ref:
+        description: "The commit to build, tagged with the release by the publish stage."
+        type: string
+        required: true
+      version:
+        description: "The version of the release, without the tag prefix."
+        type: string
+        required: true
+      stage:
+        description: "'build' or 'publish'."
+        type: string
+        required: true
 
 defaults:
   run:
     working-directory: Packages/Shapes
 
 concurrency:
-  group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
+  group: build-${{ github.event.pull_request.number || github.ref }}-Shapes Kotlin${{ inputs.stage && format('-{0}-{1}', inputs.stage, github.run_id) || '' }}
   cancel-in-progress: true
 
 env:
@@ -31,6 +43,7 @@ env:
 jobs:
   build-test-kotlin-mac:
     name: "macOS: Build and test kotlin bindings"
+    if: inputs.stage != 'publish'
     runs-on: macos-26
     steps:
       - name: Pre-checkout hook
@@ -43,6 +56,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up java
         uses: actions/setup-java@v5
@@ -84,12 +98,13 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: mac_libs
+          name: Shapes-mac_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
 
   build-test-kotlin-linux:
     name: "Ubuntu: Build and test kotlin bindings"
+    if: inputs.stage != 'publish'
     runs-on: ubuntu-22.04
     steps:
       - name: Pre-checkout hook
@@ -102,6 +117,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up Swift
         uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4  # v0.2.1
@@ -174,12 +190,13 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: ubuntu_libs
+          name: Shapes-ubuntu_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
 
   build-test-kotlin-windows:
     name: "Windows: Build and test kotlin bindings"
+    if: inputs.stage != 'publish'
     runs-on: windows-2025
     steps:
       - name: Configure git and vcpkg
@@ -199,6 +216,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - uses: compnerd/gha-setup-swift@eeda069c5bc95ac8a9ac5cea7d4f588ae5420ca5  # v0.4.0
         with:
@@ -256,7 +274,7 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: windows_libs
+          name: Shapes-windows_libs
           path: Packages/Shapes/bindings/kotlin/generated/src/main/resources
           if-no-files-found: error
 
@@ -267,7 +285,7 @@ jobs:
       - build-test-kotlin-mac
       - build-test-kotlin-linux
       - build-test-kotlin-windows
-    if: success()
+    if: ${{ !cancelled() && !failure() }}
     env:
       GITHUB_PUBLISH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -281,6 +299,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+          ref: ${{ inputs.ref }}
 
       - name: Set up java
         uses: actions/setup-java@v5
@@ -298,6 +317,8 @@ jobs:
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
         with:
+          # Only the libraries of this package, the release workflow builds several packages in the same run.
+          pattern: 'Shapes-*_libs'
           path: Packages/Shapes
 
       - name: Install artifacts
@@ -309,10 +330,10 @@ jobs:
 
           mkdir -p bindings/kotlin/generated/src/main/resources/
 
-          mv mac_libs/mac bindings/kotlin/generated/src/main/resources/
-          mv windows_libs/windows bindings/kotlin/generated/src/main/resources/
-          mv ubuntu_libs/linux bindings/kotlin/generated/src/main/resources/
-          mv ubuntu_libs/lib bindings/kotlin/generated/src/main/resources/
+          mv Shapes-mac_libs/mac bindings/kotlin/generated/src/main/resources/
+          mv Shapes-windows_libs/windows bindings/kotlin/generated/src/main/resources/
+          mv Shapes-ubuntu_libs/linux bindings/kotlin/generated/src/main/resources/
+          mv Shapes-ubuntu_libs/lib bindings/kotlin/generated/src/main/resources/
 
       - name: Test publish
         shell: zsh {0}
@@ -324,19 +345,36 @@ jobs:
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'shapes/')
+        if: inputs.stage == 'publish'
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euxo pipefail
 
           VERSION=${GITHUB_REF#refs/*/}
           VERSION=${VERSION#shapes/}
+          VERSION=${INPUT_VERSION:-$VERSION}
           if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
+              if [[ -n "$INPUT_VERSION" ]]; then
+                  echo "Unsupported version '$INPUT_VERSION'" >&2
+                  exit 1
+              fi
               VERSION="0.0.1-$(git rev-parse --short HEAD)"
           fi
 
           cd bindings/kotlin/generated
 
           echo "Detected Version is '$VERSION'"
+
+          # A re-run of a partially published release skips what exists.
+          GROUP=$(sed -n 's/^group=//p' gradle.properties)
+          ARTIFACT=$(sed -n 's/^artifact=//p' gradle.properties)
+          POM_URL="https://maven.pkg.github.com/$GITHUB_REPOSITORY/${GROUP//.//}/$ARTIFACT/$VERSION/$ARTIFACT-$VERSION.pom"
+          if curl -sfI -o /dev/null -u "$GITHUB_ACTOR:$GITHUB_PUBLISH_TOKEN" "$POM_URL"; then
+              echo "$GROUP:$ARTIFACT:$VERSION is already published"
+              exit 0
+          fi
+
           export VERSION
           ./gradlew updateVersion
           ./gradlew assemble publish
