@@ -101,6 +101,7 @@ public struct PackageInit: ParsableCommand {
             sourceryOverride: nil,
             ciRunners: nil,
             packageRegistries: nil,
+            ciSkipPullRequestBranchPrefix: nil,
             ciDependencyAuth: nil
         )
 
