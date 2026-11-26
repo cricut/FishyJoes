@@ -197,7 +197,8 @@ class SwiftPackageVersionFormatTests: XCTestCase {
                 packagePath: "Packages/Core",
                 tagPrefix: "core/",
                 requirement: .exact(version: SemanticVersion(major: 0, minor: 5, patch: 7))
-            )
+            ),
+            checkout: false
         )
 
         XCTAssertEqual(registry.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==0.5.7")

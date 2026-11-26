@@ -98,4 +98,79 @@ class SwiftPackageTests: XCTestCase {
             "\(downloads)/cricut/Widgets/0.1.0"
         )
     }
+
+    func testReadingSiblingsFromCheckout() throws {
+        let repository = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        defer { try? FileManager.default.removeItem(atPath: repository) }
+        func makePackage(_ name: String, config: String) throws {
+            try FileManager.default.createDirectory(atPath: "\(repository)/\(name)/bindings", withIntermediateDirectories: true)
+            FileManager.default.createFile(atPath: "\(repository)/\(name)/bindings/fishy-joes.yaml", contents: Data(config.utf8))
+        }
+        try makePackage(
+            "Core",
+            config: """
+            module: Core
+            publishRepository: github.com/example/monorepo
+            packagePath: Packages/Core
+            tagPrefix: core/
+            """
+        )
+        // A package in a directory that isn't published from the repository.
+        try makePackage("Utilities", config: "module: Utilities\n")
+
+        let fishyJoes = SwiftPackage.Dependency.sourceControl(
+            identity: "fishyjoes",
+            location: URL(string: "https://github.com/cricut/FishyJoes")!,
+            requirement: .exact(version: SemanticVersion("8.3.3")!)
+        )
+        // The manifest in the repository refers to the packages by path.
+        let package = SwiftPackage(
+            dependencies: [
+                .fileSystem(identity: "core", path: "\(repository)/Core"),
+                .fileSystem(identity: "utilities", path: "\(repository)/Utilities"),
+                fishyJoes,
+            ],
+            targets: []
+        )
+        // The published manifest refers to them by registry identity.
+        let published = SwiftPackage(
+            dependencies: [
+                .registry(identity: "cricut.Core", requirement: .exact(version: SemanticVersion("0.4.0")!), path: nil),
+                .registry(identity: "cricut.Utilities", requirement: .exact(version: SemanticVersion("1.0.0")!), path: nil),
+                fishyJoes,
+            ],
+            targets: []
+        )
+
+        let siblings = package.readingSiblingsFromCheckout(published: published)
+
+        // Read from the checkout, referred to as published.
+        let core = try XCTUnwrap(siblings.dependencyMap["Core"])
+        XCTAssertEqual(core.identity, "cricut.Core")
+        XCTAssertEqual(core.localPath, "\(repository)/Core")
+        XCTAssertEqual(core.versionInGradleFormat(flexibleVersions: true), .rich(["strictly(\"0.4.0\")"]))
+        XCTAssertEqual(core.tagPatternAndVersionConstraint()?.tagPattern, "core/{{version}}-dart-publish")
+        XCTAssertEqual(PackageDotSwiftDependency.Dependency(from: core), .local(path: "\(repository)/Core"))
+
+        // Without a packagePath, the dependency stays a directory.
+        let utilities = try XCTUnwrap(siblings.dependencyMap["Utilities"])
+        XCTAssertEqual(utilities.identity, "utilities")
+        XCTAssertEqual(utilities.versionInGradleFormat(), .inline("local"))
+
+        XCTAssertEqual(siblings.dependencyMap["FishyJoes"]?.identity, "fishyjoes")
+    }
+
+    func testPublishedManifestEnvironment() throws {
+        let package = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        defer { try? FileManager.default.removeItem(atPath: package) }
+        try FileManager.default.createDirectory(atPath: "\(package)/bindings", withIntermediateDirectories: true)
+        FileManager.default.createFile(
+            atPath: "\(package)/bindings/fishy-joes.yaml",
+            contents: Data("module: Widgets\npublishedManifestEnvironment:\n  USE_REGISTRY: 1\n".utf8)
+        )
+        XCTAssertEqual(try ProjectConfig.readFromFile(basePath: package).publishedManifestEnvironment, ["USE_REGISTRY": "1"])
+
+        FileManager.default.createFile(atPath: "\(package)/bindings/fishy-joes.yaml", contents: Data("module: Widgets\n".utf8))
+        XCTAssertEqual(try ProjectConfig.readFromFile(basePath: package).publishedManifestEnvironment, [:])
+    }
 }
