@@ -119,6 +119,11 @@ public struct FileTemplater {
                 "        description: \"'build' or 'publish'.\"",
                 "        type: string",
                 "        required: true",
+                "      local-dependencies:",
+                "        description: \"The modules of the dependencies released in the same run, space separated. Their build stage has finished.\"",
+                "        type: string",
+                "        required: false",
+                "        default: \"\"",
             ].joined(separator: "\n")
             replacements["__PUBLISH_CONDITION__"] = "inputs.stage == 'publish'"
             // Empty unless called by the release workflow.
@@ -178,6 +183,27 @@ public struct FileTemplater {
                 "          fi",
                 "",
             ].joined(separator: "\n")
+            // The dependencies released in the same run don't have their Dart publish tags yet: the tests resolve them from
+            // their directories, with the libraries their build stage uploaded (see DartPhases.useLocalDependencies()).
+            replacements["__DART_LOCAL_DEPENDENCY_STEPS__"] = """
+            - name: Download local dependencies
+                    if: inputs.local-dependencies != ''
+                    uses: actions/download-artifact@v4
+                    with:
+                      pattern: '*_lib'
+                      path: ${{ runner.temp }}/local-dependencies
+
+                  - name: Use local dependencies
+                    if: inputs.local-dependencies != ''
+                    shell: bash
+                    env:
+                      LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+                    run: |
+                      echo "FISHYJOES_LOCAL_DEPENDENCIES=$LOCAL_DEPENDENCIES" >> "$GITHUB_ENV"
+                      echo "FISHYJOES_LOCAL_DEPENDENCY_ARTIFACTS=$RUNNER_TEMP/local-dependencies" >> "$GITHUB_ENV"
+
+                  
+            """
         } else {
             replacements["__WORKFLOW_NAME_PREFIX__"] = ""
             replacements["__PULL_REQUEST_PATHS_FILTER__"] = ""
@@ -203,6 +229,7 @@ public struct FileTemplater {
             replacements["__SKIP_PUBLISHED_RELEASE_ASSET__"] = ""
             replacements["__SKIP_PUBLISHED_NPM_PACKAGE__"] = ""
             replacements["__SKIP_PUBLISHED_MAVEN_PACKAGE__"] = ""
+            replacements["__DART_LOCAL_DEPENDENCY_STEPS__"] = ""
         }
         if config.tagPrefix.isEmpty {
             replacements["__STRIP_TAG_PREFIX__"] = ""

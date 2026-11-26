@@ -24,6 +24,11 @@ name: "Shapes Kotlin"
         description: "'build' or 'publish'."
         type: string
         required: true
+      local-dependencies:
+        description: "The modules of the dependencies released in the same run, space separated. Their build stage has finished."
+        type: string
+        required: false
+        default: ""
 
 defaults:
   run:

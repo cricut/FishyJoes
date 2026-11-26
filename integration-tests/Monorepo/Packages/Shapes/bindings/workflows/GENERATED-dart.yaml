@@ -24,6 +24,11 @@ name: "Shapes Dart"
         description: "'build' or 'publish'."
         type: string
         required: true
+      local-dependencies:
+        description: "The modules of the dependencies released in the same run, space separated. Their build stage has finished."
+        type: string
+        required: false
+        default: ""
 
 defaults:
   run:
@@ -88,6 +93,22 @@ jobs:
         shell: bash
         run: |
           # Post-build customization can be added here with the `CIPostBuildHook` key in fishy-joes.yaml
+
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*_lib'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Use local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          echo "FISHYJOES_LOCAL_DEPENDENCIES=$LOCAL_DEPENDENCIES" >> "$GITHUB_ENV"
+          echo "FISHYJOES_LOCAL_DEPENDENCY_ARTIFACTS=$RUNNER_TEMP/local-dependencies" >> "$GITHUB_ENV"
 
       - name: Test library from dart
         shell: zsh {0}
@@ -169,6 +190,22 @@ jobs:
             patchelf --set-rpath $SWIFT_RUN_PATH $LIB
           done
 
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*_lib'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Use local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          echo "FISHYJOES_LOCAL_DEPENDENCIES=$LOCAL_DEPENDENCIES" >> "$GITHUB_ENV"
+          echo "FISHYJOES_LOCAL_DEPENDENCY_ARTIFACTS=$RUNNER_TEMP/local-dependencies" >> "$GITHUB_ENV"
+
       - name: Test library from dart
         shell: zsh {0}
         run: |
@@ -246,6 +283,22 @@ jobs:
         shell: bash
         run: |
           # Post-build customization can be added here with the `CIPostBuildHook` key in fishy-joes.yaml
+
+      - name: Download local dependencies
+        if: inputs.local-dependencies != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*_lib'
+          path: ${{ runner.temp }}/local-dependencies
+
+      - name: Use local dependencies
+        if: inputs.local-dependencies != ''
+        shell: bash
+        env:
+          LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+        run: |
+          echo "FISHYJOES_LOCAL_DEPENDENCIES=$LOCAL_DEPENDENCIES" >> "$GITHUB_ENV"
+          echo "FISHYJOES_LOCAL_DEPENDENCY_ARTIFACTS=$RUNNER_TEMP/local-dependencies" >> "$GITHUB_ENV"
 
       - name: Test library from dart
         shell: bash
