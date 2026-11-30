@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.resources
+import os
 import shutil
 import sys
 import tempfile
@@ -43,6 +44,7 @@ def load_library(package_name: importlib.resources.Anchor, iota_library: str) ->
     def copy_lib(source_lib_path: Path) -> None:
         basename = source_lib_path.parts[-1]
         dest_lib_path = f"{_tmp_lib_dir.name}/{basename}"
+        print(f"copy {source_lib_path} to {dest_lib_path}")
         shutil.copyfile(str(source_lib_path), dest_lib_path)
 
     for resource in resource_directory.joinpath('native').iterdir():
@@ -50,6 +52,10 @@ def load_library(package_name: importlib.resources.Anchor, iota_library: str) ->
             with importlib.resources.as_file(resource) as path:
                 copy_lib(path)
 
+    print(f"contents of {_tmp_lib_dir.name}:")
+    print(os.listdir(_tmp_lib_dir.name))
+    print()
+    print(f"dlopen({_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}, {getattr(ffi, 'RTLD_LAZY', 0)}")
     lib = ffi.dlopen(f"{_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}", getattr(ffi, 'RTLD_LAZY', 0))
     _loaded_libraries[iota_library] = lib
     return lib
