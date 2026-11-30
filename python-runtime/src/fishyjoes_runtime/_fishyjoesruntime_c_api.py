@@ -31,6 +31,9 @@ ffi = FFI()
 _resources = importlib.resources.files('fishyjoes_runtime')
 
 _tmp_lib_dir = tempfile.TemporaryDirectory(prefix="fishyjoes_libs_")
+if hasattr(os, 'add_dll_directory'):
+    os.add_dll_directory(_tmp_lib_dir.name)
+
 _loaded_libraries: dict[str, Lib] = {}
 def load_library(package_name: importlib.resources.Anchor, iota_library: str) -> Lib:
     lib = _loaded_libraries.get(iota_library)
@@ -57,6 +60,7 @@ def load_library(package_name: importlib.resources.Anchor, iota_library: str) ->
     print()
     print(f"dlopen({_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}, {getattr(ffi, 'RTLD_LAZY', 0)}")
     lib = ffi.dlopen(f"{_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}", getattr(ffi, 'RTLD_LAZY', 0))
+
     _loaded_libraries[iota_library] = lib
     return lib
 
