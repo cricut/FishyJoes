@@ -205,6 +205,14 @@ jobs:
           cd integration-tests/TestAPI
           swift run -- fishy-joes --nodejs --wasm build test
 
+      - name: Copy swift runtime
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          mkdir -p python-runtime/src/fishyjoes_runtime/native/
+          FISHYJOES_UBUNTU_DEST=python-runtime/src/fishyjoes_runtime/native/ ./scripts/copy-linux-swift-stdlib.sh
+
       - name: Build FishyJoesIotaRuntime
         shell: zsh {0}
         run: |
@@ -382,6 +390,15 @@ jobs:
 
           cd integration-tests/TestAPI
           "$SWIFT" run -- fishy-joes --nodejs build test
+
+      - name: Copy swift runtime
+        shell: bash
+        run: |
+          set -euxo pipefail
+
+          mkdir -p python-runtime/src/fishyjoes_runtime/native/
+          SWIFT_RUNTIME_DIR="$(realpath "$SDKROOT/../../../.." | sed s#Platforms#Runtimes#g)"
+          cp -R "$SWIFT_RUNTIME_DIR/usr/bin/"*.dll python-runtime/src/fishyjoes_runtime/native/
 
       - name: Build FishyJoesIotaRuntime
         shell: bash
