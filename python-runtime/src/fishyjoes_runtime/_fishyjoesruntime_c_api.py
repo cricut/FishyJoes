@@ -28,41 +28,55 @@ def platform_shared_lib_name(library: str) -> str:
     return f"{prefix}{library}.{platform_dylib_ext()}"
 
 ffi = FFI()
-_resources = importlib.resources.files('fishyjoes_runtime')
 
-_tmp_lib_dir = tempfile.TemporaryDirectory(prefix="fishyjoes_libs_")
-if hasattr(os, 'add_dll_directory'):
-    os.add_dll_directory(_tmp_lib_dir.name)
+class LibraryLoader:
+    """ Utility class to copy shared libraries to a common folder on platforms that need it (currently linux)
+    """
+    temp_directory: tempfile.TemporaryDirectory[str] | None = None
+    _loaded_libraries: dict[str, Lib] = {}
 
-_loaded_libraries: dict[str, Lib] = {}
-def load_library(package_name: importlib.resources.Anchor, iota_library: str) -> Lib:
-    lib = _loaded_libraries.get(iota_library)
-    if lib is not None:
+    def __init__(self, copy_to_temp_directory: bool):
+        if copy_to_temp_directory:
+            self.temp_directory = tempfile.TemporaryDirectory(prefix="fishyjoes_libs_")
+
+    def prepare_libs(self, resource_directory: Traversable) -> None:
+        if self.temp_directory is None:
+            # No copy needed on this platform
+            return
+        for resource in resource_directory.joinpath('native').iterdir():
+            if resource.is_file() and str(resource).endswith('.' + platform_dylib_ext()):
+                with importlib.resources.as_file(resource) as source_lib_path:
+                    basename = source_lib_path.parts[-1]
+                    dest_lib_path = f"{self.temp_directory.name}/{basename}"
+                    print(f"copy {source_lib_path} to {dest_lib_path}")
+                    shutil.copyfile(str(source_lib_path), dest_lib_path)
+
+    def load_lib(self, package_name: importlib.resources.Anchor, lib_name: str) -> Lib:
+        lib = self._loaded_libraries.get(lib_name)
+        if lib is not None:
+            return lib
+
+        resource_directory = importlib.resources.files(package_name)
+        ffi.cdef((resource_directory / '_declarations.h').read_text("utf-8"))
+        self.prepare_libs(resource_directory)
+
+        if self.temp_directory is None:
+            load_dir = str(resource_directory.joinpath('native'))
+        else:
+            load_dir = self.temp_directory.name
+        load_path = f"{load_dir}/{platform_shared_lib_name(lib_name)}"
+        if hasattr(os, 'add_dll_directory'):
+            with os.add_dll_directory(load_dir):
+                lib = ffi.dlopen(load_path, getattr(ffi, 'RTLD_LAZY', 0))
+        else:
+            lib = ffi.dlopen(load_path, getattr(ffi, 'RTLD_LAZY', 0))
+        self._loaded_libraries[lib_name] = lib
         return lib
-    resource_directory = importlib.resources.files(package_name)
-    ffi.cdef((resource_directory / '_declarations.h').read_text("utf-8"))
 
-    # Copying the files to the same directory is probably only required for linux, but makes things easier on windows too.
-    # MacOS comes along for consistency.
-    def copy_lib(source_lib_path: Path) -> None:
-        basename = source_lib_path.parts[-1]
-        dest_lib_path = f"{_tmp_lib_dir.name}/{basename}"
-        print(f"copy {source_lib_path} to {dest_lib_path}")
-        shutil.copyfile(str(source_lib_path), dest_lib_path)
+_library_loader = LibraryLoader(copy_to_temp_directory=(sys.platform == "linux"))
 
-    for resource in resource_directory.joinpath('native').iterdir():
-        if resource.is_file() and str(resource).endswith('.' + platform_dylib_ext()):
-            with importlib.resources.as_file(resource) as path:
-                copy_lib(path)
-
-    print(f"contents of {_tmp_lib_dir.name}:")
-    print(os.listdir(_tmp_lib_dir.name))
-    print()
-    print(f"dlopen({_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}, {getattr(ffi, 'RTLD_LAZY', 0)}")
-    lib = ffi.dlopen(f"{_tmp_lib_dir.name}/{platform_shared_lib_name(iota_library)}", getattr(ffi, 'RTLD_LAZY', 0))
-
-    _loaded_libraries[iota_library] = lib
-    return lib
+def load_library(package_name: importlib.resources.Anchor, iota_library: str) -> Lib:
+    return _library_loader.load_lib(package_name, iota_library)
 
 _fishyjoes_runtime_lib = load_library('fishyjoes_runtime', 'FishyJoesIotaRuntime')
 
@@ -81,4 +95,4 @@ def eval_once_now(tag: str) -> Callable[[Callable[[], None]], None]:
         ffi.init_once(fn, tag)
     return outer
 
-__all__ = ['ffi', 'callback', 'lazy_once', 'eval_once_now', '_fishyjoes_runtime_lib']
+__all__ = ['ffi', 'callback', 'lazy_once', 'eval_once_now', '_fishyjoes_runtime_lib', 'load_library']
