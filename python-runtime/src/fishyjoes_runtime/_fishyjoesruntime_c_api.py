@@ -84,6 +84,13 @@ _fishyjoes_runtime_lib = load_library('fishyjoes_runtime', 'FishyJoesIotaRuntime
 
 def callback[F: Callable[..., Any]](cdecl: str | FFI.CType) -> Callable[[F], F]:
     """Like ffi.callback, but with stricter a type annotation"""
+    try:
+        # HACK: The CFFI C parser is incredibly slow to spin up, and can take minutes to parse all the single-identifier typedefs we need.
+        # Try to pull the internal already-parsed typedef directly from its cache to speed up import.
+        with ffi._lock: # type: ignore
+            cdecl = ffi._get_cached_btype(ffi._parser._declarations[f'typedef {cdecl}'][0]) # type: ignore
+    except KeyError:
+        pass
     return cast(Callable[[F], F], ffi.callback(cdecl))
 
 def lazy_once(tag: str) -> Callable[[Callable[[], None]], Callable[[], None]]:
