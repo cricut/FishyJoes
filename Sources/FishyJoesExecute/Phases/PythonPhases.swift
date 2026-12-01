@@ -41,7 +41,7 @@ class PythonPhases: IotaPhases, Phases {
             "__PYTHON_DEPENDENCIES__": pythonDependencyLines.joined(separator: ""),
             "__PYTHON_DEPENDENCY_SOURCES__": pythonDependencySources.joined(separator: ""),
             "__PYTHON_MODULE_REGISTER_TYPES__": "FishyJoes_\(options.config.module)_registerTypes",
-            "__PYTHON_PACKAGE_VERSION__": options.version ?? "0.0.1.dev0",
+            "__PYTHON_PUBLISH_INDEX_FLAG__": (options.config.packageRegistries?.pythonIndexName).map { "--index \($0)" } ?? ""
         ]
     }
 
@@ -149,6 +149,15 @@ class PythonPhases: IotaPhases, Phases {
 
     func packPhase() throws {
         try withDirectory("bindings/python/generated") {
+            // Pack, restoring any temporary changes made to pyproject.toml (TODO: find a more elegant way to do this)
+            var cleanup: () -> Void = {}
+            defer { cleanup() }
+            if let version = options.version {
+                try cmd("cp", "pyproject.toml", "pyproject.toml.bak").run()
+                cleanup = { try? cmd("mv", "pyproject.toml.bak", "pyproject.toml").run() }
+                try cmd("uv", "version", version).run()
+            }
+
             let pyPlatformTag: String
             #if os(macOS)
             if options.buildConfig.fat {

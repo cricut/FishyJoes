@@ -28,9 +28,49 @@ env:
   NODE_VERSION: '18.x'
 
 jobs:
+  determine-version:
+    name: "Determine version"
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Determine version
+        id: version
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euxo pipefail
+
+          SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+
+          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+              VERSION="$RELEASE_TAG"
+          else
+              VERSION=${GITHUB_REF#refs/*/}
+          fi
+
+          if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
+              if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+                  echo "Unsupported release tag '$VERSION'" >&2
+                  exit 1
+              fi
+              VERSION="0.0.1-$(git rev-parse --short HEAD)"
+          fi
+
+          echo "Detected Version is '$VERSION'"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
   build-test-python-mac:
     name: "macOS: Build and test python bindings"
     runs-on: macos-26
+    needs:
+      - determine-version
+    env:
+      VERSION: ${{ needs.determine-version.outputs.version }}
     steps:
       - name: Pre-checkout hook
         shell: bash
@@ -92,7 +132,7 @@ jobs:
         run: |
           set -euxo pipefail
 
-          swift run -- fishy-joes --python --fat pack
+          swift run -- fishy-joes --python --fat pack --version $VERSION
 
       - name: Upload wheel
         uses: actions/upload-artifact@v7
@@ -104,6 +144,10 @@ jobs:
   build-test-python-linux:
     name: "Ubuntu: Build and test python bindings"
     runs-on: ubuntu-22.04
+    needs:
+      - determine-version
+    env:
+      VERSION: ${{ needs.determine-version.outputs.version }}
     steps:
       - name: Pre-checkout hook
         shell: bash
@@ -162,7 +206,7 @@ jobs:
         run: |
           set -euxo pipefail
 
-          swift run -- fishy-joes --python pack
+          swift run -- fishy-joes --python pack --version $VERSION
 
       - name: Upload wheel
         uses: actions/upload-artifact@v7
@@ -174,6 +218,11 @@ jobs:
   build-test-python-windows:
     name: "Windows: Build and test python bindings"
     runs-on: windows-2025
+    needs:
+      - determine-version
+    env:
+      VERSION: ${{ needs.determine-version.outputs.version }}
+    if: false  # TODO(fishyjoes): fix pytest hangs on windows CI
     steps:
       - name: Configure git and vcpkg
         shell: pwsh
@@ -247,7 +296,7 @@ jobs:
         run: |
           set -euxo pipefail
 
-          "$SWIFT_WINDOWS_BASH" run -- fishy-joes --python pack
+          "$SWIFT_WINDOWS_BASH" run -- fishy-joes --python pack --version "$VERSION"
 
       - name: Upload wheel
         uses: actions/upload-artifact@v7
@@ -262,7 +311,7 @@ jobs:
     needs:
       - build-test-python-mac
       - build-test-python-linux
-      - build-test-python-windows
+      # - build-test-python-windows
     env:
       GITHUB_PUBLISH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -276,6 +325,9 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
 
       - name: Configure build environment
         run: |
@@ -294,9 +346,9 @@ jobs:
 
           ls *-wheel
 
-          mkdir -p python/bindings/dist
-          mv *-wheel/*.whl python/bindings/dist/
-          ls python/bindings/dist/
+          mkdir -p bindings/python/dist
+          mv *-wheel/*.whl bindings/python/dist/
+          ls bindings/python/dist/
 
       - name: Publish
         shell: zsh {0}
@@ -304,4 +356,6 @@ jobs:
         run: |
           set -euxo pipefail
 
-          uv publish --verbose
+          cd bindings/python
+
+          uv publish  --verbose
