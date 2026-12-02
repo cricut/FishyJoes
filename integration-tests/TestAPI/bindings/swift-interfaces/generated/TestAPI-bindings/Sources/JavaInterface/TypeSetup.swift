@@ -148,11 +148,17 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up Function0Converter<FutureConverter<Swift.Int>>...")
     try Function0Converter<FutureConverter<Swift.Int>>.javaSetup(env: env)
 
+    // print("setting up Function0Converter<FutureConverter<TestAPI.ClosedMode>>...")
+    try Function0Converter<FutureConverter<TestAPI.ClosedMode>>.javaSetup(env: env)
+
     // print("setting up Function0Converter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>...")
     try Function0Converter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>.javaSetup(env: env)
 
     // print("setting up Function0Converter<Swift.Int>...")
     try Function0Converter<Swift.Int>.javaSetup(env: env)
+
+    // print("setting up AsyncFunction0Converter<TestAPI.ClosedMode>...")
+    try AsyncFunction0Converter<TestAPI.ClosedMode>.javaSetup(env: env)
 
     // print("setting up Function0Converter<Swift.Int>...")
     try Function0Converter<Swift.Int>.javaSetup(env: env)
@@ -199,6 +205,9 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up FutureConverter<FutureConverter<Swift.String>>...")
     try FutureConverter<FutureConverter<Swift.String>>.javaSetup(env: env)
 
+    // print("setting up FutureConverter<FutureConverter<TestAPI.ClosedMode>>...")
+    try FutureConverter<FutureConverter<TestAPI.ClosedMode>>.javaSetup(env: env)
+
     // print("setting up FutureConverter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>...")
     try FutureConverter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>.javaSetup(env: env)
 
@@ -225,6 +234,9 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
 
     // print("setting up FutureConverter<Swift.UInt>...")
     try FutureConverter<Swift.UInt>.javaSetup(env: env)
+
+    // print("setting up FutureConverter<TestAPI.ClosedMode>...")
+    try FutureConverter<TestAPI.ClosedMode>.javaSetup(env: env)
 
     // print("setting up FutureConverter<FishyJoesCommonRuntime.VoidConverter>...")
     try FutureConverter<FishyJoesCommonRuntime.VoidConverter>.javaSetup(env: env)
@@ -975,6 +987,37 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         fnPtr: unsafeBitCast(java_get_TestAPI_Bytes_data, to: UnsafeMutableRawPointer.self)
     ))
     try env.RegisterNatives(TestAPI.Bytes.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.ClosedEnums...")
+    try TestAPI.ClosedEnums.javaSetup(env: env)
+    nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_callClosure"),
+        signature: bag.add("(Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Deferred;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ClosedEnums_callClosure, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_takeAsync"),
+        signature: bag.add("(Lcom/cricut/testapi/ClosedMode;)Lkotlinx/coroutines/Deferred;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ClosedEnums_takeAsync, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_takeHolder"),
+        signature: bag.add("(Lcom/cricut/testapi/ClosedModeHolder;)Ljava/lang/String;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ClosedEnums_takeHolder, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_takeSync"),
+        signature: bag.add("(Lcom/cricut/testapi/ClosedMode;)Ljava/lang/String;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ClosedEnums_takeSync, to: UnsafeMutableRawPointer.self)
+    ))
+    try env.RegisterNatives(TestAPI.ClosedEnums.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.ClosedMode...")
+    try TestAPI.ClosedMode.javaSetup(env: env)
+
+    // print("setting up TestAPI.ClosedModeHolder...")
+    try TestAPI.ClosedModeHolder.javaSetup(env: env)
 
     // print("setting up TestAPI.ClosedRanges...")
     try TestAPI.ClosedRanges.javaSetup(env: env)

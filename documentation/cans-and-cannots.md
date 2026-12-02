@@ -26,6 +26,8 @@ FishyJoes exposes a subset of swift interfaces to several other languages. This 
    - :white_check_mark: Empty enums (exported as namespaces, usually)
    - :warning: Unnamed associated values (e.g. `case foo(Int, String)`) may look odd in other languages, and be named `foo._0`, `foo._1`
    - :warning: Enum cases must begin with a lower case letter
+   - :x: Values the Swift enum does not have (by hand on 8.5.0 and 8.6.1, no test). If a host sends one (an old library under newer bindings, or `as any` in TypeScript), Swift hits a `fatalError` on WASM, Dart and C#, and Kotlin throws a `java.lang.Error`.
+     See [support-matrix.md](support-matrix.md).
  - :white_check_mark: Structs
    - :white_check_mark: :exclamation: Default export requires struct is "Plain Old Data" (POD), meaning:
      1. Every stored variable must be public
@@ -52,6 +54,11 @@ FishyJoes exposes a subset of swift interfaces to several other languages. This 
        ```
  
  - :white_check_mark: Protocols
+   - :warning: `async` requirements that the host implements (Swift awaits the host)
+     The host's `Promise`/`Future`/`Task` is not awaited: WASM dies, the JVM crashes, Dart aborts and C# misreads the result.
+     Use closures instead: `() async throws -> T` works on every target, and so does a Swift struct of async closures (`TestAsyncForeignSideFunctionsStruct`).
+     By hand on 8.5.0, no test. See [support-matrix.md](support-matrix.md).
+   - :warning: A throw from a host-implemented protocol method kills the WASM process. Put the throw in a closure.
    - :x: Associated Types
      - Most languages don't even have these
       
@@ -62,7 +69,7 @@ FishyJoes exposes a subset of swift interfaces to several other languages. This 
  - :white_check_mark: instance methods on all types
  - :white_check_mark: getters and setters
  - :x: inout parameters (no equivalent feature in many languages)
- - :white_check_mark: Async
+ - :white_check_mark: Async (Swift methods the host calls; a host-implemented `async` protocol method is :x:, see Protocols)
 
  - Extensions
    - :white_check_mark: extensions to types defined in the same library

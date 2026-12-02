@@ -437,6 +437,168 @@
         "named" : {
           "_0" : {
             "module" : "TestAPI",
+            "name" : "ClosedEnums",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ClosedEnums",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ClosedEnums",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "isInhabited" : false,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ClosedEnums"
+        }
+      },
+      "kotlinName" : "ClosedEnums",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ClosedEnums",
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ClosedEnums",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ClosedMode",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ClosedMode",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ClosedMode",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ClosedMode"
+        }
+      },
+      "kotlinName" : "ClosedMode",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ClosedMode",
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ClosedMode",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ClosedModeHolder",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ClosedModeHolder",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ClosedModeHolder",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ClosedModeHolder"
+        }
+      },
+      "kotlinName" : "ClosedModeHolder",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ClosedModeHolder",
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ClosedModeHolder",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
             "name" : "ClosedRanges",
             "namespace" : [
 
@@ -3663,6 +3825,51 @@
               }
             ],
             "name" : "AProtocolImplementation"
+          },
+          {
+            "constructor" : {
+              "visible" : {
+                "names" : [
+                  "mode"
+                ],
+                "types" : [
+                  {
+                    "named" : {
+                      "_0" : "TestAPI.ClosedMode"
+                    }
+                  }
+                ]
+              }
+            },
+            "documentation" : [
+              "<!-- FishyJoes.export(ClosedModeHolder) -->"
+            ],
+            "extends" : [
+
+            ],
+            "fields" : [
+              {
+                "documentation" : [
+
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : false,
+                "name" : "mode",
+                "readOnly" : false,
+                "type" : {
+                  "named" : {
+                    "_0" : "TestAPI.ClosedMode"
+                  }
+                }
+              }
+            ],
+            "implements" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "ClosedModeHolder"
           },
           {
             "constructor" : {
@@ -9562,6 +9769,152 @@
               }
             ],
             "name" : "Bytes",
+            "namespaces" : {
+
+            },
+            "typealiases" : [
+
+            ]
+          },
+          "ClosedEnums" : {
+            "classes" : [
+
+            ],
+            "fields" : [
+
+            ],
+            "interfaces" : [
+
+            ],
+            "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(takeSync) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "takeSync",
+                "parameters" : [
+                  {
+                    "name" : "mode",
+                    "type" : {
+                      "named" : {
+                        "_0" : "TestAPI.ClosedMode"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(takeHolder) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "takeHolder",
+                "parameters" : [
+                  {
+                    "name" : "holder",
+                    "type" : {
+                      "named" : {
+                        "_0" : "ClosedModeHolder"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(takeAsync) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : true,
+                "isStatic" : true,
+                "name" : "takeAsync",
+                "parameters" : [
+                  {
+                    "name" : "mode",
+                    "type" : {
+                      "named" : {
+                        "_0" : "TestAPI.ClosedMode"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "promise" : {
+                    "_0" : {
+                      "named" : {
+                        "_0" : "string"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "The host closure returns the enum, so a host value crosses into Swift on the way out of the closure.",
+                  "<!-- FishyJoes.export(callClosure) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : true,
+                "isStatic" : true,
+                "name" : "callClosure",
+                "parameters" : [
+                  {
+                    "name" : "closure",
+                    "type" : {
+                      "named" : {
+                        "_0" : "() => Promise<TestAPI.ClosedMode>"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "promise" : {
+                    "_0" : {
+                      "named" : {
+                        "_0" : "string"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "name" : "ClosedEnums",
+            "namespaces" : {
+
+            },
+            "typealiases" : [
+
+            ]
+          },
+          "ClosedMode" : {
+            "classes" : [
+
+            ],
+            "fields" : [
+
+            ],
+            "interfaces" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "ClosedMode",
             "namespaces" : {
 
             },
@@ -16204,6 +16557,42 @@
               "union" : {
                 "_0" : [
 
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
+              "<!-- FishyJoes.export(ClosedEnums) -->"
+            ],
+            "name" : "ClosedEnums",
+            "value" : {
+              "union" : {
+                "_0" : [
+
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
+              "A closed enum with no payload. The host sends it into Swift; Swift never sees a case it does not know.",
+              "<!-- FishyJoes.export(ClosedMode) -->"
+            ],
+            "name" : "ClosedMode",
+            "value" : {
+              "union" : {
+                "_0" : [
+                  {
+                    "exactString" : {
+                      "_0" : "a"
+                    }
+                  },
+                  {
+                    "exactString" : {
+                      "_0" : "b"
+                    }
+                  }
                 ]
               }
             }

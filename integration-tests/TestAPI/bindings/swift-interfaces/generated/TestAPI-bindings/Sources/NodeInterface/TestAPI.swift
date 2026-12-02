@@ -1781,6 +1781,220 @@ extension TestAPI.Bytes: FishyJoesNodeRuntime.NodeConverter {
     }
 }
 
+// MARK: - NodeInterface/TestAPI.ClosedEnums+node.swift
+
+extension TestAPI.ClosedEnums: FishyJoesNodeRuntime.NodeConverter {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        fatalError("invalid enum for TestAPI.ClosedEnums")
+    }
+
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        // Uninhabited type
+    }
+
+    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let superclass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "ClosedEnums",
+            properties: [
+                (
+                    name: "takeSync",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "takeSync", expectedArgumentCount: 1, hasNamedOptions: false) { env in
+                            let result = try Swift.String.toNode(
+                                TestAPI.ClosedEnums.takeSync(
+                                    try env.argument(at: 0, converter: TestAPI.ClosedMode.self)
+                                ),
+                                env: env.env
+                            )
+                            return result
+                        }
+                    },
+                    isStatic: true
+                ),
+                (
+                    name: "takeHolder",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "takeHolder", expectedArgumentCount: 1, hasNamedOptions: false) { env in
+                            let result = try Swift.String.toNode(
+                                TestAPI.ClosedEnums.takeHolder(
+                                    try env.argument(at: 0, converter: TestAPI.ClosedModeHolder.self)
+                                ),
+                                env: env.env
+                            )
+                            return result
+                        }
+                    },
+                    isStatic: true
+                ),
+                (
+                    name: "takeAsync",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "takeAsync", expectedArgumentCount: 1, hasNamedOptions: false) { env in
+                            let (deferred, promise) = try env.env.createPromise()
+                            let arg0 = UncheckedSendableBox(try env.argument(at: 0, converter: TestAPI.ClosedMode.self))
+                            Task {
+                                do {
+                                    let taskResult: String = await TestAPI.ClosedEnums.takeAsync(
+                                        arg0.value
+                                    )
+                                    try onMainThread { env in
+                                        let convertedTaskResult: NAPI.Value
+                                        do {
+                                            convertedTaskResult = try Swift.String.toNode(taskResult, env: env)
+                                        } catch {
+                                            try env.rejectDeferred(deferred, FishyJoesNodeRuntime.nodeError(error, env: env))
+                                            return
+                                        }
+                                        try env.resolveDeferred(deferred, convertedTaskResult)
+                                    }
+                                } catch {
+                                    try onMainThread { env in
+                                        try env.rejectDeferred(deferred, FishyJoesNodeRuntime.nodeError(error, env: env))
+                                    }
+                                }
+                            }
+                            return promise
+                        }
+                    },
+                    isStatic: true
+                ),
+                (
+                    name: "callClosure",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "callClosure", expectedArgumentCount: 1, hasNamedOptions: false) { env in
+                            let (deferred, promise) = try env.env.createPromise()
+                            let arg0 = UncheckedSendableBox(try env.argument(at: 0, converter: AsyncFunction0Converter<TestAPI.ClosedMode>.self))
+                            Task {
+                                do {
+                                    let taskResult: String = await TestAPI.ClosedEnums.callClosure(
+                                        arg0.value
+                                    )
+                                    try onMainThread { env in
+                                        let convertedTaskResult: NAPI.Value
+                                        do {
+                                            convertedTaskResult = try Swift.String.toNode(taskResult, env: env)
+                                        } catch {
+                                            try env.rejectDeferred(deferred, FishyJoesNodeRuntime.nodeError(error, env: env))
+                                            return
+                                        }
+                                        try env.resolveDeferred(deferred, convertedTaskResult)
+                                    }
+                                } catch {
+                                    try onMainThread { env in
+                                        try env.rejectDeferred(deferred, FishyJoesNodeRuntime.nodeError(error, env: env))
+                                    }
+                                }
+                            }
+                            return promise
+                        }
+                    },
+                    isStatic: true
+                ),
+            ],
+            constructor: { env, info in
+                FishyJoesNodeRuntime.callbackBody(
+                    env, info,
+                    name: "ClosedEnums_constructor",
+                    expectedArgumentCount: 0
+                ) { env in
+                    return try env.this()
+                }
+            }
+        )
+        try FishyJoesNodeRuntime.mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "ClosedEnums",
+            nodeClass: superclass.constructor.value(env: env)
+        )
+    }
+}
+
+// MARK: - NodeInterface/TestAPI.ClosedMode+node.swift
+
+extension TestAPI.ClosedMode: FishyJoesNodeRuntime.NodeConverter {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        switch try String.fromNode(value, env: env) {
+        case "a": return Self.a
+        case "b": return Self.b
+        case let unknown: fatalError("invalid enum string '\(unknown)' for TestAPI.ClosedMode")
+        }
+    }
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        switch value {
+        case .a:
+            return try String.toNode("a", env: env)
+        case .b:
+            return try String.toNode("b", env: env)
+        }
+    }
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let object = try env.createObject()
+        let props = try NodeClass.descriptorsFor(properties: [
+        ], env: env)
+        try env.defineProperties(object, properties: props)
+        try FishyJoesNodeRuntime.mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "ClosedMode",
+            nodeClass: object
+        )
+    }
+}
+
+// MARK: - NodeInterface/TestAPI.ClosedModeHolder+node.swift
+
+extension TestAPI.ClosedModeHolder: FishyJoesNodeRuntime.NodeMutator {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        Self(
+            mode: try { () -> TestAPI.ClosedMode in
+                let fieldValue = try env.getNamedProperty(value, "mode")
+                return try TestAPI.ClosedMode.fromNode(fieldValue, env: env)
+            }()
+        )
+    }
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        let constructor = try NodeClass.constructor(for: "ClosedModeHolder", module: "TestAPI", env: env)
+        let args: [NAPI.Value] = [
+            try TestAPI.ClosedMode.toNode(value.mode, env: env),
+        ]
+        return try env.newInstance(constructor, args)
+    }
+    public static func mutateNode(_ value: Self, this: NAPI.Value, env: NAPI.Env) throws {
+        try env.setNamedProperty(this, "mode", TestAPI.ClosedMode.toNode(value.mode, env: env))
+    }
+    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let nodeClass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "ClosedModeHolder",
+            properties: [
+                (name: "mode", .stored(mutable: true), isStatic: false),
+            ],
+            constructor: { env, info in
+                callbackBody(env, info, name: "ClosedModeHolder_constructor", expectedArgumentCount: 1) { env in
+                    let this = try env.this()
+                    try env.env.setNamedProperty(this, "mode", env.argument(at: 0))
+                    return this
+                }
+            }
+        )
+        try mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "ClosedModeHolder",
+            nodeClass: nodeClass.constructor.value(env: env)
+        )
+    }
+}
+
 // MARK: - NodeInterface/TestAPI.ClosedRanges+node.swift
 
 extension TestAPI.ClosedRanges: FishyJoesNodeRuntime.NodeConverter {
