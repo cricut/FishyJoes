@@ -16,20 +16,13 @@ Bindings generator for Swift library code so it can be called from TypeScript, K
 
 TODO: EmojiExplorer example
 
-A system is set up if running the following command succeeds when run in the same directory as Package.swift: 
+A system is set up if running the following command succeeds when run in the same directory as Package.swift:
 
 `swift run fishy-joes generate build test --wasm --kotlin-fast --c-sharp --dart --python --debug`
 
 # Export Annotations
 
 Bindings are only generated for Swift types which have been annotated for export. Examples of exports are given below:
-
-Export annotations must be Swift documentation comments immediately above the
-declaration they describe. FishyJoes uses the documentation attached by Sourcery
-as the source of truth for generation. A `FishyJoes.export`,
-`FishyJoes.exportReference`, or `FishyJoes.exportAsMethod` comment inside a
-function body, after a declaration line, or otherwise unattached to a
-declaration is ignored for generation and reported as a warning.
 
 ```swift
 // Export a Swift named type for use in foreign languages

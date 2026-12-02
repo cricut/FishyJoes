@@ -14,10 +14,7 @@ private enum AttributeName: String, Hashable, CaseIterable {
 struct ExportAnnotation: Hashable {
     let kind: Kind
     let name: String
-    let cSharpName: String
-    /// Explicit Python member name. Unlike `cSharpName` this stays optional:
-    /// an explicit name is emitted verbatim (no snake-casing), so the
-    /// translator must know whether one was given.
+    let cSharpName: String?
     let pythonName: String?
     let isOverride: Bool
     let noReturn: Bool
@@ -38,7 +35,7 @@ struct ExportAnnotation: Hashable {
     ) {
         self.kind = kind
         self.name = name
-        self.cSharpName = cSharpName ?? name
+        self.cSharpName = cSharpName
         self.pythonName = pythonName
         self.isOverride = isOverride
         self.noReturn = noReturn

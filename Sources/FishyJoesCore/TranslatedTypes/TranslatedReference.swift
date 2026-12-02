@@ -33,7 +33,7 @@ struct TranslatedReference: TranslatedType {
         self.definingTSNamespace = context.module.name
         self.kotlinName = typeName
         self.kotlinPackage = context.module.kotlinPackage
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(exportAnnotation.name))
         self.pythonType = .class(module: context.module.pythonPackageName, qualifiedName: exportAnnotation.pythonName ?? exportAnnotation.name)
         self.methods = Method.methods(type: type, context: context)

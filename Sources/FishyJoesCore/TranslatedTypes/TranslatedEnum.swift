@@ -61,7 +61,7 @@ struct TranslatedEnum: TranslatedType {
         self.definingTSNamespace = context.module.name
         self.kotlinName = name
         self.kotlinPackage = context.module.kotlinPackage
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(name))
         self.cases = type.cases.map { enumCase in
             Case(

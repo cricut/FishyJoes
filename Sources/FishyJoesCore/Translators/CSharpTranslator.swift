@@ -115,7 +115,7 @@ final class CSharpTranslator: Translator {
                 documentation: method.documentation,
                 isStatic: method.isStatic,
                 isOverride: method.exportAnnotation.isOverride,
-                name: upperCaseFirst(exportAnnotation.cSharpName),
+                name: upperCaseFirst(exportAnnotation.cSharpName ?? exportAnnotation.name),
                 mangledName: "\(type.mangledName)_\(exportAnnotation.name.mangled)",
                 parameters: parameters,
                 returnType: method.isAsync ? .task(returnType) : returnType,
@@ -143,7 +143,7 @@ final class CSharpTranslator: Translator {
                 return []
             }
             asMethod = exportAnnotation.kind == .asMethod || (field.isComputed && !isOverride)
-            csName = upperCaseFirst(exportAnnotation.cSharpName)
+            csName = upperCaseFirst(exportAnnotation.cSharpName ?? exportAnnotation.name)
             mangledName = exportAnnotation.name.mangled
         }
         let resolved = context.resolve(type: field.type)
