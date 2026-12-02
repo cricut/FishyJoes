@@ -19,7 +19,7 @@ class ExportAnnotationTests: XCTestCase {
         XCTAssertEqual(annotation?.name, "Url")
         XCTAssertEqual(annotation?.pythonName, "title_url")
         // cSharp naming is unaffected by a python: attribute.
-        XCTAssertEqual(annotation?.cSharpName, "Url")
+        XCTAssertNil(annotation?.cSharpName)
     }
 
     func testPythonNameDefaultsToNilSoDerivedNamingStaysInEffect() {

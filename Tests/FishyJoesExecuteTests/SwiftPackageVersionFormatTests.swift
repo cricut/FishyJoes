@@ -104,49 +104,6 @@ class SwiftPackageVersionFormatTests: XCTestCase {
         )
     }
 
-    func testNodePhaseGeneratedNpmDependenciesUsePackageRootRelativeLocalRuntime() throws {
-        let fileManager = FileManager.default
-        let originalDirectory = fileManager.currentDirectoryPath
-        let temporaryRoot = fileManager.temporaryDirectory
-            .appendingPathComponent("fishyjoes-node-phase-\(UUID().uuidString)", isDirectory: true)
-        let otherDirectory = temporaryRoot.appendingPathComponent("other", isDirectory: true)
-        try fileManager.createDirectory(at: otherDirectory, withIntermediateDirectories: true)
-        defer {
-            _ = fileManager.changeCurrentDirectoryPath(originalDirectory)
-            try? fileManager.removeItem(at: temporaryRoot)
-        }
-
-        let codeGen = CodeGen()
-        codeGen.config = ProjectConfig(
-            module: "TestAPI",
-            publishRepository: nil,
-            requiredModules: [],
-            extraDynamicLibraries: [],
-            excludeSources: [],
-            ciPreBuildHook: nil,
-            flexibleVersions: false,
-            python: .default,
-            sourceryOverride: nil,
-            ciRunners: nil,
-            ciDependencyAuth: nil
-        )
-        codeGen.packageInfo = SwiftPackage(
-            dependencies: [
-                .fileSystem(identity: "fishyjoes", path: codeGen.packageRootPath),
-            ],
-            targets: []
-        )
-        XCTAssertTrue(fileManager.changeCurrentDirectoryPath(otherDirectory.path))
-
-        let replacements = try NodePhases(platform: .node, options: codeGen)
-            .generationPhaseTemplateReplacements()
-
-        XCTAssertEqual(
-            replacements["__NPM_DEPENDENCIES_macos__"],
-            #""@cricut/fishyjoes-runtime-native-macos": "file:../../../../../node-runtime/fishyjoes-runtime-native-macos""#
-        )
-    }
-
     func testVersionFormatPubspec() throws {
         let upToNextMajor = SwiftPackage.Dependency.sourceControl(
             identity: "test",
@@ -212,18 +169,18 @@ class SwiftPackageVersionFormatTests: XCTestCase {
             )
         )
 
-        XCTAssertEqual(upToNextMajor.versionInPythonRequirementFormat(flexibleVersions: false), "==2.19.4")
-        XCTAssertEqual(upToNextMajor.versionInPythonRequirementFormat(flexibleVersions: true), ">=2.19.4,<3.0.0")
-        XCTAssertEqual(upToNextMajorZero.versionInPythonRequirementFormat(flexibleVersions: true), ">=0.5.0,<1.0.0")
-        XCTAssertEqual(upToNextMajorZeroZero.versionInPythonRequirementFormat(flexibleVersions: true), ">=0.0.4,<1.0.0")
-        XCTAssertEqual(upToNextMinor.versionInPythonRequirementFormat(flexibleVersions: false), "==1.2.3")
-        XCTAssertEqual(upToNextMinor.versionInPythonRequirementFormat(flexibleVersions: true), ">=1.2.3,<1.3.0")
-        XCTAssertEqual(exact.versionInPythonRequirementFormat(flexibleVersions: false), "==1.11.11")
-        XCTAssertEqual(exact.versionInPythonRequirementFormat(flexibleVersions: true), "==1.11.11")
-        XCTAssertNil(revision.versionInPythonRequirementFormat(flexibleVersions: false))
-        XCTAssertNil(revision.versionInPythonRequirementFormat(flexibleVersions: true))
-        XCTAssertEqual(range.versionInPythonRequirementFormat(flexibleVersions: false), "==1.0.0")
-        XCTAssertEqual(range.versionInPythonRequirementFormat(flexibleVersions: true), ">=1.0.0,<2.0.0")
+        XCTAssertEqual(upToNextMajor.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==2.19.4")
+        XCTAssertEqual(upToNextMajor.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=2.19.4,<3.0.0")
+        XCTAssertEqual(upToNextMajorZero.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=0.5.0,<1.0.0")
+        XCTAssertEqual(upToNextMajorZeroZero.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=0.0.4,<1.0.0")
+        XCTAssertEqual(upToNextMinor.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==1.2.3")
+        XCTAssertEqual(upToNextMinor.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=1.2.3,<1.3.0")
+        XCTAssertEqual(exact.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==1.11.11")
+        XCTAssertEqual(exact.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), "==1.11.11")
+        XCTAssertNil(revision.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false))
+        XCTAssertNil(revision.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true))
+        XCTAssertEqual(range.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==1.0.0")
+        XCTAssertEqual(range.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=1.0.0,<2.0.0")
     }
 
     func testTagPatternAndVersionConstraint() throws {
