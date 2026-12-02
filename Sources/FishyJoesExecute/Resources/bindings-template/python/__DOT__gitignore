@@ -2,3 +2,4 @@
 dist/
 generated/src/*/native/
 **/__pycache__/
+uv.lock

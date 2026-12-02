@@ -434,6 +434,7 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
+          exit 1 # TODO: fix infinite hang
           "$SWIFT" run -- fishy-joes --python build test
 
       - name: Build FishyJoesJavaRuntime

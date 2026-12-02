@@ -58,7 +58,7 @@ jobs:
                   echo "Unsupported release tag '$VERSION'" >&2
                   exit 1
               fi
-              VERSION="0.0.1-$(git rev-parse --short HEAD)"
+              VERSION="0.0.1dev0"
           fi
 
           echo "Detected Version is '$VERSION'"
