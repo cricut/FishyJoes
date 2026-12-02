@@ -574,6 +574,52 @@ namespace Cricut.TestAPI {
         );
 
         [DllImport("TestAPI-iota", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
+        static extern void TestAPI_ClosedEnums_setup(
+            IntPtr envRef,
+            out CreatedRef _exn
+        );
+
+        delegate CreatedRef Cricut_TestAPI_ClosedMode_new_a(
+            out CreatedRef _exn
+        );
+        unsafe delegate void Cricut_TestAPI_ClosedMode_extract_a(
+            UnownedRef obj,
+            out CreatedRef _exn
+        );
+        delegate CreatedRef Cricut_TestAPI_ClosedMode_new_b(
+            out CreatedRef _exn
+        );
+        unsafe delegate void Cricut_TestAPI_ClosedMode_extract_b(
+            UnownedRef obj,
+            out CreatedRef _exn
+        );
+        [DllImport("TestAPI-iota", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
+        static extern void TestAPI_ClosedMode_setup(
+            IntPtr envRef,
+            FishyJoesRuntime.EnumDiscriminator discriminator,
+            Cricut_TestAPI_ClosedMode_new_a a_constructor,
+            Cricut_TestAPI_ClosedMode_extract_a a_extractor,
+            Cricut_TestAPI_ClosedMode_new_b b_constructor,
+            Cricut_TestAPI_ClosedMode_extract_b b_extractor,
+            out CreatedRef _exn
+        );
+
+        delegate CreatedRef _TestAPI_ClosedModeHolderConstructor(
+            ConsumedRef mode,
+            out CreatedRef exn
+        );
+        delegate CreatedRef _TestAPI_ClosedModeHolder_modeGetter(UnownedRef obj, out CreatedRef exn);
+        delegate void _TestAPI_ClosedModeHolder_modeSetter(UnownedRef obj, ConsumedRef newValue, out CreatedRef exn);
+        [DllImport("TestAPI-iota", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
+        static extern void TestAPI_ClosedModeHolder_setup(
+            IntPtr envRef,
+            _TestAPI_ClosedModeHolderConstructor constructor,
+            _TestAPI_ClosedModeHolder_modeGetter get_mode,
+            _TestAPI_ClosedModeHolder_modeSetter set_mode,
+            out CreatedRef _exn
+        );
+
+        [DllImport("TestAPI-iota", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
         static extern void TestAPI_ClosedRanges_setup(
             IntPtr envRef,
             out CreatedRef _exn
@@ -1431,6 +1477,14 @@ namespace Cricut.TestAPI {
                     out exn
                 ));
             });
+            Once("setup_Function0Converter<FutureConverter<TestAPI.ClosedMode>>", () => {
+                // Console.WriteLine("setting up () throws -> Future<TestAPI.ClosedMode>...");
+                Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_Function0Converter_setup<System.Threading.Tasks.Task<Cricut.TestAPI.ClosedMode>>(
+                    Loader.env,
+                    "Function0Converter<FutureConverter<TestAPI.ClosedMode>>",
+                    out exn
+                ));
+            });
             Once("setup_Function0Converter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>", () => {
                 // Console.WriteLine("setting up () throws -> Future<Void>...");
                 Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_Function0Converter_setup<System.Threading.Tasks.Task>(
@@ -1444,6 +1498,13 @@ namespace Cricut.TestAPI {
                 Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_Function0Converter_setup<nint>(
                     Loader.env,
                     "Function0Converter<Swift.Int>",
+                    out exn
+                ));
+            });
+            Once("setup_AsyncFunction0Converter<TestAPI.ClosedMode>", () => {
+                // Console.WriteLine("setting up () async throws -> ClosedMode...");
+                Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_AsyncFunction0Converter_setup(
+                    Loader.env,
                     out exn
                 ));
             });
@@ -1565,6 +1626,14 @@ namespace Cricut.TestAPI {
                     out exn
                 ));
             });
+            Once("setup_FutureConverter<FutureConverter<TestAPI.ClosedMode>>", () => {
+                // Console.WriteLine("setting up Future<Future<TestAPI.ClosedMode>>...");
+                Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_FutureConverter_setup<System.Threading.Tasks.Task<Cricut.TestAPI.ClosedMode>>(
+                    Loader.env,
+                    "FutureConverter<FutureConverter<TestAPI.ClosedMode>>",
+                    out exn
+                ));
+            });
             Once("setup_FutureConverter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>", () => {
                 // Console.WriteLine("setting up Future<Future<Void>>...");
                 Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_FutureConverter_setup<System.Threading.Tasks.Task>(
@@ -1634,6 +1703,14 @@ namespace Cricut.TestAPI {
                 Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_FutureConverter_setup<nuint>(
                     Loader.env,
                     "FutureConverter<Swift.UInt>",
+                    out exn
+                ));
+            });
+            Once("setup_FutureConverter<TestAPI.ClosedMode>", () => {
+                // Console.WriteLine("setting up Future<TestAPI.ClosedMode>...");
+                Utilities.Check((out CreatedRef exn) => FishyJoesCommonRuntime_FutureConverter_setup<Cricut.TestAPI.ClosedMode>(
+                    Loader.env,
+                    "FutureConverter<TestAPI.ClosedMode>",
                     out exn
                 ));
             });
@@ -3122,6 +3199,86 @@ namespace Cricut.TestAPI {
                 // Console.WriteLine("setting up TestAPI.Bytes...");
                 Utilities.Check((out CreatedRef exn) => TestAPI_Bytes_setup(
                     Loader.env,
+                    out exn
+                ));
+            });
+            Once("setup_TestAPI.ClosedEnums", () => {
+                // Console.WriteLine("setting up TestAPI.ClosedEnums...");
+                Utilities.Check((out CreatedRef exn) => TestAPI_ClosedEnums_setup(
+                    Loader.env,
+                    out exn
+                ));
+            });
+            Once("setup_TestAPI.ClosedMode", () => {
+                // Console.WriteLine("setting up TestAPI.ClosedMode...");
+                Utilities.Check((out CreatedRef exn) => TestAPI_ClosedMode_setup(
+                    Loader.env,
+                    bag<FishyJoesRuntime.EnumDiscriminator>((UnownedRef obj, out CreatedRef exn) => Catching(out exn, () => {
+                        var enumeration = obj.Peek<Cricut.TestAPI.ClosedMode>();
+                        if (enumeration is Cricut.TestAPI.ClosedMode.A) { return (nint)0; }
+                        if (enumeration is Cricut.TestAPI.ClosedMode.B) { return (nint)1; }
+                        throw new Exception($"Found unexpected subclass of Cricut.TestAPI.ClosedMode: {enumeration}");
+                    })),
+                    bag<Cricut_TestAPI_ClosedMode_new_a>(
+                        (
+                            out CreatedRef exn
+                        ) => Catching(out exn, () => 
+                            new CreatedRef(new Cricut.TestAPI.ClosedMode.A(
+                            ))
+                        )
+                    ),
+                    bag<Cricut_TestAPI_ClosedMode_extract_a>(
+                        (
+                            UnownedRef obj,
+                            out CreatedRef exn
+                        ) => {
+                            try {
+                                var enumeration = obj.Peek<Cricut.TestAPI.ClosedMode.A>();
+                                exn = CreatedRef.Null;
+                            } catch (Exception e) {
+                                exn = new CreatedRef(e);
+                            }
+                        }
+                    ),
+                    bag<Cricut_TestAPI_ClosedMode_new_b>(
+                        (
+                            out CreatedRef exn
+                        ) => Catching(out exn, () => 
+                            new CreatedRef(new Cricut.TestAPI.ClosedMode.B(
+                            ))
+                        )
+                    ),
+                    bag<Cricut_TestAPI_ClosedMode_extract_b>(
+                        (
+                            UnownedRef obj,
+                            out CreatedRef exn
+                        ) => {
+                            try {
+                                var enumeration = obj.Peek<Cricut.TestAPI.ClosedMode.B>();
+                                exn = CreatedRef.Null;
+                            } catch (Exception e) {
+                                exn = new CreatedRef(e);
+                            }
+                        }
+                    ),
+                    out exn
+                ));
+            });
+            Once("setup_TestAPI.ClosedModeHolder", () => {
+                // Console.WriteLine("setting up TestAPI.ClosedModeHolder...");
+                Utilities.Check((out CreatedRef exn) => TestAPI_ClosedModeHolder_setup(
+                    Loader.env,
+                    bag<_TestAPI_ClosedModeHolderConstructor>((ConsumedRef mode, out CreatedRef exn) => Catching(out exn, () => {
+                        return new CreatedRef(new Cricut.TestAPI.ClosedModeHolder(
+                            mode.Consume<Cricut.TestAPI.ClosedMode>()
+                        ));
+                    })),
+                    bag<_TestAPI_ClosedModeHolder_modeGetter>((UnownedRef obj, out CreatedRef exn) => Catching(out exn, () =>
+                        new CreatedRef(obj.Peek<Cricut.TestAPI.ClosedModeHolder>().Mode)
+                    )),
+                    bag<_TestAPI_ClosedModeHolder_modeSetter>((UnownedRef obj, ConsumedRef newValue, out CreatedRef exn) => Catching(out exn, () => {
+                        obj.Peek<Cricut.TestAPI.ClosedModeHolder>().Mode = newValue.Consume<Cricut.TestAPI.ClosedMode>();
+                    })),
                     out exn
                 ));
             });
