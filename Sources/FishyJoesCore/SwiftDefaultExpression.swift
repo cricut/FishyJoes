@@ -97,6 +97,8 @@ extension SwiftDefaultExpression {
         switch self {
         case let .floatingPointLiteral(doubleValue):
             value = doubleValue
+        case .other("Double.ulpOfOne"):
+            value = Double.ulpOfOne
         case .other("Double.ulpOfOne.squareRoot()"):
             value = Double.ulpOfOne.squareRoot()
         default:

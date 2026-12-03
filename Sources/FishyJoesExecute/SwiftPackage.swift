@@ -284,9 +284,9 @@ extension SwiftPackage.Dependency {
     func versionInPythonRequirementFormat(relativeTo: String?, addIfLocalPath: String = "", flexibleVersions: Bool) -> String? {
         switch self {
         case .sourceControl(_, _, .branch(let name)):
-            return "==\(name)"
+            return nil
         case .sourceControl(_, _, .revision(let name)):
-            return "==\(name)"
+            return nil
         case .sourceControl(_, _, .upToNextMajor(let baseVersion)):
             if flexibleVersions {
                 return ">=\(baseVersion),<\(baseVersion.nextMajor)"
