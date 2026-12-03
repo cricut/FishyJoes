@@ -4,125 +4,87 @@ indirect enum SwiftDefaultExpression: Equatable {
     case nilLiteral
     case boolLiteral(Bool)
     case integerLiteral(String)
-    case floatingPointLiteral(String)
-    case implicitMember(String)
-    case memberAccess([String])
-    case call(callee: SwiftDefaultExpression, arguments: [SwiftDefaultExpression])
+    case floatingPointLiteral(Double)
+    case other(String)
 
-    static func parse(_ value: String) -> SwiftDefaultExpression? {
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        switch trimmed {
+    static func parse(_ value: String) -> SwiftDefaultExpression {
+        switch value.trimmingCharacters(in: .whitespacesAndNewlines) {
         case "nil":
             return .nilLiteral
         case "true":
             return .boolLiteral(true)
         case "false":
             return .boolLiteral(false)
-        default:
-            break
+        case let value where matches(value, intMatcher):
+            return .integerLiteral(value)
+        case let value where matches(value, floatMatcher):
+            guard let doubleValue = Double(value) else { return .other(value) }
+            return .floatingPointLiteral(doubleValue)
+        case let value:
+            return .other(value)
         }
-
-        if isIntegerLiteral(trimmed) {
-            return .integerLiteral(trimmed)
-        }
-        if isFloatingPointLiteral(trimmed) {
-            return .floatingPointLiteral(trimmed)
-        }
-        if trimmed.hasSuffix("()") {
-            let calleeText = String(trimmed.dropLast(2))
-            guard let callee = parseMemberAccess(calleeText) else {
-                return nil
-            }
-            return .call(callee: callee, arguments: [])
-        }
-        return parseMemberAccess(trimmed)
     }
 
-    private static func parseMemberAccess(_ value: String) -> SwiftDefaultExpression? {
-        if value.hasPrefix(".") {
-            let member = String(value.dropFirst())
-            guard isIdentifier(member) else {
-                return nil
-            }
-            return .implicitMember(member)
-        }
+    static let intMatcher = try! NSRegularExpression(
+        pattern: #"^-?[0-9]+$"#
+    )
 
-        let components = value.split(separator: ".").map(String.init)
-        guard components.count > 1,
-              components.allSatisfy(isIdentifier) else {
-            return nil
-        }
-        return .memberAccess(components)
-    }
+    static let floatMatcher = try! NSRegularExpression(
+        pattern: #"^-?([0-9]+\.[0-9]*|[0-9]*\.[0-9]+)([eE][+-]?[0-9]+)?$"#
+    )
 
-    private static func isIntegerLiteral(_ value: String) -> Bool {
-        matches(value, #"^-?[0-9]+$"#)
-    }
-
-    private static func isFloatingPointLiteral(_ value: String) -> Bool {
-        matches(value, #"^-?([0-9]+\.[0-9]*|[0-9]*\.[0-9]+)([eE][+-]?[0-9]+)?$"#)
-    }
-
-    private static func isIdentifier(_ value: String) -> Bool {
-        matches(value, #"^[A-Za-z_][A-Za-z0-9_]*$"#)
-    }
-
-    private static func matches(_ value: String, _ pattern: String) -> Bool {
-        value.range(of: pattern, options: .regularExpression) != nil
+    private static func matches(_ value: String, _ pattern: NSRegularExpression) -> Bool {
+        pattern.firstMatch(in: value, range: NSRange(location: 0, length: value.utf16.count)) != nil
     }
 }
 
 extension SwiftDefaultExpression {
-    var swiftIntegerLimitValue: String? {
-        guard case let .memberAccess(components) = self,
-              components.count == 2
-        else {
-            return nil
-        }
-
-        switch (components[0], components[1]) {
-        case ("Int8", "min"):
+    var intLiteral: String? {
+        switch self {
+        case .integerLiteral(let intString):
+            return intString
+        case .other("Int8.min"):
             return String(Int8.min)
-        case ("Int8", "max"):
+        case .other("Int8.max"):
             return String(Int8.max)
-        case ("Int16", "min"):
+        case .other("Int16.min"):
             return String(Int16.min)
-        case ("Int16", "max"):
+        case .other("Int16.max"):
             return String(Int16.max)
-        case ("Int32", "min"):
+        case .other("Int32.min"):
             return String(Int32.min)
-        case ("Int32", "max"):
+        case .other("Int32.max"):
             return String(Int32.max)
-        case ("Int64", "min"):
+        case .other("Int64.min"):
             return String(Int64.min)
-        case ("Int64", "max"):
+        case .other("Int64.max"):
             return String(Int64.max)
-        case ("Int", "min"):
+        case .other("Int.min"):
             print("WARNING: Int.min cannot be used as an exported default parameter, as its value depends on the platform")
             return nil
-        case ("Int", "max"):
+        case .other("Int.max"):
             print("WARNING: Int.max cannot be used as an exported default parameter, as its value depends on the platform")
             return nil
-        case ("UInt8", "min"):
+        case .other("UInt8.min"):
             return String(UInt8.min)
-        case ("UInt8", "max"):
+        case .other("UInt8.max"):
             return String(UInt8.max)
-        case ("UInt16", "min"):
+        case .other("UInt16.min"):
             return String(UInt16.min)
-        case ("UInt16", "max"):
+        case .other("UInt16.max"):
             return String(UInt16.max)
-        case ("UInt32", "min"):
+        case .other("UInt32.min"):
             return String(UInt32.min)
-        case ("UInt32", "max"):
+        case .other("UInt32.max"):
             return String(UInt32.max)
-        case ("UInt64", "min"):
+        case .other("UInt64.min"):
             return String(UInt64.min)
-        case ("UInt64", "max"):
+        case .other("UInt64.max"):
             return String(UInt64.max)
-        case ("UInt", "min"):
+        case .other("UInt.min"):
             print("WARNING: UInt.min cannot be used as an exported default parameter, as its value depends on the platform")
             return nil
-        case ("UInt", "max"):
+        case .other("UInt.max"):
             print("WARNING: UInt.max cannot be used as an exported default parameter, as its value depends on the platform")
             return nil
         default:
@@ -130,32 +92,19 @@ extension SwiftDefaultExpression {
         }
     }
 
-    var swiftFloatingPointConstantLiteral: String? {
-        guard let value = swiftFloatingPointConstantValue else {
+    var floatLiteral: String? {
+        let value: Double
+        switch self {
+        case let .floatingPointLiteral(doubleValue):
+            value = doubleValue
+        case .other("Double.ulpOfOne.squareRoot()"):
+            value = Double.ulpOfOne.squareRoot()
+        default:
             return nil
         }
         return String(value)
             .replacingOccurrences(of: "e", with: "E")
             .replacingOccurrences(of: "E-0", with: "E-")
             .replacingOccurrences(of: "E+0", with: "E+")
-    }
-
-    private var swiftFloatingPointConstantValue: Double? {
-        switch self {
-        case let .floatingPointLiteral(value):
-            return Double(value)
-        case .memberAccess(["Double", "ulpOfOne"]):
-            return Double.ulpOfOne
-        case let .call(callee, arguments):
-            guard arguments.isEmpty,
-                  case let .memberAccess(components) = callee,
-                  components.last == "squareRoot" else {
-                return nil
-            }
-            let receiver = SwiftDefaultExpression.memberAccess(Array(components.dropLast()))
-            return receiver.swiftFloatingPointConstantValue?.squareRoot()
-        default:
-            return nil
-        }
     }
 }

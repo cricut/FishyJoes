@@ -305,23 +305,13 @@ final class PythonTranslator: Translator {
     }
 
     func python(value: String) -> String? {
-        guard let expression = SwiftDefaultExpression.parse(value) else {
-            return nil
-        }
-
-        switch expression {
+        switch SwiftDefaultExpression.parse(value) {
         case .nilLiteral:
             return "None"
         case let .boolLiteral(value):
             return value ? "True" : "False"
-        case let .integerLiteral(value), let .floatingPointLiteral(value):
-            return value
-        case .memberAccess:
-            return expression.swiftIntegerLimitValue ?? expression.swiftFloatingPointConstantLiteral
-        case .call:
-            return expression.swiftFloatingPointConstantLiteral
-        case .implicitMember:
-            return nil
+        case let expression:
+            return expression.intLiteral ?? expression.floatLiteral
         }
     }
 
