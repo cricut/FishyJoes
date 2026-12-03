@@ -81,21 +81,19 @@ MyGreatLibrary/bindings/
 │   └── test/
 │       └── example_test.dart
 ├── python/
+│   ├── pyproject.toml    // Workspace project, includes the 2 nested projects
+│   ├── dist/    // Not committed
+│   │   └── mygreatlibrary-0.0.1-py3-none-{platform}.whl
 │   ├── generated/
 │   │   ├── pyproject.toml
-│   │   ├── dist/    // Not committed
-│   │   │   └── mygreatlibrary-0.0.1-py3-none-{platform}.whl
 │   │   └── src/
 │   │       └── mygreatlibrary/
 │   │           ├── __init__.py
-│   │           ├── __init__.pyi
 │   │           ├── _native.py
 │   │           ├── _declarations.h
-│   │           ├── _generated_declarations.h
 │   │           ├── py.typed
 │   │           ├── Path.py
 │   │           └── native/    // Not committed
-│   │               ├── libFishyJoesIotaRuntime.dylib
 │   │               ├── libMyGreatLibrary.dylib
 │   │               └── libMyGreatLibrary-iota.dylib
 │   └── tests/

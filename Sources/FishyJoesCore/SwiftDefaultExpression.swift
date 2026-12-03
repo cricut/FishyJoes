@@ -73,19 +73,10 @@ indirect enum SwiftDefaultExpression: Equatable {
 }
 
 extension SwiftDefaultExpression {
-    var swiftFloatingPointConstantLiteral: String? {
-        guard let value = swiftFloatingPointConstantValue else {
-            return nil
-        }
-        return String(value)
-            .replacingOccurrences(of: "e", with: "E")
-            .replacingOccurrences(of: "E-0", with: "E-")
-            .replacingOccurrences(of: "E+0", with: "E+")
-    }
-
     var swiftIntegerLimitValue: String? {
         guard case let .memberAccess(components) = self,
-              components.count == 2 else {
+              components.count == 2
+        else {
             return nil
         }
 
@@ -137,6 +128,16 @@ extension SwiftDefaultExpression {
         default:
             return nil
         }
+    }
+
+    var swiftFloatingPointConstantLiteral: String? {
+        guard let value = swiftFloatingPointConstantValue else {
+            return nil
+        }
+        return String(value)
+            .replacingOccurrences(of: "e", with: "E")
+            .replacingOccurrences(of: "E-0", with: "E-")
+            .replacingOccurrences(of: "E+0", with: "E+")
     }
 
     private var swiftFloatingPointConstantValue: Double? {

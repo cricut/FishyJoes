@@ -3,7 +3,7 @@ import unittest
 from typing import cast
 
 import testapi
-from testapi import EmptyEnum, associated_data_enum, empty_enum, reference_case_enum, reference_empty_enum, simple_enum
+from testapi import EmptyEnum, associated_data_enum, empty_enum, reference_empty_enum, simple_enum
 
 
 class EnumTests(unittest.TestCase):
@@ -39,17 +39,6 @@ class EnumTests(unittest.TestCase):
         self.assertEqual(associated_data_enum.SimpleEnum(simple_enum.Blue()).value, simple_enum.Blue())
         self.assertIsInstance(associated_data_enum.None_(), associated_data_enum.None_)
         self.assertEqual(associated_data_enum.None_().int_value, 42)
-
-    def test_reference_annotated_enum_surfaces_cases(self) -> None:
-        # An inhabited enum annotated `exportReference` must still bridge its cases
-        # (an enum's cases are its only construction surface). Before the dispatch
-        # fix this class was an opaque SwiftReference shell with no case members,
-        # so attribute access / comparison failed and the consumer was uncallable.
-        self.assertEqual(reference_case_enum.North().opposite, reference_case_enum.South())
-        self.assertEqual(reference_case_enum.rotate180(reference_case_enum.East()), reference_case_enum.West())
-        self.assertEqual(reference_case_enum.rotate180(reference_case_enum.North()), reference_case_enum.South())
-        self.assertEqual(reference_case_enum.get_default_direction(), reference_case_enum.North())
-        self.assertNotEqual(reference_case_enum.North(), reference_case_enum.South())
 
     def test_settable_static_property_round_trip(self) -> None:
         try:

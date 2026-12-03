@@ -159,10 +159,8 @@ public class FishyJoesContext {
         addHeader(to: fragment, "import typing")
         addHeader(to: fragment, "import types")
         for dependency in module.dependencies {
-            // TODO: get correct package name here
             addHeader(to: fragment, "import \(PythonNamingConventions.moduleImportName(swift: dependency))")
         }
-        // TODO: parse a a little better
 
         addHeader(to: fragment, "from \(fragment.rootImportName) import _\(module.pythonPackageName)_exported as \(module.pythonPackageName)")
         for additionalImport in additionalImports {
@@ -178,6 +176,7 @@ public class FishyJoesContext {
         addHeader(file: fileName, priority: priority, additionalImport)
     }
 
+    // Duplicate contents of a fragment to a new file
     func duplicate(fragment: SourceFragment, to newDestinationPath: String) -> SourceFragment {
         let newFragment = fragment.duplicate(destinationPath: newDestinationPath)
         if let oldDestinationPath = fragment.destinationPath {
@@ -185,13 +184,6 @@ public class FishyJoesContext {
                 .formUnion(fileHeaders[oldDestinationPath, default: []])
         }
         return newFragment
-    }
-
-    /// A package-level generated test file (the per-package typing gates),
-    /// emitted next to the `src/` tree so the test phases can discover it
-    /// separately from the hand-written `tests/` directory.
-    func pythonTestFragment(_ name: String) -> SourceFragment {
-        SourceFragment(destinationPath: "python/generated/tests/\(name)")
     }
 
     public func translateAll() -> [SourceFragment] {
@@ -308,7 +300,7 @@ public class FishyJoesContext {
         collectedFragments.append(
             contentsOf: pythonClasses.flatMap { $0.fragments(context: self) }
         )
-        // This step needs to be aware of complete graph, so run after fragments are generated
+        // This step needs to be aware of complete inheritance graph, so run after fragments are generated
         pythonTranslator.generateSuperclassImports(context: self)
 
         // Output moduleInfo for FishyJoes packages that depend on this one
@@ -342,6 +334,7 @@ public class FishyJoesContext {
         return headerFragments + collectedFragments.sorted()
     }
 
+    // Fake outermost class to turn the forest of nested classes into an easier-to-process tree of nested classes
     class DummyRootClass<InnerClass: NestedClass>: NestedClass {
         let name = "__root__"
         var innerClasses: [InnerClass] = []
@@ -392,12 +385,7 @@ public class FishyJoesContext {
             return nil
         }
 
-        // `exportReference` forces the opaque-reference path — except for enums.
-        // An enum's cases are its only construction surface, so routing it through
-        // TranslatedReference (which never reads `type.cases`) would silently drop
-        // every case and emit an unconstructable, members-less opaque shell. Enums
-        // are always translated with their cases regardless of the annotation kind.
-        if annotation.kind == .asReference && type.kind != .enum {
+        if annotation.kind == .asReference {
             return TranslatedReference(context: self, type: type)
         }
         switch type.kind {

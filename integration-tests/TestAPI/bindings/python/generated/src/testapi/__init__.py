@@ -14,7 +14,6 @@ from . import primitives
 from . import protocol_fixtures
 from . import python_naming_collisions
 from . import ranges
-from . import reference_case_enum
 from . import reference_empty_enum
 from . import reference_only_types
 from . import results
@@ -60,7 +59,6 @@ from ._primitives_type import Primitives
 from ._protocol_fixtures_type import ProtocolFixtures
 from ._python_naming_collisions_type import PythonNamingCollisions
 from ._ranges_type import Ranges
-from ._reference_case_enum_type import ReferenceCaseEnum
 from ._reference_empty_enum_type import ReferenceEmptyEnum
 from ._reference_only_types_type import ReferenceOnlyTypes
 from ._results_type import Results
@@ -127,7 +125,6 @@ __all__: list[str] = [
     "ProtocolFixtures",
     "PythonNamingCollisions",
     "Ranges",
-    "ReferenceCaseEnum",
     "ReferenceEmptyEnum",
     "ReferenceOnlyTypes",
     "Results",
@@ -176,7 +173,6 @@ __all__: list[str] = [
     "protocol_fixtures",
     "python_naming_collisions",
     "ranges",
-    "reference_case_enum",
     "reference_empty_enum",
     "reference_only_types",
     "results",

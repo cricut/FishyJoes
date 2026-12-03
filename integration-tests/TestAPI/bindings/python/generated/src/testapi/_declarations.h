@@ -442,28 +442,6 @@ void TestAPI_Ranges_setup(
     fishyjoes_env envRef,
     created_host_ref * outExn
 );
-typedef intptr_t (*TestAPI_ReferenceCaseEnum_DiscriminatorFn)(unowned_host_ref obj, created_host_ref * outExn);
-typedef created_host_ref (*TestAPI_ReferenceCaseEnum_NorthConstructorFn)(created_host_ref * _outExn);
-typedef void (*TestAPI_ReferenceCaseEnum_NorthExtractorFn)(unowned_host_ref obj, created_host_ref * _outExn);
-typedef created_host_ref (*TestAPI_ReferenceCaseEnum_SouthConstructorFn)(created_host_ref * _outExn);
-typedef void (*TestAPI_ReferenceCaseEnum_SouthExtractorFn)(unowned_host_ref obj, created_host_ref * _outExn);
-typedef created_host_ref (*TestAPI_ReferenceCaseEnum_EastConstructorFn)(created_host_ref * _outExn);
-typedef void (*TestAPI_ReferenceCaseEnum_EastExtractorFn)(unowned_host_ref obj, created_host_ref * _outExn);
-typedef created_host_ref (*TestAPI_ReferenceCaseEnum_WestConstructorFn)(created_host_ref * _outExn);
-typedef void (*TestAPI_ReferenceCaseEnum_WestExtractorFn)(unowned_host_ref obj, created_host_ref * _outExn);
-void TestAPI_ReferenceCaseEnum_setup(
-    fishyjoes_env envRef,
-    TestAPI_ReferenceCaseEnum_DiscriminatorFn discriminator,
-    TestAPI_ReferenceCaseEnum_NorthConstructorFn northConstructor,
-    TestAPI_ReferenceCaseEnum_NorthExtractorFn northExtractor,
-    TestAPI_ReferenceCaseEnum_SouthConstructorFn southConstructor,
-    TestAPI_ReferenceCaseEnum_SouthExtractorFn southExtractor,
-    TestAPI_ReferenceCaseEnum_EastConstructorFn eastConstructor,
-    TestAPI_ReferenceCaseEnum_EastExtractorFn eastExtractor,
-    TestAPI_ReferenceCaseEnum_WestConstructorFn westConstructor,
-    TestAPI_ReferenceCaseEnum_WestExtractorFn westExtractor,
-    created_host_ref * outExn
-);
 void TestAPI_ReferenceEmptyEnum_setup(
     fishyjoes_env envRef,
     created_host_ref * outExn
@@ -1549,11 +1527,6 @@ created_host_ref __iota_TestAPI_Ranges_echoUInt8Range(
 created_host_ref __iota_TestAPI_Ranges_echoUIntRange(
     fishyjoes_env envRef,
     unowned_host_ref range,
-    created_host_ref * _exn
-);
-created_host_ref __iota_TestAPI_ReferenceCaseEnum_rotate180(
-    fishyjoes_env envRef,
-    unowned_host_ref direction,
     created_host_ref * _exn
 );
 intptr_t __iota_TestAPI_ReferenceEmptyEnum_aStaticMethod(
@@ -2751,15 +2724,6 @@ created_host_ref __iota_get_TestAPI_Ranges_uInt8Range(
 );
 created_host_ref __iota_get_TestAPI_Ranges_uIntRange(
     fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-created_host_ref __iota_get_TestAPI_ReferenceCaseEnum_defaultDirection(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-created_host_ref __iota_get_TestAPI_ReferenceCaseEnum_opposite(
-    fishyjoes_env envRef,
-    unowned_host_ref _iotaThis,
     created_host_ref * _exn
 );
 intptr_t __iota_get_TestAPI_ReferenceEmptyEnum_aStaticProperty(

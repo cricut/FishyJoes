@@ -1,4 +1,5 @@
 public enum PythonNamingConventions {
+    /// Name of the python package, as it appears in pyproject.toml and the index
     public static func moduleDistributionName(swift name: String) -> String {
         name
             .replacingOccurrences(of: "_", with: "-")
@@ -6,6 +7,7 @@ public enum PythonNamingConventions {
             .lowercased()
     }
 
+    /// Name of the python package, as it is imported by python code
     public static func moduleImportName(swift name: String) -> String {
         name
             .replacingOccurrences(of: "-", with: "_")
@@ -13,6 +15,11 @@ public enum PythonNamingConventions {
             .lowercased()
     }
 
+    /// The python namespace that lives next to a type and holds nested classes (and more for enums).
+    /// For example:
+    ///  - The swift type "OuterType" would have the python type "OuterType" and namespace "outer_type"
+    ///  - The swift type "OuterType.InnerType" would have the python type "outer_type.InnerType" and namespace "outer_type.inner_type"
+    /// Extra mangling will occur if resulting namespace conflicts with original type or python builtin
     public static func namespaceFor(typeName: String) -> String {
         var result = snakify(typeName)
         // Namespace must be different from type name for python to work correctly.
@@ -22,6 +29,7 @@ public enum PythonNamingConventions {
         return PythonClass.deforbidify(result, localVar: true)
     }
 
+    /// Splits a swift qualified name into a namespaced python name
     public static func splitIntoNamespaces(_ name: String) -> (namespaces: [String], name: String) {
         let parts = name.split(separator: ".").map(String.init)
         return (parts.dropLast().map(namespaceFor(typeName:)), PythonClass.deforbidify(parts.last!, localVar: true))

@@ -17,7 +17,6 @@ from . import _external_witness__test_optionals_protocol_implementation as _test
 from . import _external_witness__test_properties_protocol_implementation as _testapi_ExternalWitness_TestPropertiesProtocol_impl
 from . import _external_witness_a_protocol_implementation as _testapi_ExternalWitness_AProtocol_impl
 from . import _methods_implementation as _testapi_Methods_impl
-from . import _reference_case_enum_implementation as _testapi_ReferenceCaseEnum_impl
 from . import _shade_implementation as _testapi_Shade_impl
 from . import _shadow_box_implementation as _testapi_ShadowBox_impl
 from . import _simple_enum_implementation as _testapi_SimpleEnum_impl
@@ -120,34 +119,6 @@ _testapi_AssociatedDataEnum_new_simpleEnum: typing.TypeAlias = typing.Callable[[
 _testapi_AssociatedDataEnum_extract_simpleEnum: typing.TypeAlias = typing.Callable[[
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.OutCreatedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ReferenceCaseEnum_new_north: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ReferenceCaseEnum_extract_north: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ReferenceCaseEnum_new_south: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ReferenceCaseEnum_extract_south: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ReferenceCaseEnum_new_east: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ReferenceCaseEnum_extract_east: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ReferenceCaseEnum_new_west: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ReferenceCaseEnum_extract_west: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.OutCreatedRef
 ], None]
 _testapi_ShadowBox_new_shade: typing.TypeAlias = typing.Callable[[
@@ -483,18 +454,6 @@ TestAPI_PythonNamingCollisions_setup: typing.Callable[[
 TestAPI_Ranges_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Ranges_setup'))
-TestAPI_ReferenceCaseEnum_setup: typing.Callable[[
-    fishyjoes_runtime.EnvRef,
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], int],
-    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], None],
-    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], None],
-    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], None],
-    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], None],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_ReferenceCaseEnum_setup'))
 TestAPI_ReferenceEmptyEnum_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_ReferenceEmptyEnum_setup'))
@@ -2578,22 +2537,6 @@ def ensure_loaded() -> None:
             # print(f"setting up TestAPI.Ranges")
             testapi.fishyjoes_type_setup.TestAPI_Ranges_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-            )
-
-        @fishyjoes_runtime.eval_once_now('setup_TestAPI.ReferenceCaseEnum') # type: ignore[unused-ignore,no-redef]
-        def setup_TestAPI_ReferenceCaseEnum() -> None:
-            # print(f"setting up TestAPI.ReferenceCaseEnum")
-            testapi.fishyjoes_type_setup.TestAPI_ReferenceCaseEnum_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-                _testapi_ReferenceCaseEnum_impl.enum_discriminator,
-                _testapi_ReferenceCaseEnum_impl.new_north,
-                _testapi_ReferenceCaseEnum_impl.extract_north,
-                _testapi_ReferenceCaseEnum_impl.new_south,
-                _testapi_ReferenceCaseEnum_impl.extract_south,
-                _testapi_ReferenceCaseEnum_impl.new_east,
-                _testapi_ReferenceCaseEnum_impl.extract_east,
-                _testapi_ReferenceCaseEnum_impl.new_west,
-                _testapi_ReferenceCaseEnum_impl.extract_west,
             )
 
         @fishyjoes_runtime.eval_once_now('setup_TestAPI.ReferenceEmptyEnum') # type: ignore[unused-ignore,no-redef]
