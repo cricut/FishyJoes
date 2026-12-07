@@ -65,10 +65,10 @@ struct TranslatedResult: TranslatedType {
             .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "dyn_types", type: success.pythonType.metaTypeTuple) { fragment in
+            .value(name: "success_dyn_types", type: success.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(success.pythonType.dynamicsStringAsTuple),")
             },
-            .value(name: "dyn_types", type: failure.pythonType.metaTypeTuple) { fragment in
+            .value(name: "failure_dyn_types", type: failure.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(failure.pythonType.dynamicsStringAsTuple),")
             },
         ]

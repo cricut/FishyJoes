@@ -59,13 +59,13 @@ struct TranslatedDictionary: TranslatedType {
 
     func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
         return [
-            .value(name: "typeName", type: .str) { fragment in
+            .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "dyn_type", type: keyType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "key_dyn_type", type: keyType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(keyType.pythonType.dynamicsStringAsTuple),")
             },
-            .value(name: "dyn_type", type: valueType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "value_dyn_type", type: valueType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(valueType.pythonType.dynamicsStringAsTuple),")
             },
         ]

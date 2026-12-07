@@ -62,7 +62,7 @@ struct TranslatedRange: TranslatedType {
             .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "dyn_types", type: bound.pythonType.metaTypeTuple) { fragment in
+            .value(name: "bound_dyn_types", type: bound.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(bound.pythonType.dynamicsStringAsTuple),")
             },
         ]

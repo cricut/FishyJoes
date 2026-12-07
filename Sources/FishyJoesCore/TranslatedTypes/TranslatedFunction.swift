@@ -129,7 +129,7 @@ struct TranslatedFunction: TranslatedType {
             return []
         }
         return [
-            .value(name: "typeName", type: .str) { fragment in
+            .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
         ] + parameters.enumerated().map { (index, param) in

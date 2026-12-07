@@ -54,7 +54,7 @@ struct TranslatedSet: TranslatedType {
             .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "dyn_types", type: elementType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "element_dyn_types", type: elementType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(elementType.pythonType.dynamicsStringAsTuple),")
             },
         ]
