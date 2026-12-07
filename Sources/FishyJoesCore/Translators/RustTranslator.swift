@@ -77,6 +77,7 @@ final class RustTranslator: Translator {
             case is TranslatedArray: setup.append("fishyjoes::setup_array(\(rustString(name)));")
             // Iota hands a Set to the host exactly like an array (length, values, constructor)
             case is TranslatedSet: setup.append("fishyjoes::setup_array(\(rustString(name)));")
+            case is TranslatedDictionary: setup.append("fishyjoes::setup_dictionary(\(rustString(name)));")
             case is TranslatedResult: setup.append("fishyjoes::setup_result(\(rustString(name)));")
             case is TranslatedFuture: setup.append("fishyjoes::setup_future(\(rustString(name)));")
             case let f as TranslatedFunction where !f.isAsync:
@@ -299,7 +300,7 @@ final class RustTranslator: Translator {
         for m in methods {
             let annotation = m.exportAnnotation
             if m.isDefaultImplementation { skip("\(owner).\(m.name): protocol default"); continue }
-            if m.isMutating { skip("\(owner).\(m.name): mutating methods are not in the Rust spike"); continue }
+            if m.isMutating && isValue { skip("\(owner).\(m.name): mutating methods on value types are not in the Rust spike"); continue }
             var params: [(name: String, type: String)] = []
             var localNames: [String] = []
             var bad: String?
@@ -419,6 +420,10 @@ final class RustTranslator: Translator {
             return rustType(o.wrapped, context: context, supported: supported).map { "Option<\($0)>" }
         case let a as TranslatedArray:
             return rustType(a.elementType, context: context, supported: supported).map { "Vec<\($0)>" }
+        case let d as TranslatedDictionary:
+            guard let k = rustType(d.keyType, context: context, supported: supported),
+                  let v = rustType(d.valueType, context: context, supported: supported) else { return nil }
+            return "fishyjoes::Dict<\(k), \(v)>"
         case let set as TranslatedSet:
             // A Vec, not a HashSet: generated types don't implement Hash or Eq
             return rustType(set.elementType, context: context, supported: supported).map { "Vec<\($0)>" }

@@ -514,6 +514,20 @@ impl<T: Iota> Iota for Vec<T> {
     }
 }
 
+/// Swift `Dictionary`, as key/value pairs in Swift's order (generated keys don't implement Hash or Eq).
+#[derive(Clone, Debug, Default)]
+pub struct Dict<K, V>(pub Vec<(K, V)>);
+struct DictObj(Vec<(Owned, Owned)>);
+impl<K: Iota, V: Iota> Iota for Dict<K, V> {
+    iota_object_c!();
+    fn to_obj(&self) -> Obj {
+        new_obj(DictObj(self.0.iter().map(|(k, v)| (Owned(k.to_obj()), Owned(v.to_obj()))).collect()))
+    }
+    unsafe fn peek_obj(o: Obj) -> Self {
+        Dict(get::<DictObj>(o).0.iter().map(|(k, v)| (K::peek_obj(k.0), V::peek_obj(v.0))).collect())
+    }
+}
+
 struct ResultObj {
     ok: bool,
     contents: Owned,
@@ -619,6 +633,33 @@ extern "C" fn array_ctor(_: *mut c_void, values: *const Obj, len: i32, exn: Exn)
     guard(exn, || unsafe {
         let items = (0..len as usize).map(|i| Owned(new_ref(*values.add(i)))).collect();
         new_obj(ArrayObj(items))
+    })
+}
+
+/// Iota hands a dictionary over like an array of `length` pairs, keys and values interleaved.
+pub fn setup_dictionary(name: &str) {
+    let n = utf16z(name);
+    let mut exn: Obj = null_mut();
+    unsafe {
+        FishyJoesCommonRuntime_collection_setup(env(), n.as_ptr(), dict_len as Raw, dict_values as Raw, dict_ctor as Raw, CTX, &mut exn)
+    };
+    report_exn(name, exn);
+}
+extern "C" fn dict_len(_: *mut c_void, o: Obj, exn: Exn) -> i32 {
+    guard(exn, || unsafe { get::<DictObj>(o).0.len() as i32 })
+}
+extern "C" fn dict_values(_: *mut c_void, o: Obj, out: *mut Obj, exn: Exn) {
+    guard(exn, || unsafe {
+        for (i, (k, v)) in get::<DictObj>(o).0.iter().enumerate() {
+            *out.add(2 * i) = new_ref(k.0);
+            *out.add(2 * i + 1) = new_ref(v.0);
+        }
+    })
+}
+extern "C" fn dict_ctor(_: *mut c_void, values: *const Obj, len: i32, exn: Exn) -> Obj {
+    guard(exn, || unsafe {
+        let pairs = (0..len as usize).map(|i| (Owned(new_ref(*values.add(2 * i))), Owned(new_ref(*values.add(2 * i + 1))))).collect();
+        new_obj(DictObj(pairs))
     })
 }
 
