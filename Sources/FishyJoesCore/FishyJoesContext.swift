@@ -25,6 +25,7 @@ public class FishyJoesContext {
     let iotaTranslator = IotaTranslator()
     let cSharpTranslator = CSharpTranslator()
     let dartTranslator = DartTranslator()
+    let rustTranslator = RustTranslator()
 
     lazy var translators: [Translator] = [
         nodeTranslator,
@@ -33,6 +34,7 @@ public class FishyJoesContext {
         iotaTranslator,
         cSharpTranslator,
         dartTranslator,
+        rustTranslator,
     ]
 
     enum TranslatedTypeOrAlias {

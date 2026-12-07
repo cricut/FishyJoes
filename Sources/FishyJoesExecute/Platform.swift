@@ -22,6 +22,8 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
     case kotlinAndroid(AndroidArchitecture)
     case cSharp
     case dart
+    /// Rust on Iota (spike). Not in allCases: generation always runs for every target anyway.
+    case rust
 
     struct AndroidArchitecture: Hashable, CaseIterable {
         let name: String
@@ -59,6 +61,8 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             return "cSharp"
         case .dart:
             return "dart"
+        case .rust:
+            return "rust"
         }
     }
 
@@ -74,7 +78,7 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
         switch self {
         case .wasm, .kotlinAndroid:
             return false
-        case .node, .kotlinSystem, .cSharp, .dart:
+        case .node, .kotlinSystem, .cSharp, .dart, .rust:
             return true
         }
     }
@@ -167,7 +171,7 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             args.append(contentsOf: ["-Xswiftc", "-Xclang-linker", "-Xswiftc", "-mexec-model=reactor"])
 
             env = ["WASM_ONLY": "1"]
-        case .node, .kotlinSystem, .dart:
+        case .node, .kotlinSystem, .dart, .rust:
             #if os(macOS)
             swiftBuild = [Platform.nativeMacSwiftBuild]
             args.append(contentsOf: ["-Xlinker", "-rpath", "-Xlinker", "@loader_path"])
@@ -257,7 +261,7 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             fatalError("dynamic linking is currently unsupported in wasm")
         case .kotlinAndroid:
             return "lib\(lib).so"
-        case .node, .kotlinSystem, .cSharp, .dart:
+        case .node, .kotlinSystem, .cSharp, .dart, .rust:
             #if os(macOS)
             return "lib\(lib).dylib"
             #elseif os(Linux)
@@ -309,6 +313,7 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             fatalError("unknown host OS")
             #endif
         case .dart: return "dart"
+        case .rust: return "rust"
         }
     }
 
@@ -355,6 +360,8 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             #else
             fatalError("unknown host OS")
             #endif
+        case .rust:
+            return "bindings/rust/generated/lib"
         }
     }
 
@@ -365,6 +372,7 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
         case .kotlinSystem, .kotlinAndroid: return "Kotlin JNI bindings for \(config.module)"
         case .cSharp: return "C# bindings for \(config.module)"
         case .dart: return "Dart bindings for \(config.module)"
+        case .rust: return "Rust bindings for \(config.module)"
         }
     }
 

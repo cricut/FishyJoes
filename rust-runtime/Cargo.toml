@@ -1,0 +1,8 @@
+[package]
+name = "fishyjoes-runtime"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Host side of FishyJoes' Iota C ABI for Rust (spike)"
+
+[dependencies]

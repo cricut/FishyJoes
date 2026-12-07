@@ -1,0 +1,13 @@
+.build/
+Packages/
+.swiftpm/
+.github/
+Package.resolved
+bindings/swift-interfaces/generated/
+bindings/ts/
+bindings/kotlin/
+bindings/c-sharp/
+bindings/dart/
+bindings/workflows/
+bindings/rust/generated/lib/
+target/

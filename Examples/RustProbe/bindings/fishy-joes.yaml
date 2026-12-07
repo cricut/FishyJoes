@@ -1,0 +1,6 @@
+module: RustProbe
+publishRepository: github.com/cricut/RustProbe
+requiredModules: []
+extraDynamicLibraries: []
+excludeSources: []
+flexibleVersions: false

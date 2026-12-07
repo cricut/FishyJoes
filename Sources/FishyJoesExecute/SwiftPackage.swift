@@ -100,7 +100,11 @@ extension SwiftPackage.Dependency {
     }
 
     var localPath: String {
-        return url.scheme == "file" || url.scheme == nil ? url.path : ".build/checkouts/\(url.lastPathComponent)"
+        if url.scheme == "file" || url.scheme == nil { return url.path }
+        // `swift package edit <name> --path …` leaves a symlink in Packages/ and no checkout.
+        let edited = "Packages/\(url.deletingPathExtension().lastPathComponent)"
+        if FileManager.default.fileExists(atPath: edited) { return edited }
+        return ".build/checkouts/\(url.lastPathComponent)"
     }
 
     enum GradleVersion: Equatable {
