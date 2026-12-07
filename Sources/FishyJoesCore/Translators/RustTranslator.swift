@@ -14,9 +14,25 @@ final class RustTranslator: Translator {
     required init() {}
 
     private var skipped: [String] = []
+    /// Dependency modules that have a generated Rust crate: module name -> the Swift type names that crate generated.
+    private var depCrates: [String: Set<String>] = [:]
+
+    /// `<dep>/bindings/swift-interfaces/generated/<M>.fishyjoesmodule` -> `<dep>/bindings/rust/generated/types.txt`
+    private func loadDependencyCrates(context: FishyJoesContext) {
+        depCrates = [:]
+        for (_, modulePath) in context.requiredModulePaths {
+            let moduleName = ((modulePath as NSString).lastPathComponent as NSString).deletingPathExtension
+            let bindings = ((modulePath as NSString).deletingLastPathComponent as NSString).deletingLastPathComponent
+            let manifest = (((bindings as NSString).deletingLastPathComponent as NSString)
+                .appendingPathComponent("rust/generated/types.txt"))
+            guard let text = try? String(contentsOfFile: manifest, encoding: .utf8) else { continue }
+            depCrates[moduleName] = Set(text.split(separator: "\n").map(String.init))
+        }
+    }
 
     func setupFragments(context: FishyJoesContext, generatedTypes: [BetterType]) -> [SourceFragment] {
         skipped = []
+        loadDependencyCrates(context: context)
         let module = context.module.name
         let resolvedTypes = generatedTypes.map { context.resolve(type: $0) }
 
@@ -59,6 +75,8 @@ final class RustTranslator: Translator {
             let name = t.converterType.name
             switch t {
             case is TranslatedArray: setup.append("fishyjoes::setup_array(\(rustString(name)));")
+            // Iota hands a Set to the host exactly like an array (length, values, constructor)
+            case is TranslatedSet: setup.append("fishyjoes::setup_array(\(rustString(name)));")
             case is TranslatedResult: setup.append("fishyjoes::setup_result(\(rustString(name)));")
             case is TranslatedFuture: setup.append("fishyjoes::setup_future(\(rustString(name)));")
             case let f as TranslatedFunction where !f.isAsync:
@@ -187,6 +205,7 @@ final class RustTranslator: Translator {
         lines.append("    static ONCE: std::sync::Once = std::sync::Once::new();")
         lines.append("    ONCE.call_once(|| unsafe {")
         lines.append("        fishyjoes::init();")
+        for dep in depCrates.keys.sorted() { lines.append("        \(dep.lowercased())::init(); // types from \(dep)") }
         lines.append("        \(registerTypes)();")
         lines.append("        let env = fishyjoes::env();")
         for s in setup { lines.append("        \(s)") }
@@ -202,6 +221,9 @@ final class RustTranslator: Translator {
         let fragment = SourceFragment(destinationPath: "rust/generated/src/lib.rs")
         fragment.output(lines.joined(separator: "\n"))
 
+        let manifest = SourceFragment(destinationPath: "rust/generated/types.txt")
+        manifest.output(typeNames.joined(separator: "\n"))
+
         let report = SourceFragment(destinationPath: "rust/generated/UNSUPPORTED.md")
         report.output("# Skipped by the Rust target (\(skipped.count))\n")
         for line in skipped.sorted() { report.output("- \(line)") }
@@ -210,7 +232,7 @@ final class RustTranslator: Translator {
         if !skipped.isEmpty {
             print("WARNING: Rust target skipped \(skipped.count) items; see bindings/rust/generated/UNSUPPORTED.md", to: &errorHandle)
         }
-        return [fragment, report]
+        return [fragment, manifest, report]
     }
 
     // MARK: - Members
@@ -255,6 +277,23 @@ final class RustTranslator: Translator {
             out.append("            fishyjoes::finish::<\(ftype)>(r, exn)")
             out.append("        }")
             out.append("    }")
+            // Classes only: a struct's Rust value is a copy, so a setter on its Swift side would change nothing here
+            if !isValue, !f.isStatic, f.isPubliclyWritable {
+                let setSymbol = "__iota_set_\(owner)_\(annotation.name)".mangled
+                declare("fn \(setSymbol)(env: EnvRef, this: Obj, new_value: <\(ftype) as Iota>::C, exn: Exn);", setSymbol)
+                out.append("    pub fn \(ident("set_" + name))(&self, value: &\(ftype)) -> Result<(), IotaError> {")
+                out.append("        init();")
+                out.append("        unsafe {")
+                out.append("            let mut exn: Obj = null_mut();")
+                out.append("            let this = self.to_c();")
+                out.append("            let c_value = value.to_c();")
+                out.append("            \(setSymbol)(fishyjoes::env(), this, c_value, &mut exn);")
+                out.append("            <Self as Iota>::release_c(this);")
+                out.append("            <\(ftype) as Iota>::release_c(c_value);")
+                out.append("            fishyjoes::finish::<()>((), exn)")
+                out.append("        }")
+                out.append("    }")
+            }
         }
 
         for m in methods {
@@ -380,6 +419,9 @@ final class RustTranslator: Translator {
             return rustType(o.wrapped, context: context, supported: supported).map { "Option<\($0)>" }
         case let a as TranslatedArray:
             return rustType(a.elementType, context: context, supported: supported).map { "Vec<\($0)>" }
+        case let set as TranslatedSet:
+            // A Vec, not a HashSet: generated types don't implement Hash or Eq
+            return rustType(set.elementType, context: context, supported: supported).map { "Vec<\($0)>" }
         case let r as TranslatedResult:
             guard let s = rustType(r.success, context: context, supported: supported),
                   let f = rustType(r.failure, context: context, supported: supported) else { return nil }
@@ -392,6 +434,11 @@ final class RustTranslator: Translator {
         case is TranslatedStruct, is TranslatedEnum, is TranslatedReference:
             guard t.definingModule == context.module, supported.contains(t.sourceType.name) else { return nil }
             return rustName(t, module: context.module.name)
+        case let x as ExternalTranslatedType:
+            // A type from another FishyJoes module: usable when that module has a Rust crate that generated it
+            let dep = x.definingModule.name
+            guard let types = depCrates[dep], types.contains(x.sourceType.name) else { return nil }
+            return "\(dep.lowercased())::\(rustName(x, module: dep))"
         default:
             return nil
         }

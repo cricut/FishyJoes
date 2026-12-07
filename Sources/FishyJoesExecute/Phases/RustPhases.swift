@@ -8,9 +8,16 @@ class RustPhases: IotaPhases, Phases {
 
     /// Cargo.toml and build.rs for the generated crate. The runtime crate comes from this
     /// FishyJoes checkout, like the Dart and C# runtimes do.
-    static func writeCrateFiles(module: String, fishyJoesPath: String) throws {
+    static func writeCrateFiles(module: String, fishyJoesPath: String, dependencyBindings: [String: String] = [:]) throws {
         let root = "bindings/rust/generated"
-        let runtimePath = URL(fileURLWithPath: fishyJoesPath).appendingPathComponent("rust-runtime").standardizedFileURL.path
+        let runtimePath = URL(fileURLWithPath: fishyJoesPath).appendingPathComponent("rust-runtime").resolvingSymlinksInPath().path
+        // Symlinks resolved: one crate reached by two paths would be two crates to cargo (two runtimes, two envs).
+        // Dependency modules that have a generated Rust crate (their types appear in this crate's API)
+        let depLines = dependencyBindings.sorted { $0.key < $1.key }.compactMap { name, bindings -> String? in
+            let crate = URL(fileURLWithPath: bindings).appendingPathComponent("rust/generated").resolvingSymlinksInPath().path
+            guard FileManager.default.fileExists(atPath: "\(crate)/Cargo.toml") else { return nil }
+            return "\(name.lowercased())-fishyjoes = { path = \"\(crate)\" }"
+        }
         let cargo = """
             [package]
             name = "\(module.lowercased())-fishyjoes"
@@ -25,6 +32,7 @@ class RustPhases: IotaPhases, Phases {
 
             [dependencies]
             fishyjoes-runtime = { path = "\(runtimePath)" }
+            \(depLines.joined(separator: "\n"))
 
             """
         let buildRS = """

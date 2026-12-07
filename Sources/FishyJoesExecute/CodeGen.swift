@@ -481,7 +481,11 @@ extension CodeGen {
                 )
             }
 
-            try RustPhases.writeCrateFiles(module: config.module, fishyJoesPath: localFishyJoesPath)
+            try RustPhases.writeCrateFiles(
+                module: config.module,
+                fishyJoesPath: localFishyJoesPath,
+                dependencyBindings: dependencyBindingsPaths.filter { $0.key != config.module }
+            )
 
             let packageInit = try FileTemplater(
                 config: config,
