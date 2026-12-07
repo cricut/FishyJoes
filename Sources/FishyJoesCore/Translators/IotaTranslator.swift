@@ -5,13 +5,16 @@ import SourceryDataModel
 final class IotaTranslator: Translator {
     required init() {}
 
+    /// Represents a C-interface function, from the point of view of some language with types `Ty`.
     struct NativeMethod<Ty> {
+        /// prerequisite lines needed for the declaration, usually typedefs.
         var preludeLines: [String] = []
         var name: String
         var args: [(name: String, type: Ty)]
         var returnType: Ty
     }
 
+    /// C interfaces for outputting into a .h file
     private(set) var cInterfaces: [NativeMethod<String>] = []
 
     func declareCInterface(

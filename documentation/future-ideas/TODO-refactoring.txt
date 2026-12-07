@@ -2,3 +2,7 @@
 - Add helper method "outputWrappedBlockIf" that conditionally indents/wraps based on a boolean
 - per-file separation of generated public methods from private internals for cleaner PRs
 - _iota__default_get_thing -> _iota_get_thing for consitency
+
+
+# Terminology
+- deprecate "formal", prefer "parameter"

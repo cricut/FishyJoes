@@ -241,11 +241,6 @@ extension Documented {
                 guard case .token(let name) = pythonParse else {
                     fatalErr("invalid python name in \(docLine).")
                 }
-                guard name.range(of: #"^[A-Za-z][A-Za-z0-9_]*$"#, options: .regularExpression) != nil,
-                      !PythonNaming.isReserved(name), !PythonNaming.syntaxNames.contains(name)
-                else {
-                    fatalErr("invalid python name '\(name)' in \(docLine). Must be a Python identifier that is not a keyword and does not start with an underscore.")
-                }
                 pythonName = name
             }
 

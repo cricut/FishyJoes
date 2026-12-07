@@ -1,19 +1,5 @@
 import SourceryDataModel
 
-struct IotaCTypes: Hashable, Codable {
-    let created: String
-    let consumed: String
-    let unowned: String
-
-    static var hostRef: Self {
-        return .init(
-            created: "created_host_ref",
-            consumed: "consumed_host_ref",
-            unowned: "unowned_host_ref"
-        )
-    }
-}
-
 protocol TranslatedType {
     var sourceType: BetterType { get }
     var converterType: BetterType { get }
@@ -38,6 +24,22 @@ protocol TranslatedType {
     func pythonSetupTypeAliases(in context: FishyJoesContext) -> [String]
 
     func definitionFragments(in context: FishyJoesContext) -> [SourceFragment]
+}
+
+/// Names of types in the iota C interface. Each type may be referred to in 3 different ways to track ownership convensions.
+struct IotaCTypes: Hashable, Codable {
+    let created: String
+    let consumed: String
+    let unowned: String
+
+    /// Types for any reference to a host-language object
+    static var hostRef: Self {
+        return .init(
+            created: "created_host_ref",
+            consumed: "consumed_host_ref",
+            unowned: "unowned_host_ref"
+        )
+    }
 }
 
 extension TranslatedType {
