@@ -177,7 +177,7 @@ class DartProductClass: DartClass {
                         fragment.output("runtimeType,")
                         let maxPositionalParamsPerObjectHashCall = 20
                         if storedFields.count < maxPositionalParamsPerObjectHashCall - 1 {
-                            fragment.outputMap(storedFields, separator: ", ") { field in
+                            fragment.outputMap(storedFields, separator: ",") { field in
                                 "const DeepCollectionEquality().hash(\(DartClass.deforbidify(field.name)))"
                             }
                         } else {
@@ -192,7 +192,7 @@ class DartProductClass: DartClass {
                                 } else {
                                     fragment.output("Object.hash", newLineTerminated: false)
                                     fragment.outputBlock("(", closeWith: ")", newLineTerminated: false) {
-                                        fragment.outputMap(fieldGroup, separator: ", ") { field in
+                                        fragment.outputMap(fieldGroup, separator: ",") { field in
                                             "const DeepCollectionEquality().hash(\(DartClass.deforbidify(field.name)))"
                                         }
                                     }

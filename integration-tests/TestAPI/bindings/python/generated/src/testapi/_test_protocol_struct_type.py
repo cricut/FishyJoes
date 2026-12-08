@@ -11,6 +11,7 @@ class TestProtocolStruct(TestMethodsProtocol, TestPropertiesProtocol):
     """<!-- FishyJoes.export(TestProtocolStruct) -->"""
 
     corge: str
+
     __slots__: list[str] = [
         'corge',
     ]

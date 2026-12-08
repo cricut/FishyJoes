@@ -10,21 +10,37 @@ class ExampleAsyncForeignSideFunctionsStruct(TestAsyncFunctions):
     """<!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct, python: ExampleAsyncForeignSideFunctionsStruct) -->"""
 
     const42: typing.Final[typing.Callable[[], typing.Awaitable[int]]]
+
     iabs: typing.Final[typing.Callable[[int], typing.Awaitable[int]]]
+
     int_compose: typing.Final[typing.Callable[[typing.Callable[[int], typing.Awaitable[int]], typing.Callable[[int], typing.Awaitable[int]]], typing.Callable[[int], typing.Awaitable[int]]]]
+
     add3_things: typing.Final[typing.Callable[[float, float, int], typing.Awaitable[float]]]
+
     make_list: typing.Final[typing.Callable[[str, str, str, str], typing.Awaitable[list[str]]]]
+
     fifth_thing: typing.Final[typing.Callable[[str, int, float, str, typing.Callable[[], typing.Awaitable[int]]], typing.Awaitable[typing.Callable[[], typing.Awaitable[int]]]]]
+
     six: typing.Final[typing.Callable[[str, int, float, str, typing.Callable[[], typing.Awaitable[int]], int], typing.Awaitable[int]]]
+
     will_throw: typing.Final[typing.Callable[[], typing.Awaitable[int]]]
+
     exercise0_fun: typing.Final[typing.Callable[[typing.Callable[[], typing.Awaitable[int]]], typing.Awaitable[str]]]
+
     exercise1_fun: typing.Final[typing.Callable[[typing.Callable[[int], typing.Awaitable[int]]], typing.Awaitable[str]]]
+
     exercise2_fun: typing.Final[typing.Callable[[typing.Callable[[typing.Callable[[int], typing.Awaitable[int]], typing.Callable[[int], typing.Awaitable[int]]], typing.Callable[[int], typing.Awaitable[int]]]], typing.Awaitable[str]]]
+
     exercise3_fun: typing.Final[typing.Callable[[typing.Callable[[float, float, int], typing.Awaitable[float]]], typing.Awaitable[str]]]
+
     exercise4_fun: typing.Final[typing.Callable[[typing.Callable[[str, str, str, str], typing.Awaitable[list[str]]]], typing.Awaitable[str]]]
+
     exercise5_fun: typing.Final[typing.Callable[[typing.Callable[[str, int, float, str, typing.Callable[[], typing.Awaitable[int]]], typing.Awaitable[typing.Callable[[], typing.Awaitable[int]]]]], typing.Awaitable[str]]]
+
     exercise6_fun: typing.Final[typing.Callable[[typing.Callable[[str, int, float, str, typing.Callable[[], typing.Awaitable[int]], int], typing.Awaitable[int]]], typing.Awaitable[str]]]
+
     thunk_twice_maker_fun: typing.Final[typing.Callable[[typing.Callable[[], typing.Awaitable[None]]], typing.Callable[[], typing.Awaitable[None]]]]
+
     __slots__: list[str] = [
         'const42',
         'iabs',

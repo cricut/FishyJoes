@@ -79,7 +79,7 @@ extension TranslatedProtocol {
                     let resolved = context.resolve(type: parameter.type)
                     line.append("\(resolved.cSharpType.name) \(parameter.name), ")
                 }
-                line.append("out CreatedRef exn) => Catching(out exn, () => ")
+                line.append("out CreatedRef exn) => Catching(out exn, () =>")
                 fragment.outputBlock(line, closeWith: ")),") {
                     let grab = "obj.Peek<\(cSharpType.name)>().\(CSharpClass.deforbidify(upperCaseFirst(method.callName)))(\(method.parameters.map { $0.name }.joined(separator: ", ")))"
                     if resolvedReturnType.cSharpType.isObject {

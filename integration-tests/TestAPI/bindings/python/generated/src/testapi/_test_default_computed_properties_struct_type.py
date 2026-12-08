@@ -10,7 +10,9 @@ class TestDefaultComputedPropertiesStruct(TestDefaultComputedProperties):
     """<!-- FishyJoes.export(TestDefaultComputedPropertiesStruct) -->"""
 
     spam: bool
+
     noot: int
+
     __slots__: list[str] = [
         'spam',
         'noot',

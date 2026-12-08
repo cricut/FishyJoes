@@ -9,6 +9,7 @@ class String_PuttingTypesIntoQuestionablePlaces:
     """<!-- FishyJoes.export(String_PuttingTypesIntoQuestionablePlaces) -->"""
 
     x: typing.Final[str]
+
     __slots__: list[str] = [
         'x',
     ]

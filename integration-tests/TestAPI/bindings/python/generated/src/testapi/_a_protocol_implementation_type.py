@@ -10,7 +10,9 @@ class AProtocolImplementation(AProtocol):
     """<!-- FishyJoes.export(AProtocolImplementation) -->"""
 
     foo: str
+
     baz: bool
+
     __slots__: list[str] = [
         'foo',
         'baz',

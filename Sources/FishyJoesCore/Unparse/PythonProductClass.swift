@@ -51,8 +51,7 @@ class PythonProductClass: PythonClass {
             supersString = declareSupers(context: context)
         }
         fragment.outputBlock("class \(unqualifiedName)\(supersString):") {
-            document(documentation, fragment: fragment)
-            fragment.blankLine()
+            document(documentation, fragment: fragment, isClass: true)
 
             if case .public(let fields) = constructor {
                 for field in fields {
@@ -71,6 +70,7 @@ class PythonProductClass: PythonClass {
                     } else {
                         fragment.output("\(field.storedName): typing.Final[\(type)]")
                     }
+                    fragment.blankLine()
                 }
 
                 fragment.outputBlock("__slots__: list[str] = [") {
@@ -78,8 +78,8 @@ class PythonProductClass: PythonClass {
                         fragment.output("'\(field.storedName)',")
                     }
                 }
-
                 fragment.blankLine()
+
                 fragment.outputBlock("def __init__(", newLineTerminated: false) {
                     fragment.output("self,")
                     for field in fields {
@@ -95,8 +95,8 @@ class PythonProductClass: PythonClass {
                         }
                     }
                 }
-
                 fragment.blankLine()
+
                 fragment.outputBlock("def __repr__(self) -> str:") {
                     // TODO: figure out how to be informative without causing the debugger to infinite loop
                     // let reprParts = fields.map { field in
@@ -121,7 +121,6 @@ class PythonProductClass: PythonClass {
     // output to _type_name_implementation.py
     override func outputCAPIs(to fragment: SourceFragment, context: FishyJoesContext) {
         outputNativeMethodDeclarations(methods: nativeMethods, fragment: fragment)
-        fragment.blankLine()
     }
 
     // output to _type_name_implementation.py
@@ -146,6 +145,7 @@ class PythonProductClass: PythonClass {
                     }
                 }
             }
+            fragment.blankLine()
 
             if !isExternalWitness {
                 ffiFor(fields: fields, fragment: fragment)
@@ -181,6 +181,7 @@ class PythonProductClass: PythonClass {
                     fragment.output("return fishyjoes_runtime.create_ref(\(body))")
                 }
             }
+            fragment.blankLine()
             if field.isMutable {
                 fragment.output("@fishyjoes_runtime.callback('\(field.mangledName)SetterFn')")
                 fragment.output("@fishyjoes_runtime.catch_by_out_ref(default=None)")

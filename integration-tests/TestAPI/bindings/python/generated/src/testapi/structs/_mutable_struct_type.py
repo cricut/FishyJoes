@@ -9,6 +9,7 @@ class MutableStruct:
     """<!-- FishyJoes.export(Structs.MutableStruct) -->"""
 
     i: int
+
     __slots__: list[str] = [
         'i',
     ]

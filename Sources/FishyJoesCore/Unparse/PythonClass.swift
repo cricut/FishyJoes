@@ -116,7 +116,7 @@ class PythonClass {
     // output to _type_name_implementation.py
     func outputCAPIs(to fragment: SourceFragment, context: FishyJoesContext) {
         for (name, type) in setupTypes?.typedefs ?? [:] {
-            fragment.output(" \(name): typing.TypeAlias = \(type.static.name())")
+            fragment.output("\(name): typing.TypeAlias = \(type.static.name())")
         }
     }
 
@@ -148,7 +148,7 @@ class PythonClass {
         return publicFragments + [implementationFragment]
     }
 
-    func document(_ lines: [String], fragment: SourceFragment) {
+    func document(_ lines: [String], fragment: SourceFragment, isClass: Bool) {
         func escape(_ string: String) -> String {
             string
                 .replacingOccurrences(of: #"\"#, with : #"\\"#)
@@ -156,15 +156,21 @@ class PythonClass {
         }
 
         switch lines.count {
-        case 0: ()
+        case 0: return // skip blank line if there's no documentation
         case 1:
             fragment.output(#""""\#(escape(lines[0]))""""#)
+            if isClass {
+                fragment.blankLine()
+            }
         default:
             fragment.output(#"""" "#, newLineTerminated: false)
             for line in lines {
                 fragment.output(escape(line))
             }
             fragment.output(#"""""#)
+            if isClass {
+                fragment.blankLine()
+            }
         }
     }
 
@@ -263,7 +269,7 @@ class PythonClass {
         fragment.output("@property")
         outputDecorators(for: field, to: fragment)
         fragment.outputBlock("def \(name)(self) -> \(field.type.static.name(in: self)):") {
-            document(field.documentation, fragment: fragment)
+            document(field.documentation, fragment: fragment, isClass: false)
             switch field.implementationKind {
             case .explicitBody(let lines):
                 lines.forEach { fragment.output($0) }
@@ -319,7 +325,7 @@ class PythonClass {
         outputDecorators(for: field, to: fragment)
         let typeName = field.type.static.name(in: inClass ? self : nil)
         fragment.outputBlock("def get_\(field.name)(\(parameters.joined(separator: ", "))) -> \(typeName):") {
-            document(field.documentation, fragment: fragment)
+            document(field.documentation, fragment: fragment, isClass: false)
             let functionCall = "_impl.iota_get_\(field.mangledName)(\(ffiParameters.joined(separator: ", ")))"
             PythonClass.outputWithLocalHandlesBlock(fragment, handles) {
                 if field.type.static.isPrimitive {
@@ -389,7 +395,7 @@ class PythonClass {
             }
         }
         fragment.outputBlock(" -> \(method.returnType.static.name(in: inClass ? self : nil)):") {
-            document(method.documentation, fragment: fragment)
+            document(method.documentation, fragment: fragment, isClass: false)
             switch method.implementationKind {
             case .explicitBody(let lines):
                 lines.forEach { fragment.output($0) }

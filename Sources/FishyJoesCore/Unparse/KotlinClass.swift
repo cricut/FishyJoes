@@ -111,7 +111,7 @@ class KotlinClass: NestedClass {
         if external {
             fragment.output("  get() = __jni_get_\(jniName)()\(field.type.toKotlinType)")
             if field.isPubliclyWritable {
-                fragment.output("  set(value) { __jni_set_\(jniName)(value\(field.type.toJVMType)) } ")
+                fragment.output("  set(value) { __jni_set_\(jniName)(value\(field.type.toJVMType)) }")
             }
 
             if field.isStatic {

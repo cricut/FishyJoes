@@ -14,6 +14,7 @@ class Shade:
     """
 
     darkness: float
+
     __slots__: list[str] = [
         'darkness',
     ]

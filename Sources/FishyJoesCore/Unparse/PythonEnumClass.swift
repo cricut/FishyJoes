@@ -70,7 +70,7 @@ class PythonEnumClass: PythonClass {
 
         if !cases.isEmpty {
             baseFragment.outputBlock("class _Base\(unqualifiedName)\(declareSupers(context: context)):") {
-                document(documentation, fragment: baseFragment)
+                document(documentation, fragment: baseFragment, isClass: true)
                 baseFragment.blankLine()
 
                 // Static fields/methods are declared in the associated namespace, not the base class for enums
@@ -90,6 +90,7 @@ class PythonEnumClass: PythonClass {
             output(method: method, to: namespaceFragment, inClass: false)
         }
 
+        baseFragment.blankLine()
         let name = PythonClass.deforbidify(unqualifiedName, localVar: true)
         if cases.isEmpty {
             baseFragment.output("\(name): typing.TypeAlias = typing.Never")

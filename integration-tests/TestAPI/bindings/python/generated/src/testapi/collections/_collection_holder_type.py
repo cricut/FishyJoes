@@ -9,14 +9,23 @@ class CollectionHolder:
     """<!-- FishyJoes.export(Collections.CollectionHolder) -->"""
 
     bool_array: list[bool]
+
     bool_set: set[bool]
+
     bool_dictionary: dict[bool,bool]
+
     integer_array: list[int]
+
     integer_set: set[int]
+
     integer_dictionary: dict[int,int]
+
     string_array: list[str]
+
     string_set: set[str]
+
     string_dictionary: dict[str,str]
+
     __slots__: list[str] = [
         'bool_array',
         'bool_set',

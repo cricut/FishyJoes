@@ -9,7 +9,9 @@ class Tree:
     """<!-- FishyJoes.export(Tree) -->"""
 
     value: typing.Final[int]
+
     children: typing.Final[list[testapi.Tree]]
+
     __slots__: list[str] = [
         'value',
         'children',

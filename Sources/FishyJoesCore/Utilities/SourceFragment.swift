@@ -51,11 +51,6 @@ public class SourceFragment {
     }
 
     public func output(_ line: String, newLineTerminated: Bool = true) {
-        let line = newLineTerminated ? line.replacingOccurrences(of: #"[ \t]+$"#, with: "", options: .regularExpression) : line
-        if line.isEmpty, newLineTerminated, isFreshLine {
-            output()
-            return
-        }
         if isFreshLine {
             stringBuilder.append(currentIndentString)
         }
@@ -72,7 +67,7 @@ public class SourceFragment {
 
     public func outputBlock<R>(_ openingLine: String, closeWith close: String? = nil, newLineTerminated: Bool = true, _ body: () throws -> R) rethrows -> R {
         output(openingLine)
-        let matchingClose: String
+        let matchingClose: String?
         if let close = close {
             matchingClose = close
         } else {
@@ -84,7 +79,7 @@ public class SourceFragment {
             case "[":
                 matchingClose = "]"
             case ":":
-                matchingClose = ""
+                matchingClose = nil
             default:
                 fatalErr("don't know how to close \"\(openingLine)\". Specify explicitly.")
             }
@@ -96,7 +91,9 @@ public class SourceFragment {
         if previousLines.count == 2, previousLines.last == "\n", previousLines.first?.hasSuffix("\n") == true {
             _ = stringBuilder.popLast()
         }
-        output(matchingClose, newLineTerminated: newLineTerminated)
+        if let matchingClose = matchingClose {
+            output(matchingClose, newLineTerminated: newLineTerminated)
+        }
         return result
     }
 

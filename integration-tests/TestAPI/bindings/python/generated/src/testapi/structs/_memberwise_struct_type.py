@@ -16,6 +16,7 @@ class MemberwiseStruct:
         return self._immutable
 
     mutable: str
+
     __slots__: list[str] = [
         '_immutable',
         'mutable',

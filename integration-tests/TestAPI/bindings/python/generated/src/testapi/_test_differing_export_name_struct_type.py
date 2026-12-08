@@ -10,6 +10,7 @@ class TestDifferingExportNameStruct(TestDifferingExportNameProtocolDiffy):
     """<!-- FishyJoes.export(TestDifferingExportNameStruct) -->"""
 
     tata: int
+
     __slots__: list[str] = [
         'tata',
     ]

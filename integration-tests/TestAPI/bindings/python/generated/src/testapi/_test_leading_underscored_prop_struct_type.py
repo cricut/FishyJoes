@@ -10,6 +10,7 @@ class TestLeadingUnderscoredPropStruct(TestLeadingUnderscoredProp):
     """<!-- FishyJoes.export(TestLeadingUnderscoredPropStruct) -->"""
 
     leading_underscore_prop_: str
+
     __slots__: list[str] = [
         'leading_underscore_prop_',
     ]

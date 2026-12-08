@@ -9,6 +9,7 @@ class Error:
     """<!-- FishyJoes.export(Results.Error) -->"""
 
     message: typing.Final[str]
+
     __slots__: list[str] = [
         'message',
     ]
