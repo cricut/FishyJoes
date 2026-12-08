@@ -6,3 +6,4 @@
 
 # Terminology
 - deprecate "formal", prefer "parameter"
+- "deforbidify" is too cute. Replace with something more readable. (escapeKeywords? deconflict? ...)

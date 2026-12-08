@@ -1,7 +1,7 @@
 @_exported import FishyJoesCommonRuntime
 import Foundation
 
-// A handle or pointer to a boxed host object
+/// A handle or pointer to a boxed host-language (i.e. not swift) object
 public typealias HostObject = OpaquePointer?
 public typealias OutHostException = UnsafeMutablePointer<HostObject>
 

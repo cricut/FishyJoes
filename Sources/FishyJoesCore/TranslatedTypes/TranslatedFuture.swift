@@ -57,7 +57,7 @@ struct TranslatedFuture: TranslatedType {
             .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "output_dyn_type", type: output.pythonType.metaTypeTuple) { fragment in
+            .value(name: "output_dyn_types", type: output.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(output.pythonType.dynamicsStringAsTuple),")
             },
         ]

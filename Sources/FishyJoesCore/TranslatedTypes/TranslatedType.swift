@@ -26,7 +26,7 @@ protocol TranslatedType {
     func definitionFragments(in context: FishyJoesContext) -> [SourceFragment]
 }
 
-/// Names of types in the iota C interface. Each type may be referred to in 3 different ways to track ownership convensions.
+/// Names of types in the iota C interface. Each type may be referred to in 3 different ways to track ownership conventions.
 struct IotaCTypes: Hashable, Codable {
     let created: String
     let consumed: String

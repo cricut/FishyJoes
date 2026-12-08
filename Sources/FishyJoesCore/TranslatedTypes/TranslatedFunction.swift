@@ -137,7 +137,7 @@ struct TranslatedFunction: TranslatedType {
                 fragment.output("\(param.pythonType.dynamicsStringAsTuple),")
             }
         } + [
-            .value(name: "ret_dyn_type", type: returnType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "ret_dyn_types", type: returnType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(returnType.pythonType.dynamicsStringAsTuple),")
             }
         ]

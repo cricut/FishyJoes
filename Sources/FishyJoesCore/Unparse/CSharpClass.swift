@@ -1,3 +1,5 @@
+import Foundation
+
 class CSharpClass: NestedClass {
     indirect enum CSType: Hashable, Codable {
         case unit
@@ -110,10 +112,14 @@ class CSharpClass: NestedClass {
             // Renaming automatically (e.g. appending "_") would make the generated
             // interface unstable: adding a nested type could silently rename an
             // unrelated member. Make the conflict the library author's decision.
+            var errorHandle = FileHandle.standardError
             print(
-                "C# member '\(identifier)' of '\(name)' conflicts with nested type "
-                    + "'\(identifier)' in \(self.name). Export the member or the type under a "
-                    + "different C# name, e.g. /// <!-- FishyJoes.export(\(name), cSharp: SomeOtherName) -->"
+                """
+                    WARNING: C# member '\(identifier)' of '\(name)' conflicts with nested type
+                        '\(identifier)' in \(self.name). Export the member or the type under a
+                        different C# name, e.g. /// <!-- FishyJoes.export(\(name), cSharp: SomeOtherName) -->
+                    """,
+                to: &errorHandle
             )
         }
         return identifier
@@ -122,8 +128,8 @@ class CSharpClass: NestedClass {
     func output(field: Variable, to fragment: SourceFragment) {
         document(field.documentation, fragment: fragment)
         let propertyName = memberIdentifier(field.name)
-        let getterMethodName = memberIdentifier("Get\(CSharpClass.deforbidify(field.name))")
-        let setterMethodName = memberIdentifier("Set\(CSharpClass.deforbidify(field.name))")
+        let getterMethodName = memberIdentifier("Get\(field.name)")
+        let setterMethodName = memberIdentifier("Set\(field.name)")
         let selfFormal = field.isStatic ? "" : "\(CSType.object.pInvokeUnownedName) self, "
         let selfArg = field.isStatic ? "" : "thisHandle.ptr, "
         let getterName = field.isDefaultImplementation ? "__iota__default_\(field.mangledName)" : "__iota_get_\(field.mangledName)"

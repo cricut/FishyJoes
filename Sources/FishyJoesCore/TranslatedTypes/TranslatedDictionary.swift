@@ -62,10 +62,10 @@ struct TranslatedDictionary: TranslatedType {
             .value(name: "type_name", type: .str) { fragment in
                 fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
             },
-            .value(name: "key_dyn_type", type: keyType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "key_dyn_types", type: keyType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(keyType.pythonType.dynamicsStringAsTuple),")
             },
-            .value(name: "value_dyn_type", type: valueType.pythonType.metaTypeTuple) { fragment in
+            .value(name: "value_dyn_types", type: valueType.pythonType.metaTypeTuple) { fragment in
                 fragment.output("\(valueType.pythonType.dynamicsStringAsTuple),")
             },
         ]
