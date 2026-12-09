@@ -1,7 +1,7 @@
 - Extract "PythonClass" and similar into multiple, focused files.
-- Add helper method "outputWrappedBlockIf" that conditionally indents/wraps based on a boolean
+- Use new helper `conditionalWrap` to simplify logic throughout codebase
 - per-file separation of generated public methods from private internals for cleaner PRs
-- _iota__default_get_thing -> _iota_get_thing for consitency
+- _iota__default_get_thing -> _iota_get_thing for consistency
 
 
 # Terminology

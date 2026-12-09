@@ -86,24 +86,16 @@ public class CodeGen: ParsableCommand {
     var dependencyConfigs: [String: ProjectConfig]!
     var config: ProjectConfig!
     var packageInfo: SwiftPackage!
-    let packageRootPath = FileManager.default.currentDirectoryPath
-    lazy var editedDependencyPaths = SwiftPMWorkspaceState.current.editedDependencyPaths
 
     lazy var buildConfig: BuildConfiguration = {
         // the "module-bindings" subdirectory is needed to avoid this: https://stackoverflow.com/a/71759561
         let swiftBindingsRoot = "bindings/swift-interfaces/generated/\(config.module)-bindings"
 
         // Assemble a build configuration from passed arguments
-        let localPathsNeeded = packageInfo.dependencyMap.entries.values.map { localPath(for: $0) }
+        let localPathsNeeded = packageInfo.dependencyMap.entries.values.map(\.localPath)
 
-        // FISHYJOES=1 is the signal downstream Package.swift manifests use to decide
-        // whether FishyJoes should be a dependency; do not overload it here. Preferring
-        // resolved local dependency paths in generated bindings packages is its own
-        // behavior with its own switch, set by generated CI and local build flows.
-        let preferResolvedLocalDependencies =
-            ProcessInfo.processInfo.environment["FISHYJOES_PREFER_RESOLVED_LOCAL_DEPS"] == "1"
         var injectedDependencies: [String: PackageDotSwiftDependency.Dependency] = [
-            "FishyJoes": packageDependency(fishyJoesDependency, preferResolvedLocalPath: preferResolvedLocalDependencies)
+            "FishyJoes": .init(from: fishyJoesDependency)
         ]
 
         for moduleName in config.requiredModules {
@@ -112,9 +104,9 @@ public class CodeGen: ParsableCommand {
             }
 
             // Sadly, this needs to be an absolute path because it may by used by several `Package.swift`s in different directories.
-            let repoRoot = URL(fileURLWithPath: localPath(for: dependency)).path
+            let repoRoot = URL(fileURLWithPath: dependency.localPath).path
 
-            injectedDependencies[moduleName] = packageDependency(dependency, preferResolvedLocalPath: preferResolvedLocalDependencies)
+            injectedDependencies[moduleName] = PackageDotSwiftDependency.Dependency(from: dependency)
             injectedDependencies["\(moduleName)-bindings"] = .local(
                 path: "\(repoRoot)/bindings/swift-interfaces/generated/\(moduleName)-bindings"
             )
@@ -136,22 +128,25 @@ public class CodeGen: ParsableCommand {
     lazy var fishyJoesDependency: SwiftPackage.Dependency = {
         guard let fishyJoesDependency = packageInfo.dependencyMap["FishyJoes"] else {
             fatalError(
-                "Couldn't locate a FishyJoes dependency in Package.swift."
-                    + " The bindings package must declare FishyJoes as a package dependency"
-                    + " (named exactly \"FishyJoes\") for fishy-joes to resolve the runtime and templates."
+                """
+                    Couldn't locate a FishyJoes dependency in Package.swift.
+                    The bindings package must declare FishyJoes as a package dependency
+                    (named exactly \"FishyJoes\") for fishy-joes to resolve.
+                    """
             )
         }
-        printAndFlush("Found FishyJoes at: \(localPath(for: fishyJoesDependency))")
+        printAndFlush("Found FishyJoes at: \(fishyJoesDependency.localPath)")
         return fishyJoesDependency
     }()
 
     var platforms: [Platform] = []
 
-    // Whenever any code generation takes place, generate for every language and platform
+    // Whenever any code generation takes place, generate for every language and platform, not just the ones selected for build/test
     lazy var generationPhases: [any Phases] = Platform.allCases.map(phases(for:))
 
     public required init() {}
 
+    /// Create a dummy instance of the CodeGen command to provide context for package-init's templating steps
     static func forTemplating(withConfig config: ProjectConfig) throws -> CodeGen {
         let result = try parse(["generate"])
         result.config = config
@@ -161,31 +156,6 @@ public class CodeGen: ParsableCommand {
 }
 
 extension CodeGen {
-    func localPath(for dependency: SwiftPackage.Dependency) -> String {
-        editedDependencyPaths[dependency.identity.lowercased()] ?? dependency.localPath
-    }
-
-    func absoluteLocalPath(for dependency: SwiftPackage.Dependency) -> String {
-        URL(
-            fileURLWithPath: localPath(for: dependency),
-            relativeTo: URL(fileURLWithPath: packageRootPath, isDirectory: true)
-        ).standardizedFileURL.path
-    }
-
-    func packageDependency(
-        _ dependency: SwiftPackage.Dependency,
-        preferResolvedLocalPath: Bool
-    ) -> PackageDotSwiftDependency.Dependency {
-        if preferResolvedLocalPath, let editedPath = editedDependencyPaths[dependency.identity.lowercased()] {
-            return .local(path: editedPath)
-        }
-
-        return PackageDotSwiftDependency.Dependency(
-            from: dependency,
-            preferResolvedLocalPath: preferResolvedLocalPath
-        )
-    }
-
     public func validate() throws {
         ExternalCommand.verbose = !quiet
 
@@ -201,18 +171,19 @@ extension CodeGen {
             packageInfo = try JSONDecoder().decode(SwiftPackage.self, from: packageJSON)
         } catch let error {
             fatalError(
-                "Couldn't parse the output of `swift package dump-package`: \(error)\n"
-                    + "Check Package.swift for manifest errors (run `swift package dump-package` directly to see them),"
-                    + " and that the toolchain's SwiftPM version matches what this package requires."
+                """
+                Couldn't parse the output of `swift package dump-package`: \(error)
+                Check Package.swift for manifest errors (run `swift package dump-package` directly to see them),
+                and that the toolchain's SwiftPM version matches what this package requires.
+                """
             )
         }
 
         dependencyConfigs = [config.module: config]
         for moduleName in config.requiredModules {
-            guard let dependency = packageInfo.dependencyMap[moduleName] else {
+            guard let dependencyPath = packageInfo.dependencyMap[moduleName]?.localPath else {
                 fatalError("Couldn't locate \(moduleName) in Package.swift, but it's required by fishyjoes.json")
             }
-            let dependencyPath = localPath(for: dependency)
             dependencyConfigs[moduleName] = try ProjectConfig.readFromFile(basePath: dependencyPath)
         }
 
@@ -250,8 +221,7 @@ extension CodeGen {
             guard let dependency = packageInfo.dependencyMap[moduleName] else {
                 fatalError("Couldn't locate \(moduleName) in Package.swift, but it's required by fishyjoes.json")
             }
-            let dependencyPath = localPath(for: dependency)
-            let dependencySourcesPath = "\(dependencyPath)/bindings"
+            let dependencySourcesPath = "\(dependency.localPath)/bindings"
             dependencyBindingsPaths[moduleName] = dependencySourcesPath
         }
         // "bindings/swift-interfaces/generated/\(config.module)-bindings"
@@ -481,7 +451,7 @@ extension CodeGen {
                 .output(overwritingFile: "\(swiftBindingsRoot)/Package.swift")
                 .input(fragment.contents).run()
 
-            let localFishyJoesPath = localPath(for: packageInfo.dependencyMap["FishyJoes"]!)
+            let localFishyJoesPath = packageInfo.dependencyMap["FishyJoes"]!.localPath
             let sourceryDataModelSwift = try String(
                 contentsOfFile: "\(localFishyJoesPath)/Sources/SourceryDataModel/SourceryDataModel.swift"
             )
