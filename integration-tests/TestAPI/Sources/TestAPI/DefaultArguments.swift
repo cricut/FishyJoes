@@ -12,8 +12,6 @@ public enum DefaultArguments {
         "\(value) \(color.hex)"
     }
 
-    // Intentionally exercises a default the generator cannot translate for
-    // every language; the generate step is expected to emit a warning here.
     /// <!-- FishyJoes.export(echoDefaultTolerance) -->
     public static func echoDefaultTolerance(_ tolerance: Double = Double.ulpOfOne.squareRoot()) -> Double {
         tolerance

@@ -126,6 +126,7 @@ void main() async {
     io.stderr.writeln("  or set environment variables GITHUB_USER and GITHUB_TOKEN");
     io.stderr.writeln("");
   }
+  print("using $githubCreds"); // note: this print is fine because the credentials type redacts the token
 
   await io.Directory('native/download-cache/').create(recursive: true);
   for (final tarballSource in tarballSources) {
