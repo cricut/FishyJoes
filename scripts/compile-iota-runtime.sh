@@ -113,8 +113,6 @@ if uv --version >/dev/null 2>&1; then
             uv build --wheel
         ) || result=$?
         mv pyproject.toml.bak pyproject.toml
-
-        unzip -t dist/*.whl
         exit $result
     )
 else

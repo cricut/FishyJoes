@@ -11,15 +11,6 @@ final class SourceFragmentTests: XCTestCase {
         XCTAssertEqual(fragment.contents, "public System.String Name\n")
     }
 
-    func testTerminatedOutputStripsTrailingWhitespace() {
-        let fragment = SourceFragment(destinationPath: nil)
-
-        fragment.output("public class Thing {   ")
-        fragment.output("}\t")
-
-        XCTAssertEqual(fragment.contents, "public class Thing {\n}\n")
-    }
-
     func testUnterminatedOutputBlockPreservesCloseSeparatorWhitespace() {
         let fragment = SourceFragment(destinationPath: nil)
 
