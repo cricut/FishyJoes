@@ -357,4 +357,4 @@ jobs:
 
           cd bindings/python
 
-          uv publish  --verbose
+          uv publish --index some-hypothetical-index --verbose
