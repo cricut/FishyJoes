@@ -27,9 +27,6 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(methods.instance_stored, 6002)
 
     def test_reference_static_property_setters_reach_native(self) -> None:
-        # Covers the metaclass-on-a-SwiftReference-subclass path (_MethodsMeta): the
-        # highest-risk settable-static shape. A getter-only regression, or a setter that
-        # silently rebinds the class attribute instead of calling native, fails here.
         methods = testapi.Methods
         original_modifiable = methods.get_static_modifiable()
         original_stored = methods.get_static_stored()

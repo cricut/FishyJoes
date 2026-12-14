@@ -126,30 +126,6 @@ class AsyncFunctionTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(Exception):
             await async_functions.get_will_throw()()
 
-    # async def test_python_cancellation_ignores_late_swift_completion(self) -> None:
-    #     loop = asyncio.get_running_loop()
-    #     loop_errors = []
-    #
-    #     def capture_loop_error(_loop, context):
-    #         loop_errors.append(context)
-    #
-    #     previous_handler = loop.get_exception_handler()
-    #     loop.set_exception_handler(capture_loop_error)
-    #     try:
-    #         future = async_functions.delayed_const(nanoseconds=50_000_000)
-    #         await asyncio.sleep(0)
-    #
-    #         future.cancel()
-    #
-    #         with self.assertRaises(asyncio.CancelledError):
-    #             await future
-    #
-    #         await asyncio.sleep(0.1)
-    #     finally:
-    #         loop.set_exception_handler(previous_handler)
-    #
-    #     self.assertEqual([], loop_errors)
-
     async def test_python_async_callback_errors_propagate(self) -> None:
         fishyjoes_runtime.Runtime.shared.fallback_event_loop = asyncio.get_running_loop()
 
@@ -162,8 +138,6 @@ class AsyncFunctionTests(unittest.IsolatedAsyncioTestCase):
     async def test_async_method_returning_uint(self) -> None:
         fishyjoes_runtime.Runtime.shared.fallback_event_loop = asyncio.get_running_loop()
 
-        # asyncSleep is exercised in every other language binding but was missing here;
-        # it also covers awaiting a Swift async method that returns the UInt width.
         result = await Methods.create().async_sleep()
         self.assertIsInstance(result, int)
         self.assertGreaterEqual(result, 0)

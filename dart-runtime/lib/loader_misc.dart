@@ -23,7 +23,7 @@ typedef _Foundation_Data_setup<R> =
     );
 
 typedef _UriAbsoluteURIMethod = CreatedRef Function(UnownedRef obj, OutCreatedRef exn);
-typedef _UriConstructor = CreatedRef Function(UnownedRef string, OutCreatedRef exn);
+typedef _UriConstructor = CreatedRef Function(ConsumedRef string, OutCreatedRef exn);
 typedef _Foundation_URL_setup<R> =
     R Function(
       Env env,
@@ -67,8 +67,8 @@ extension LoaderMisc on Loader {
     return createRef(absoluteURI);
   });
 
-  static CreatedRef _uriConstructor(UnownedRef string, OutCreatedRef exn) => catchingRef(exn, () {
-    final uriString = peekRef<String>(string);
+  static CreatedRef _uriConstructor(ConsumedRef string, OutCreatedRef exn) => catchingRef(exn, () {
+    final uriString = consumeRef<String>(string);
     final uri = Uri.parse(uriString);
     return createRef(uri);
   });

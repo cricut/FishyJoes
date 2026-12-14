@@ -2,7 +2,7 @@
 name = "fishyjoes-runtime"
 version = "0.0.1.dev0"
 description = "Python-side FishyJoes binding layer for the shared Iota ABI"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "cffi>=2.1.0,<3",
     "packaging>=26.2,<27",

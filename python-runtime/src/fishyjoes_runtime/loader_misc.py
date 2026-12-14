@@ -20,7 +20,7 @@ _DataBytesFn: TypeAlias = Callable[[UnownedRef, Pointer, OutCreatedRef], None]
 _DataConstructorFn: TypeAlias = Callable[[Pointer, int, OutCreatedRef], CreatedRef]
 
 _URLAbsoluteURIFn: TypeAlias = Callable[[UnownedRef, OutCreatedRef], CreatedRef]
-_URLConstructorFn: TypeAlias = Callable[[UnownedRef, OutCreatedRef], CreatedRef]
+_URLConstructorFn: TypeAlias = Callable[[ConsumedRef, OutCreatedRef], CreatedRef]
 
 _Swift_String_setup: \
     Callable[[EnvRef, _StringLengthFn, _StringCodeUnitsFn, _StringConstructorFn], None] = \
@@ -89,8 +89,8 @@ def _url_absolute_uri(url_ref: UnownedRef) -> CreatedRef:
 
 @callback("FishyJoes_URLConstructorFn")
 @catch_by_out_ref(default=CreatedRef(ffi.NULL))
-def _url_constructor(url_string_ref: UnownedRef) -> CreatedRef:
-    url_string = peek_ref(url_string_ref, str)
+def _url_constructor(url_string_ref: ConsumedRef) -> CreatedRef:
+    url_string = consume_ref(url_string_ref, str)
     return create_ref(url_string)
 
 # MARK: setup
