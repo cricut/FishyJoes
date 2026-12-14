@@ -125,7 +125,6 @@ class PythonEnumClass: PythonClass {
                     }
                 }
             }
-
         }
 
         return fragments

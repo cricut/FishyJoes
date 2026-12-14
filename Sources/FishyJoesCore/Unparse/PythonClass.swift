@@ -151,7 +151,7 @@ class PythonClass {
     func document(_ lines: [String], fragment: SourceFragment, isClass: Bool) {
         func escape(_ string: String) -> String {
             string
-                .replacingOccurrences(of: #"\"#, with : #"\\"#)
+                .replacingOccurrences(of: #"\"#, with: #"\\"#)
                 .replacingOccurrences(of: #"""""#, with: #"\"\"\""#)
         }
 

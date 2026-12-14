@@ -625,7 +625,6 @@ public class FishyJoesContext {
         pythonTranslator.python(field: field, of: type, context: self, useNativeName: useNativeName)
     }
 
-
     // MARK: warnings
 
     var warningsPrintedOnce: Set<String> = []

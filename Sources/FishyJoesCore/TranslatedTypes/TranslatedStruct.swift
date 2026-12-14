@@ -551,7 +551,6 @@ struct TranslatedStruct: TranslatedType {
         return setupParams
     }
 
-
     func iotaDefinitionFragment(in context: FishyJoesContext) -> SourceFragment {
         let fragment = context.swiftFragment(
             "IotaInterface/\(sourceType.name)+iota-type.swift",
@@ -612,7 +611,7 @@ struct TranslatedStruct: TranslatedType {
             let typedefName = "\(sourceType.name)_\(method.name)Fn".mangled
             let params = method.args.map { "\($0.cType) \($0.name)" }
             typedefs.append("typedef \(method.cReturnType) (*\(typedefName))(\(params.joined(separator: ", ")));")
-            cInterfaceArgs.append((name: method.name, type: typedefName));
+            cInterfaceArgs.append((name: method.name, type: typedefName))
         }
         context.iotaTranslator.declareCInterface(
             preludeLines: typedefs,

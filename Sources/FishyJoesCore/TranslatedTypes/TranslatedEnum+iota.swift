@@ -6,7 +6,7 @@ extension TranslatedEnum {
         )
 
         var setupMethods: [(name: String, args: [(name: String, swiftType: String, cType: String)], swiftReturnType: String, cReturnType: String)] = []
-        if isInhabited  {
+        if isInhabited {
             setupMethods.append(
                 (
                     name: "discriminator",
@@ -62,7 +62,7 @@ extension TranslatedEnum {
             let typedefName = "\(sourceType.name)_\(upperCaseFirst(method.name))Fn".mangled
             let params = method.args.map { "\($0.cType) \($0.name)" }
             typedefs.append("typedef \(method.cReturnType) (*\(typedefName))(\(params.joined(separator: ", ")));")
-            cInterfaceArgs.append((name: method.name, type: typedefName));
+            cInterfaceArgs.append((name: method.name, type: typedefName))
         }
         context.iotaTranslator.declareCInterface(
             preludeLines: typedefs,
