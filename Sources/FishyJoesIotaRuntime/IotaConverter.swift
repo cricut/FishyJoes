@@ -462,91 +462,34 @@ public func String_iota_setup(
     constructor: @escaping @convention(c) (UnsafePointer<unichar>, Int, OutHostException) -> HostObject
 ) {
     let env = Env(envRef)
-    // Never replace an already-registered codec: repeated UTF-16 setup is a no-op,
-    // and a host that registered UTF-8 keeps it.
-    if String.codec.isInitialized(env) { return }
-    String.codec[env] = .utf16(getLength: getLengthMethod, getUnits: getUtf16Method, construct: constructor)
-}
-
-@_cdecl("Swift_String_utf8_setup")
-public func String_iota_utf8_setup(
-    envRef: EnvRef,
-    getLengthMethod: @escaping @convention(c) (HostObject, OutHostException) -> Int,
-    getUtf8Method: @escaping @convention(c) (HostObject, UnsafeMutablePointer<CChar>, OutHostException) -> Void,
-    constructor: @escaping @convention(c) (UnsafePointer<CChar>, Int, OutHostException) -> HostObject
-) {
-    let env = Env(envRef)
-    // Repeated UTF-8 setup is a no-op, but UTF-8 upgrades a UTF-16 registration:
-    // hosts that support both prefer UTF-8.
-    if case .utf8 = String.codec[env] { return }
-    String.codec[env] = .utf8(getLength: getLengthMethod, getBytes: getUtf8Method, construct: constructor)
+    if String.getLengthMethod.isInitialized(env) { return }
+    String.getLengthMethod[env] = getLengthMethod
+    String.getUtf16Method[env] = getUtf16Method
+    String.constructor[env] = constructor
 }
 
 struct AllocationError: Error {}
 struct StringDecodingError: Error {}
 
 extension String: IotaConverter {
-    // A host environment uses exactly one string codec. Storing the callbacks as a
-    // single enum value per env makes that one-codec invariant a type instead of a
-    // convention spread across parallel callback maps.
-    fileprivate enum Codec {
-        case utf16(
-            getLength: @convention(c) (HostObject, OutHostException) -> Int,
-            getUnits: @convention(c) (HostObject, UnsafeMutablePointer<unichar>, OutHostException) -> Void,
-            construct: @convention(c) (UnsafePointer<unichar>, Int, OutHostException) -> HostObject
-        )
-        case utf8(
-            getLength: @convention(c) (HostObject, OutHostException) -> Int,
-            getBytes: @convention(c) (HostObject, UnsafeMutablePointer<CChar>, OutHostException) -> Void,
-            construct: @convention(c) (UnsafePointer<CChar>, Int, OutHostException) -> HostObject
-        )
-    }
-
-    fileprivate static var codec = Env.CallbackMap<Codec>()
+    fileprivate static var getLengthMethod = Env.CallbackMap<(@convention(c) (HostObject, OutHostException) -> Int)>()
+    fileprivate static var getUtf16Method = Env.CallbackMap<(@convention(c) (HostObject, UnsafeMutablePointer<unichar>, OutHostException) -> Void)>()
+    fileprivate static var constructor = Env.CallbackMap<(@convention(c) (UnsafePointer<unichar>, Int, OutHostException) -> HostObject)>()
 
     public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
-        switch codec[env] {
-        case .utf8(let getLength, let getBytes, _):
-            let len8 = try env.check { exn in getLength(value, exn) }
-            guard let bytes = UnsafeMutablePointer<CChar>(OpaquePointer(malloc(Swift.max(len8, 1)))) else {
-                throw AllocationError()
-            }
-            defer { free(bytes) }
-            try env.check { exn in getBytes(value, bytes, exn) }
-            let buffer = UnsafeRawBufferPointer(start: bytes, count: len8)
-            guard let string = String(bytes: buffer, encoding: .utf8) else {
-                throw StringDecodingError()
-            }
-            return string
-        case .utf16(let getLength, let getUnits, _):
-            let len16 = try env.check { exn in getLength(value, exn) }
-            guard let units = UnsafeMutablePointer<unichar>(OpaquePointer(malloc(len16 * 2))) else {
-                throw AllocationError()
-            }
-            defer { free(units) }
-            try env.check { exn in getUnits(value, units, exn) }
-            return String(utf16CodeUnits: units, count: len16)
-        case .none:
-            fatalError("String codec was never registered for this environment (Swift_String_setup / Swift_String_utf8_setup)")
+        let len16 = try env.check { exn in getLengthMethod[env](value, exn) }
+        guard let units = UnsafeMutablePointer<unichar>(OpaquePointer(malloc(len16 * 2))) else {
+            throw AllocationError()
         }
+        defer { free(units) }
+        try env.check { exn in getUtf16Method[env](value, units, exn) }
+        return String(utf16CodeUnits: units, count: len16)
     }
 
     public static func toIota(_ value: Self, env: Env) throws -> HostObject {
-        switch codec[env] {
-        case .utf8(_, _, let construct):
-            let bytes = Array(value.utf8)
-            return try bytes.withUnsafeBufferPointer { buffer in
-                try buffer.withMemoryRebound(to: CChar.self) { cBuffer in
-                    try env.check { exn in construct(cBuffer.baseAddress!, bytes.count, exn) }
-                }
-            }
-        case .utf16(_, _, let construct):
-            let array = Array(value.utf16)
-            return try array.withUnsafeBufferPointer { buffer in
-                try env.check { exn in construct(buffer.baseAddress!, array.count * 2, exn) }
-            }
-        case .none:
-            fatalError("String codec was never registered for this environment (Swift_String_setup / Swift_String_utf8_setup)")
+        let array = Array(value.utf16)
+        return try array.withUnsafeBufferPointer { buffer in
+            try env.check { exn in constructor[env](buffer.baseAddress!, array.count * 2, exn) }
         }
     }
 }

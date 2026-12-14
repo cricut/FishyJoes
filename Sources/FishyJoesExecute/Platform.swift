@@ -236,6 +236,8 @@ enum Platform: CustomStringConvertible, Hashable, CaseIterable {
             }
         }
 
+        // swsh logs commands to stderr in verbose mode, but doesn't include things like environment variables.
+        // Since env is important for debugging the build, log it here in a bash-compatible form so the whole thing can be copy/pasted to reproduce
         if !env.isEmpty {
             let envStr = env.map {
                 escape("\($0.key)=\($0.value)")
