@@ -59,8 +59,6 @@ class PrimitiveTests(unittest.TestCase):
         self.assertEqual(primitives.maybe_echo_double(1.5), 1.5)
 
     def test_all_integer_width_constants(self) -> None:
-        # Int8/Int16/Int64/UInt/UInt16/UInt32/UInt64 were previously unsupported in
-        # Python (silently dropped); they are now at parity with the other targets.
         self.assertEqual((primitives.get_min_int8(), primitives.get_max_int8()), (-(2 ** 7), 2 ** 7 - 1))
         self.assertEqual((primitives.get_min_int16(), primitives.get_max_int16()), (-(2 ** 15), 2 ** 15 - 1))
         self.assertEqual((primitives.get_min_int64(), primitives.get_max_int64()), (-(2 ** 63), 2 ** 63 - 1))
@@ -84,10 +82,6 @@ class PrimitiveTests(unittest.TestCase):
             self.assertEqual(echo(high), high)
 
     def test_all_integer_width_boxed_round_trip(self) -> None:
-        # The boxed/foreignObject path (Optional here) round-trips each width in BOTH
-        # directions, which requires the native per-width converter setup (valueMethod +
-        # constructor). The scalar echo path is cffi-direct and does NOT exercise this,
-        # so this is the regression test for the missing Swift_<Width>_setup wiring.
         cases = [
             (primitives.maybe_echo_int8, primitives.get_min_int8(), primitives.get_max_int8()),
             (primitives.maybe_echo_int16, primitives.get_min_int16(), primitives.get_max_int16()),
@@ -103,7 +97,6 @@ class PrimitiveTests(unittest.TestCase):
             self.assertEqual(echo(high), high)
 
     def test_integer_width_range_validation(self) -> None:
-        # Composite (optional) path runs the descriptor validators -> ValueError.
         with self.assertRaises(ValueError):
             primitives.maybe_echo_int8(2 ** 7)
         with self.assertRaises(ValueError):
@@ -119,13 +112,15 @@ class PrimitiveTests(unittest.TestCase):
         with self.assertRaises((ValueError, OverflowError)):
             primitives.echo_int8(2 ** 7)
         with self.assertRaises((ValueError, OverflowError)):
-            primitives.echo_uint8(256)
+            primitives.echo_int8(-2 ** 7 - 1)
+        with self.assertRaises((ValueError, OverflowError)):
+            primitives.echo_uint8(2 ** 8)
         with self.assertRaises((ValueError, OverflowError)):
             primitives.echo_uint64(2 ** 64)
+        with self.assertRaises((ValueError, OverflowError)):
+            primitives.echo_uint64(-1)
 
     def test_holder_static_mutable_property_round_trip(self) -> None:
-        # Covers the type-based metaclass path (_Primitives_PrimitiveHolderMeta) with a
-        # composite ([UInt8?]) value flowing through the static setter to native.
         original = PrimitiveHolder.get_static_mutable_property()
         try:
             PrimitiveHolder.set_static_mutable_property([None, 1, 255])
@@ -133,6 +128,16 @@ class PrimitiveTests(unittest.TestCase):
         finally:
             PrimitiveHolder.set_static_mutable_property(original)
 
+    def test_bool_overflow(self) -> None:
+        self.assertEqual(
+            primitives.bool_overflow(
+                True, False, True, False,
+                False, True, False, True,
+                True, False, True, False,
+                False, True, False, True,
+            ),
+            8
+        )
 
 if __name__ == "__main__":
     unittest.main()

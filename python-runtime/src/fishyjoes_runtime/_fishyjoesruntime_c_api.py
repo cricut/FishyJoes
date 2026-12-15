@@ -6,7 +6,6 @@ import shutil
 import sys
 import tempfile
 from importlib.resources.abc import Traversable
-from pathlib import Path
 from typing import Any, Callable, cast
 
 from _cffi_backend import Lib

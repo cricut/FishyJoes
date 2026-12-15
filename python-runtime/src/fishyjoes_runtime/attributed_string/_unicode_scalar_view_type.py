@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import typing
+
 import fishyjoes_runtime
 from . import _unicode_scalar_view_implementation as _impl
 
@@ -90,3 +92,23 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
                 _selfHandle,
                 _indexHandle,
             )
+
+    # Custom python-specific additions
+    def __getitem__(self, item: fishyjoes_runtime.attributed_string.Index) -> int:
+        return self.element_at(item)
+
+    def __iter__(self) -> typing.Iterator[int]:
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            yield self.element_at(index)
+            index = self.index_after(index)
+
+    def range_iterator(self) -> typing.Iterator[fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]]:
+        """ Returns an iterator over the ranges of Unicode scalars of the view's attributed string. """
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            next_index = self.index_after(index)
+            yield fishyjoes_runtime.SwiftRange(index, next_index)
+            index = next_index

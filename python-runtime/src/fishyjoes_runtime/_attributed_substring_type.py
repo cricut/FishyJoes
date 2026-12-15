@@ -163,3 +163,13 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )
+
+    # Custom python-specific additions
+    def __getitem__(self, key: fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]) -> AttributedSubstring:
+        return self.substring_for_range(key)
+
+    def __add__(self, other: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> fishyjoes_runtime.AttributedString:
+        return fishyjoes_runtime.AttributedString.concatenate(self, other)
+
+    def __radd__(self, other: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> fishyjoes_runtime.AttributedString:
+        return fishyjoes_runtime.AttributedString.concatenate(other, self)

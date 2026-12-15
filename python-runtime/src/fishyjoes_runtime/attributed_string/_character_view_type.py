@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import typing
+
 import fishyjoes_runtime
 from . import _character_view_implementation as _impl
 
@@ -93,3 +95,23 @@ class CharacterView(fishyjoes_runtime.SwiftReference):
                 ),
                 str
             )
+
+    # Custom python-specific additions
+    def __getitem__(self, item: fishyjoes_runtime.attributed_string.Index) -> str:
+        return self.element_at(item)
+
+    def __iter__(self) -> typing.Iterator[str]:
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            yield self.element_at(index)
+            index = self.index_after(index)
+
+    def range_iterator(self) -> typing.Iterator[fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]]:
+        """ Returns an iterator over the ranges of Unicode characters of the view's attributed string. """
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            next_index = self.index_after(index)
+            yield fishyjoes_runtime.SwiftRange(index, next_index)
+            index = next_index

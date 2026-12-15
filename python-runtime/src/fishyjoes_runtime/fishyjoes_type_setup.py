@@ -26,6 +26,7 @@ from .swift_function_impl import FishyJoesCommonRuntime_AsyncFunction0Converter_
 from .swift_range import FishyJoesCommonRuntime_ClosedRangeConverter_setup, FishyJoesCommonRuntime_RangeConverter_setup, \
     setup_ranges
 from .swift_reference import setup_references
+from .loader_attributed_string import setup_attributed_strings
 
 
 @lazy_once("fishyjoes_runtime_setup")
@@ -39,7 +40,7 @@ def ensure_loaded() -> None:
     setup_references()
     setup_functions()
     setup_misc()
-    # setup_attributed_string()
+    setup_attributed_strings()
     setup_futures()
 
 __all__ = [

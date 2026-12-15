@@ -3,9 +3,8 @@ import unittest
 from typing import Awaitable, Callable
 
 import fishyjoes_runtime
-import pytest
 
-from testapi import Methods, ExampleAsyncForeignSideFunctionsStruct, async_functions
+from testapi import ExampleAsyncForeignSideFunctionsStruct, Methods, async_functions
 
 
 async def pure[T](x: T) -> T: return x

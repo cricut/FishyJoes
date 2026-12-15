@@ -455,3 +455,42 @@ class AttributedString(fishyjoes_runtime.SwiftReference):
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )
+
+    # Custom python-specific additions
+    def clone(self) -> fishyjoes_runtime.AttributedString:
+        clone = AttributedString.create_empty()
+        clone.append(self)
+        return clone
+
+    def __getitem__(self, key: fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]) -> fishyjoes_runtime.AttributedSubstring:
+        return self.substring_for_range(key)
+
+    def __setitem__(self, key: fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index], value: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> None:
+        if isinstance(value, AttributedString):
+            self.replace_subrange(key, value)
+        elif isinstance(value, fishyjoes_runtime.AttributedSubstring):
+            self.replace_subrange_with_substring(key, value)
+        elif isinstance(key, str):
+            self.replace_subrange(key, AttributedString.create(value))
+        else:
+            raise ValueError(f"Expected AttributedString, AttributedSubstring, or str, got {type(value).__name__}: {value}")
+
+    @staticmethod
+    def concatenate(*parts: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> fishyjoes_runtime.AttributedString:
+        result = AttributedString.create_empty()
+        for part in parts:
+            if isinstance(part, fishyjoes_runtime.AttributedString):
+                result.append(part)
+            elif isinstance(part, fishyjoes_runtime.AttributedSubstring):
+                result.append_substring(part)
+            elif isinstance(part, str):
+                result.append(AttributedString.create(part))
+            else:
+                raise ValueError(f"Expected AttributedString, AttributedSubstring, or str, got {type(part).__name__}: {part}")
+        return result
+
+    def __add__(self, other: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> AttributedString:
+        return fishyjoes_runtime.AttributedString.concatenate(self, other)
+
+    def __radd__(self, other: fishyjoes_runtime.AttributedString | fishyjoes_runtime.AttributedSubstring | str) -> AttributedString:
+        return fishyjoes_runtime.AttributedString.concatenate(other, self)

@@ -68,8 +68,10 @@ public enum AttributedStrings {
 
 // Note to future self. Do not try to use #if false to comment this section out.
 // It never works, no matter how many times you try it (Sourcery doesn't understand it).
+// Instead, just comment out the "/*" into a "// /*".
 
-/*
+/* COMMENT_ME
+
 
 /// A string with associated attributes for portions of its text.
 ///
@@ -398,6 +400,9 @@ extension AttributeContainerASDF {
         /// Extracts the Foundation attributes from an attribute container and makes them available as statically typed properties.
         /// <!-- FishyJoes.export(createFromContainer) -->
         public init(_ container: AttributeContainerASDF) {}
+
+        /// <!-- FishyJoes.export(asContainer) -->
+        public func asContainer() -> AttributeContainerASDF { fatalError() }
     }
 }
 
@@ -604,4 +609,4 @@ extension AttributedStringASDF {
     }
 }
 
-*/
+// */

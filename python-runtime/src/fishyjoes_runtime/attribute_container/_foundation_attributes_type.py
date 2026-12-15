@@ -76,6 +76,17 @@ class FoundationAttributes(fishyjoes_runtime.SwiftReference):
                 fishyjoes_runtime.attribute_container.FoundationAttributes
             )
 
+    def as_container(self) -> fishyjoes_runtime.AttributeContainer:
+        """<!-- FishyJoes.export(asContainer) -->"""
+        with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
+            return fishyjoes_runtime.consume_created_ref(
+                _impl.iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_asContainer(
+                    fishyjoes_runtime.Runtime.shared.env_ref,
+                    _selfHandle,
+                ),
+                fishyjoes_runtime.AttributeContainer
+            )
+
     def __eq__(
         self,
         other: object,

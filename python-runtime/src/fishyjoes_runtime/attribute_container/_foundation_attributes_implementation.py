@@ -44,6 +44,13 @@ iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_createFromCo
 ], fishyjoes_runtime.CreatedRef] = \
     fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_createFromContainer'))
 
+iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_asContainer: typing.Callable[[
+    fishyjoes_runtime.EnvRef,
+    fishyjoes_runtime.UnownedRef,
+], fishyjoes_runtime.CreatedRef] = \
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_asContainer'))
+
+
 iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_equals: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,

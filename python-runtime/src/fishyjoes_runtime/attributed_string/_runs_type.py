@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import typing
+
 import fishyjoes_runtime
 from . import _runs_implementation as _impl
 
@@ -149,3 +151,29 @@ class Runs(fishyjoes_runtime.SwiftReference):
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )
+
+    # Custom python-specific additions
+    def __getitem__(
+        self,
+        item: fishyjoes_runtime.attributed_string.runs.Index | fishyjoes_runtime.attributed_string.Index
+    ) -> fishyjoes_runtime.attributed_string.runs.Run:
+        if isinstance(item, fishyjoes_runtime.attributed_string.runs.Index):
+            return self.element_at(item)
+        elif isinstance(item, fishyjoes_runtime.attributed_string.Index):
+            return self.element_at_position(item)
+        else:
+            raise ValueError(f"Expected attributed_string.Index or attributed_string.runs.Index, got {type(item)}: {item}")
+
+    def __iter__(self) -> typing.Iterator[fishyjoes_runtime.attributed_string.runs.Run]:
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            yield self.element_at(index)
+            index = self.index_after(index)
+
+    def range_iterator(self) -> typing.Iterator[fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]]:
+        index = self.start_index
+        end = self.end_index
+        while index != end:
+            yield self.element_at(index).range
+            index = self.index_after(index)

@@ -19,6 +19,10 @@ class Index(fishyjoes_runtime.SwiftReference):
     def __gt__(self, other: Index) -> bool: return self.compare(other) > 0
     def __le__(self, other: Index) -> bool: return self.compare(other) <= 0
     def __ge__(self, other: Index) -> bool: return self.compare(other) >= 0
+    def __eq__(self, other: object) -> bool:
+        return self.compare(other) == 0 if isinstance(other, Index) else False
+    def __ne__(self, other: object) -> bool:
+        return self.compare(other) != 0 if isinstance(other, Index) else True
 
     def __hash__(
         self,
