@@ -4399,6 +4399,231 @@ extension TestAPI.Methods.TheMethodError: FishyJoesNodeRuntime.NodeConverter {
     }
 }
 
+// MARK: - NodeInterface/TestAPI.NamingCornerCases+node.swift
+
+extension TestAPI.NamingCornerCases: FishyJoesNodeRuntime.NodeConverter {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        fatalError("invalid enum for TestAPI.NamingCornerCases")
+    }
+
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        // Uninhabited type
+    }
+
+    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let superclass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "NamingCornerCases",
+            properties: [
+                (
+                    name: "from",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "from", expectedArgumentCount: 0, hasNamedOptions: false) { env in
+                            let result = try Swift.String.toNode(
+                                TestAPI.NamingCornerCases.fromValue(
+                                ),
+                                env: env.env
+                            )
+                            return result
+                        }
+                    },
+                    isStatic: true
+                ),
+                (
+                    name: "keywordArgs",
+                    .method { env, info in
+                        FishyJoesNodeRuntime.callbackBody(env, info, name: "keywordArgs", expectedArgumentCount: 2, hasNamedOptions: false) { env in
+                            let result = try Swift.Int.toNode(
+                                TestAPI.NamingCornerCases.keywordArgs(
+                                    class: try env.argument(at: 0, converter: Swift.Int.self),
+                                    list: try env.argument(at: 1, converter: Swift.Int.self)
+                                ),
+                                env: env.env
+                            )
+                            return result
+                        }
+                    },
+                    isStatic: true
+                ),
+                (
+                    name: "class",
+                    .accessor(
+                        getter: { env, info in
+                            FishyJoesNodeRuntime.callbackBody(env, info, name: "class", expectedArgumentCount: 0) { env in
+                                return try Swift.Int.toNode(TestAPI.NamingCornerCases.classValue, env: env.env)
+                            }
+                        },
+                        setter: nil
+                    ),
+                    isStatic: true
+                ),
+                (
+                    name: "__dunder__",
+                    .accessor(
+                        getter: { env, info in
+                            FishyJoesNodeRuntime.callbackBody(env, info, name: "__dunder__", expectedArgumentCount: 0) { env in
+                                return try Swift.Int.toNode(TestAPI.NamingCornerCases.dunderValue, env: env.env)
+                            }
+                        },
+                        setter: nil
+                    ),
+                    isStatic: true
+                ),
+                (
+                    name: "_leadingUnderscore",
+                    .accessor(
+                        getter: { env, info in
+                            FishyJoesNodeRuntime.callbackBody(env, info, name: "_leadingUnderscore", expectedArgumentCount: 0) { env in
+                                return try Swift.Int.toNode(TestAPI.NamingCornerCases.leadingUnderscoreValue, env: env.env)
+                            }
+                        },
+                        setter: nil
+                    ),
+                    isStatic: true
+                ),
+            ],
+            constructor: { env, info in
+                FishyJoesNodeRuntime.callbackBody(
+                    env, info,
+                    name: "NamingCornerCases_constructor",
+                    expectedArgumentCount: 0
+                ) { env in
+                    return try env.this()
+                }
+            }
+        )
+        try FishyJoesNodeRuntime.mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "NamingCornerCases",
+            nodeClass: superclass.constructor.value(env: env)
+        )
+    }
+}
+
+// MARK: - NodeInterface/TestAPI.NamingCornerCases.Shade+node.swift
+
+extension TestAPI.NamingCornerCases.Shade: FishyJoesNodeRuntime.NodeMutator {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        Self(
+        )
+    }
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        let constructor = try NodeClass.constructor(for: "NamingCornerCases.Shade", module: "TestAPI", env: env)
+        let args: [NAPI.Value] = [
+        ]
+        return try env.newInstance(constructor, args)
+    }
+    public static func mutateNode(_ value: Self, this: NAPI.Value, env: NAPI.Env) throws {
+    }
+    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let nodeClass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "NamingCornerCases.Shade",
+            properties: [
+            ],
+            constructor: { env, info in
+                callbackBody(env, info, name: "NamingCornerCases.Shade_constructor", expectedArgumentCount: 0) { env in
+                    let this = try env.this()
+                    return this
+                }
+            }
+        )
+        try mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "NamingCornerCases.Shade",
+            nodeClass: nodeClass.constructor.value(env: env)
+        )
+    }
+}
+
+// MARK: - NodeInterface/TestAPI.NamingCornerCases.ShadowBox+node.swift
+
+extension TestAPI.NamingCornerCases.ShadowBox: FishyJoesNodeRuntime.NodeConverter {
+    public typealias SwiftType = Self
+    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
+        if try env.instanceof(value, NodeClass.constructor(for: "NamingCornerCases.ShadowBox.Shade", module: "TestAPI", env: env)) {
+            let _shadeValue = try env.getNamedProperty(value, "shadeValue")
+            return Self.shade(
+                shadeValue: try TestAPI.NamingCornerCases.Shade.fromNode(_shadeValue, env: env)
+            )
+        }
+
+        fatalError("invalid enum for TestAPI.NamingCornerCases.ShadowBox")
+    }
+
+    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
+        switch value {
+        case let .shade(shadeValue):
+            return try env.newInstance(
+                NodeClass.constructor(for: "NamingCornerCases.ShadowBox.Shade", module: "TestAPI", env: env),
+                [
+                    TestAPI.NamingCornerCases.Shade.toNode(shadeValue, env: env),
+                ]
+            )
+        }
+    }
+
+    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
+    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
+        let superclass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "NamingCornerCases.ShadowBox",
+            properties: [
+            ],
+            constructor: { env, info in
+                FishyJoesNodeRuntime.callbackBody(
+                    env, info,
+                    name: "NamingCornerCases.ShadowBox_constructor",
+                    expectedArgumentCount: 0
+                ) { env in
+                    return try env.this()
+                }
+            }
+        )
+        try FishyJoesNodeRuntime.mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "NamingCornerCases.ShadowBox",
+            nodeClass: superclass.constructor.value(env: env)
+        )
+        let shadeClass = try NodeClass(
+            env: env,
+            module: "TestAPI",
+            name: "NamingCornerCases.ShadowBox.Shade",
+            superclass: superclass,
+            properties: [
+                (name: "shadeValue", .stored(mutable: true), isStatic: false),
+            ],
+            constructor: { env, info in
+                FishyJoesNodeRuntime.callbackBody(
+                    env, info,
+                    name: "NamingCornerCases.ShadowBox.Shade_constructor",
+                    expectedArgumentCount: 1
+                ) { env in
+                    let this = try env.this()
+                    try env.env.setNamedProperty(this, "shadeValue", env.argument(at: 0))
+                    return this
+                }
+            }
+        )
+        try FishyJoesNodeRuntime.mergeDefinitionInto(
+            env: env,
+            module: module,
+            path: "NamingCornerCases.ShadowBox.Shade",
+            nodeClass: shadeClass.constructor.value(env: env)
+        )
+    }
+}
+
 // MARK: - NodeInterface/TestAPI.Primitives+node.swift
 
 extension TestAPI.Primitives: FishyJoesNodeRuntime.NodeConverter {
@@ -6025,159 +6250,6 @@ extension TestAPI.ProtocolFixtures: FishyJoesNodeRuntime.NodeConverter {
     }
 }
 
-// MARK: - NodeInterface/TestAPI.PythonNamingCollisions+node.swift
-
-extension TestAPI.PythonNamingCollisions: FishyJoesNodeRuntime.NodeConverter {
-    public typealias SwiftType = Self
-    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
-        fatalError("invalid enum for TestAPI.PythonNamingCollisions")
-    }
-
-    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
-        // Uninhabited type
-    }
-
-    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
-    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
-        let superclass = try NodeClass(
-            env: env,
-            module: "TestAPI",
-            name: "PythonNamingCollisions",
-            properties: [
-                (
-                    name: "from",
-                    .method { env, info in
-                        FishyJoesNodeRuntime.callbackBody(env, info, name: "from", expectedArgumentCount: 0, hasNamedOptions: false) { env in
-                            let result = try Swift.String.toNode(
-                                TestAPI.PythonNamingCollisions.fromValue(
-                                ),
-                                env: env.env
-                            )
-                            return result
-                        }
-                    },
-                    isStatic: true
-                ),
-                (
-                    name: "keywordArgs",
-                    .method { env, info in
-                        FishyJoesNodeRuntime.callbackBody(env, info, name: "keywordArgs", expectedArgumentCount: 2, hasNamedOptions: false) { env in
-                            let result = try Swift.Int.toNode(
-                                TestAPI.PythonNamingCollisions.keywordArgs(
-                                    class: try env.argument(at: 0, converter: Swift.Int.self),
-                                    list: try env.argument(at: 1, converter: Swift.Int.self)
-                                ),
-                                env: env.env
-                            )
-                            return result
-                        }
-                    },
-                    isStatic: true
-                ),
-                (
-                    name: "class",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "class", expectedArgumentCount: 0) { env in
-                                return try Swift.Int.toNode(TestAPI.PythonNamingCollisions.classValue, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "__dunder__",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "__dunder__", expectedArgumentCount: 0) { env in
-                                return try Swift.Int.toNode(TestAPI.PythonNamingCollisions.dunderValue, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "isNaN",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "isNaN", expectedArgumentCount: 0) { env in
-                                return try Swift.Bool.toNode(TestAPI.PythonNamingCollisions.isNaNValue, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "_leadingUnderscore",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "_leadingUnderscore", expectedArgumentCount: 0) { env in
-                                return try Swift.Int.toNode(TestAPI.PythonNamingCollisions.leadingUnderscoreValue, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "list",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "list", expectedArgumentCount: 0) { env in
-                                return try Swift.Int.toNode(TestAPI.PythonNamingCollisions.listValue, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "Url",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "Url", expectedArgumentCount: 0) { env in
-                                return try Swift.String.toNode(TestAPI.PythonNamingCollisions.titleUrl, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-                (
-                    name: "URL",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "URL", expectedArgumentCount: 0) { env in
-                                return try Swift.String.toNode(TestAPI.PythonNamingCollisions.upperURL, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: true
-                ),
-            ],
-            constructor: { env, info in
-                FishyJoesNodeRuntime.callbackBody(
-                    env, info,
-                    name: "PythonNamingCollisions_constructor",
-                    expectedArgumentCount: 0
-                ) { env in
-                    return try env.this()
-                }
-            }
-        )
-        try FishyJoesNodeRuntime.mergeDefinitionInto(
-            env: env,
-            module: module,
-            path: "PythonNamingCollisions",
-            nodeClass: superclass.constructor.value(env: env)
-        )
-    }
-}
-
 // MARK: - NodeInterface/TestAPI.Ranges+node.swift
 
 extension TestAPI.Ranges: FishyJoesNodeRuntime.NodeConverter {
@@ -6797,195 +6869,6 @@ extension TestAPI.Results.Error: FishyJoesNodeRuntime.NodeMutator {
             module: module,
             path: "Results.Error",
             nodeClass: nodeClass.constructor.value(env: env)
-        )
-    }
-}
-
-// MARK: - NodeInterface/TestAPI.Shade+node.swift
-
-extension TestAPI.Shade: FishyJoesNodeRuntime.NodeMutator {
-    public typealias SwiftType = Self
-    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
-        Self(
-            darkness: try { () -> Swift.Double in
-                let fieldValue = try env.getNamedProperty(value, "darkness")
-                return try Swift.Double.fromNode(fieldValue, env: env)
-            }()
-        )
-    }
-    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
-        let constructor = try NodeClass.constructor(for: "Shade", module: "TestAPI", env: env)
-        let args: [NAPI.Value] = [
-            try Swift.Double.toNode(value.darkness, env: env),
-        ]
-        return try env.newInstance(constructor, args)
-    }
-    public static func mutateNode(_ value: Self, this: NAPI.Value, env: NAPI.Env) throws {
-        try env.setNamedProperty(this, "darkness", Swift.Double.toNode(value.darkness, env: env))
-    }
-    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
-    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
-        let nodeClass = try NodeClass(
-            env: env,
-            module: "TestAPI",
-            name: "Shade",
-            properties: [
-                (name: "darkness", .stored(mutable: true), isStatic: false),
-            ],
-            constructor: { env, info in
-                callbackBody(env, info, name: "Shade_constructor", expectedArgumentCount: 1) { env in
-                    let this = try env.this()
-                    try env.env.setNamedProperty(this, "darkness", env.argument(at: 0))
-                    return this
-                }
-            }
-        )
-        try mergeDefinitionInto(
-            env: env,
-            module: module,
-            path: "Shade",
-            nodeClass: nodeClass.constructor.value(env: env)
-        )
-    }
-}
-
-// MARK: - NodeInterface/TestAPI.ShadowBox+node.swift
-
-extension TestAPI.ShadowBox: FishyJoesNodeRuntime.NodeConverter {
-    public typealias SwiftType = Self
-    public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> Self {
-        if try env.instanceof(value, NodeClass.constructor(for: "ShadowBox.Shade", module: "TestAPI", env: env)) {
-            let __0 = try env.getNamedProperty(value, "_0")
-            return Self.shade(
-                try TestAPI.Shade.fromNode(__0, env: env)
-            )
-        }
-
-        if try env.instanceof(value, NodeClass.constructor(for: "ShadowBox.Empty", module: "TestAPI", env: env)) {
-            return empty
-        }
-
-        fatalError("invalid enum for TestAPI.ShadowBox")
-    }
-
-    public static func toNode(_ value: Self, env: NAPI.Env) throws -> NAPI.Value {
-        switch value {
-        case let .shade(_0):
-            return try env.newInstance(
-                NodeClass.constructor(for: "ShadowBox.Shade", module: "TestAPI", env: env),
-                [
-                    TestAPI.Shade.toNode(_0, env: env),
-                ]
-            )
-        case .empty:
-            return try env.newInstance(
-                NodeClass.constructor(for: "ShadowBox.Empty", module: "TestAPI", env: env),
-                [
-                ]
-            )
-        }
-    }
-
-    @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
-    public static func nodeSetup(env: NAPI.Env, module: NAPI.Value) throws {
-        let superclass = try NodeClass(
-            env: env,
-            module: "TestAPI",
-            name: "ShadowBox",
-            properties: [
-                (
-                    name: "darkest",
-                    .method { env, info in
-                        FishyJoesNodeRuntime.callbackBody(env, info, name: "darkest", expectedArgumentCount: 1, hasNamedOptions: false) { env in
-                            let result = try OptionalConverter<TestAPI.Shade>.toNode(
-                                TestAPI.ShadowBox.darkest(
-                                    of: try env.argument(at: 0, converter: ArrayConverter<TestAPI.Shade>.self)
-                                ),
-                                env: env.env
-                            )
-                            return result
-                        }
-                    },
-                    isStatic: true
-                ),
-                (
-                    name: "allShades",
-                    .accessor(
-                        getter: { env, info in
-                            FishyJoesNodeRuntime.callbackBody(env, info, name: "allShades", expectedArgumentCount: 0) { env in
-                                return try ArrayConverter<TestAPI.Shade>.toNode(env.this(converter: TestAPI.ShadowBox.self).allShades, env: env.env)
-                            }
-                        },
-                        setter: nil
-                    ),
-                    isStatic: false
-                ),
-            ],
-            constructor: { env, info in
-                FishyJoesNodeRuntime.callbackBody(
-                    env, info,
-                    name: "ShadowBox_constructor",
-                    expectedArgumentCount: 0
-                ) { env in
-                    return try env.this()
-                }
-            }
-        )
-        try FishyJoesNodeRuntime.mergeDefinitionInto(
-            env: env,
-            module: module,
-            path: "ShadowBox",
-            nodeClass: superclass.constructor.value(env: env)
-        )
-        let shadeClass = try NodeClass(
-            env: env,
-            module: "TestAPI",
-            name: "ShadowBox.Shade",
-            superclass: superclass,
-            properties: [
-                (name: "_0", .stored(mutable: true), isStatic: false),
-            ],
-            constructor: { env, info in
-                FishyJoesNodeRuntime.callbackBody(
-                    env, info,
-                    name: "ShadowBox.Shade_constructor",
-                    expectedArgumentCount: 1
-                ) { env in
-                    let this = try env.this()
-                    try env.env.setNamedProperty(this, "_0", env.argument(at: 0))
-                    return this
-                }
-            }
-        )
-        try FishyJoesNodeRuntime.mergeDefinitionInto(
-            env: env,
-            module: module,
-            path: "ShadowBox.Shade",
-            nodeClass: shadeClass.constructor.value(env: env)
-        )
-        let emptyClass = try NodeClass(
-            env: env,
-            module: "TestAPI",
-            name: "ShadowBox.Empty",
-            superclass: superclass,
-            properties: [
-            ],
-            constructor: { env, info in
-                FishyJoesNodeRuntime.callbackBody(
-                    env, info,
-                    name: "ShadowBox.Empty_constructor",
-                    expectedArgumentCount: 0
-                ) { env in
-                    let this = try env.this()
-                    return this
-                }
-            }
-        )
-        try FishyJoesNodeRuntime.mergeDefinitionInto(
-            env: env,
-            module: module,
-            path: "ShadowBox.Empty",
-            nodeClass: emptyClass.constructor.value(env: env)
         )
     }
 }

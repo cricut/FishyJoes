@@ -57,6 +57,18 @@ typedef _TestAPI_Collections_CollectionHolder_stringSetGetter = CreatedRef Funct
 typedef _TestAPI_Collections_CollectionHolder_stringSetSetter = ffi.Void Function(UnownedRef obj, ConsumedRef newValue, OutCreatedRef exn);
 typedef _TestAPI_Collections_CollectionHolder_stringDictionaryGetter = CreatedRef Function(UnownedRef obj, OutCreatedRef exn);
 typedef _TestAPI_Collections_CollectionHolder_stringDictionarySetter = ffi.Void Function(UnownedRef obj, ConsumedRef newValue, OutCreatedRef exn);
+typedef _TestAPI_NamingCornerCases_ShadeConstructor = CreatedRef Function(
+    OutCreatedRef exn
+);
+typedef TestAPI_NamingCornerCases_ShadowBox_new_shade = CreatedRef Function(
+    ConsumedRef shadeValue,
+    OutCreatedRef _exn
+);
+typedef TestAPI_NamingCornerCases_ShadowBox_extract_shade = ffi.Void Function(
+    UnownedRef obj,
+    OutCreatedRef shadeValue,
+    OutCreatedRef _exn
+);
 typedef _TestAPI_Primitives_PrimitiveHolderConstructor = CreatedRef Function(
     ffi.Bool b,
     ConsumedRef bq,
@@ -303,28 +315,6 @@ typedef _TestAPI_EmptyStructConstructor = CreatedRef Function(
 );
 typedef _TestAPI_EmptyStruct2Constructor = CreatedRef Function(
     OutCreatedRef exn
-);
-typedef _TestAPI_ShadeConstructor = CreatedRef Function(
-    ffi.Double darkness,
-    OutCreatedRef exn
-);
-typedef _TestAPI_Shade_darknessGetter = ffi.Double Function(UnownedRef obj, OutCreatedRef exn);
-typedef _TestAPI_Shade_darknessSetter = ffi.Void Function(UnownedRef obj, ffi.Double newValue, OutCreatedRef exn);
-typedef TestAPI_ShadowBox_new_shade = CreatedRef Function(
-    ConsumedRef m_0,
-    OutCreatedRef _exn
-);
-typedef TestAPI_ShadowBox_extract_shade = ffi.Void Function(
-    UnownedRef obj,
-    OutCreatedRef _0,
-    OutCreatedRef _exn
-);
-typedef TestAPI_ShadowBox_new_empty = CreatedRef Function(
-    OutCreatedRef _exn
-);
-typedef TestAPI_ShadowBox_extract_empty = ffi.Void Function(
-    UnownedRef obj,
-    OutCreatedRef _exn
 );
 typedef TestAPI_SimpleEnum_new_red = CreatedRef Function(
     OutCreatedRef _exn
@@ -623,6 +613,34 @@ final ensureLoaded = (() {
             OutCreatedRef exn
         )
     >('TestAPI_Methods_TheMethodError_setup');
+    final TestAPI_NamingCornerCases_Shade_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_NamingCornerCases_ShadeConstructor>> constructor,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_NamingCornerCases_ShadeConstructor>> constructor,
+            OutCreatedRef exn
+        )
+    >('TestAPI_NamingCornerCases_Shade_setup');
+    final TestAPI_NamingCornerCases_ShadowBox_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_NamingCornerCases_ShadowBox_new_shade>> shade_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_NamingCornerCases_ShadowBox_extract_shade>> shade_extractor,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_NamingCornerCases_ShadowBox_new_shade>> shade_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_NamingCornerCases_ShadowBox_extract_shade>> shade_extractor,
+            OutCreatedRef exn
+        )
+    >('TestAPI_NamingCornerCases_ShadowBox_setup');
     final TestAPI_Primitives_PrimitiveHolder_setup = dylib.lookupFunction<
         ffi.Void Function(
             Env env,
@@ -1159,6 +1177,16 @@ final ensureLoaded = (() {
             OutCreatedRef exn
         )
     >('TestAPI_Methods_setup');
+    final TestAPI_NamingCornerCases_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            OutCreatedRef exn
+        )
+    >('TestAPI_NamingCornerCases_setup');
     final TestAPI_Primitives_setup = dylib.lookupFunction<
         ffi.Void Function(
             Env env,
@@ -1179,16 +1207,6 @@ final ensureLoaded = (() {
             OutCreatedRef exn
         )
     >('TestAPI_ProtocolFixtures_setup');
-    final TestAPI_PythonNamingCollisions_setup = dylib.lookupFunction<
-        ffi.Void Function(
-            Env env,
-            OutCreatedRef exn
-        ),
-        void Function(
-            Env env,
-            OutCreatedRef exn
-        )
-    >('TestAPI_PythonNamingCollisions_setup');
     final TestAPI_Ranges_setup = dylib.lookupFunction<
         ffi.Void Function(
             Env env,
@@ -1229,42 +1247,6 @@ final ensureLoaded = (() {
             OutCreatedRef exn
         )
     >('TestAPI_Results_setup');
-    final TestAPI_Shade_setup = dylib.lookupFunction<
-        ffi.Void Function(
-            Env env,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_ShadeConstructor>> constructor,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_Shade_darknessGetter>> get_darkness,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_Shade_darknessSetter>> set_darkness,
-            OutCreatedRef exn
-        ),
-        void Function(
-            Env env,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_ShadeConstructor>> constructor,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_Shade_darknessGetter>> get_darkness,
-            ffi.Pointer<ffi.NativeFunction<_TestAPI_Shade_darknessSetter>> set_darkness,
-            OutCreatedRef exn
-        )
-    >('TestAPI_Shade_setup');
-    final TestAPI_ShadowBox_setup = dylib.lookupFunction<
-        ffi.Void Function(
-            Env env,
-            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_new_shade>> shade_constructor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_extract_shade>> shade_extractor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_new_empty>> empty_constructor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_extract_empty>> empty_extractor,
-            OutCreatedRef exn
-        ),
-        void Function(
-            Env env,
-            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_new_shade>> shade_constructor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_extract_shade>> shade_extractor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_new_empty>> empty_constructor,
-            ffi.Pointer<ffi.NativeFunction<TestAPI_ShadowBox_extract_empty>> empty_extractor,
-            OutCreatedRef exn
-        )
-    >('TestAPI_ShadowBox_setup');
     final TestAPI_SimpleEnum_setup = dylib.lookupFunction<
         ffi.Void Function(
             Env env,
@@ -2935,6 +2917,30 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_TestAPI_Methods_staticAsyncYield");
+    TestAPI.NamingCornerCases.f__iota_TestAPI_NamingCornerCases_from = dylib.lookupFunction<
+        CreatedRef Function(
+            Env env,
+            OutCreatedRef _exn
+        ),
+        CreatedRef Function(
+            Env env,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_NamingCornerCases_from");
+    TestAPI.NamingCornerCases.f__iota_TestAPI_NamingCornerCases_keywordArgs = dylib.lookupFunction<
+        ffi.IntPtr Function(
+            Env env,
+            ffi.IntPtr m_class,
+            ffi.IntPtr list,
+            OutCreatedRef _exn
+        ),
+        int Function(
+            Env env,
+            int m_class,
+            int list,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_NamingCornerCases_keywordArgs");
     TestAPI.Primitives.f__iota_TestAPI_Primitives_boolOverflow = dylib.lookupFunction<
         ffi.IntPtr Function(
             Env env,
@@ -3331,30 +3337,6 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_TestAPI_ProtocolFixtures_returnAProtocol");
-    TestAPI.PythonNamingCollisions.f__iota_TestAPI_PythonNamingCollisions_from = dylib.lookupFunction<
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_TestAPI_PythonNamingCollisions_from");
-    TestAPI.PythonNamingCollisions.f__iota_TestAPI_PythonNamingCollisions_keywordArgs = dylib.lookupFunction<
-        ffi.IntPtr Function(
-            Env env,
-            ffi.IntPtr m_class,
-            ffi.IntPtr list,
-            OutCreatedRef _exn
-        ),
-        int Function(
-            Env env,
-            int m_class,
-            int list,
-            OutCreatedRef _exn
-        )
-    >("__iota_TestAPI_PythonNamingCollisions_keywordArgs");
     TestAPI.Ranges.f__iota_TestAPI_Ranges_echoInt16Range = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -3531,18 +3513,6 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_TestAPI_Results_processResult");
-    TestAPI.ShadowBox.f__iota_TestAPI_ShadowBox_darkest = dylib.lookupFunction<
-        CreatedRef Function(
-            Env env,
-            UnownedRef shades,
-            OutCreatedRef _exn
-        ),
-        CreatedRef Function(
-            Env env,
-            UnownedRef shades,
-            OutCreatedRef _exn
-        )
-    >("__iota_TestAPI_ShadowBox_darkest");
     TestAPI.SimpleEnum.f__iota_TestAPI_SimpleEnum_hexMethod = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -5549,6 +5519,36 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_get_TestAPI_Methods_staticStored");
+    TestAPI.NamingCornerCases.f__iota_get_TestAPI_NamingCornerCases___dunder__ = dylib.lookupFunction<
+        ffi.IntPtr Function(
+            Env env,
+            OutCreatedRef _exn
+        ),
+        int Function(
+            Env env,
+            OutCreatedRef _exn
+        )
+    >("__iota_get_TestAPI_NamingCornerCases___dunder__");
+    TestAPI.NamingCornerCases.f__iota_get_TestAPI_NamingCornerCases__leadingUnderscore = dylib.lookupFunction<
+        ffi.IntPtr Function(
+            Env env,
+            OutCreatedRef _exn
+        ),
+        int Function(
+            Env env,
+            OutCreatedRef _exn
+        )
+    >("__iota_get_TestAPI_NamingCornerCases__leadingUnderscore");
+    TestAPI.NamingCornerCases.f__iota_get_TestAPI_NamingCornerCases_class = dylib.lookupFunction<
+        ffi.IntPtr Function(
+            Env env,
+            OutCreatedRef _exn
+        ),
+        int Function(
+            Env env,
+            OutCreatedRef _exn
+        )
+    >("__iota_get_TestAPI_NamingCornerCases_class");
     TestAPI.Primitives_PrimitiveHolder.f__iota_get_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -6239,76 +6239,6 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_get_TestAPI_Primitives_zeroUInt8");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions_URL = dylib.lookupFunction<
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions_URL");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions_Url = dylib.lookupFunction<
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        CreatedRef Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions_Url");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions___dunder__ = dylib.lookupFunction<
-        ffi.IntPtr Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        int Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions___dunder__");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions__leadingUnderscore = dylib.lookupFunction<
-        ffi.IntPtr Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        int Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions__leadingUnderscore");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions_class = dylib.lookupFunction<
-        ffi.IntPtr Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        int Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions_class");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions_isNaN = dylib.lookupFunction<
-        ffi.Bool Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        bool Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions_isNaN");
-    TestAPI.PythonNamingCollisions.f__iota_get_TestAPI_PythonNamingCollisions_list = dylib.lookupFunction<
-        ffi.IntPtr Function(
-            Env env,
-            OutCreatedRef _exn
-        ),
-        int Function(
-            Env env,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_PythonNamingCollisions_list");
     TestAPI.Ranges.f__iota_get_TestAPI_Ranges_int16Range = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -6451,18 +6381,6 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_get_TestAPI_Results_aSuccess");
-    TestAPI.ShadowBox.f__iota_get_TestAPI_ShadowBox_allShades = dylib.lookupFunction<
-        CreatedRef Function(
-            Env env,
-            UnownedRef _this,
-            OutCreatedRef _exn
-        ),
-        CreatedRef Function(
-            Env env,
-            UnownedRef _this,
-            OutCreatedRef _exn
-        )
-    >("__iota_get_TestAPI_ShadowBox_allShades");
     TestAPI.SimpleEnum.f__iota_get_TestAPI_SimpleEnum_favoriteColor = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -8263,17 +8181,6 @@ final ensureLoaded = (() {
         });
     });
 
-    Loader.shared.once("setup_ArrayConverter<TestAPI.Shade>", () {
-        // print("setting up Array<Shade> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
-        utils.check<void>((exn) {
-            Loader.shared.FishyJoesCommonRuntime_ArrayConverter_setup<TestAPI.Shade>(
-                Loader.shared.env,
-                "ArrayConverter<TestAPI.Shade>",
-                exn
-            );
-        });
-    });
-
     Loader.shared.once("setup_ArrayConverter<Swift.String>", () {
         // print("setting up Array<String> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
@@ -8538,16 +8445,6 @@ final ensureLoaded = (() {
 
     Loader.shared.once("setup_OptionalConverter<Swift.Int8>", () {
         // print("setting up Optional<Int8> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
-        utils.check<void>((exn) {
-            Loader.shared.FishyJoesCommonRuntime_OptionalConverter_setup(
-                Loader.shared.env,
-                exn
-            );
-        });
-    });
-
-    Loader.shared.once("setup_OptionalConverter<TestAPI.Shade>", () {
-        // print("setting up Optional<Shade> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
             Loader.shared.FishyJoesCommonRuntime_OptionalConverter_setup(
                 Loader.shared.env,
@@ -9055,6 +8952,30 @@ final ensureLoaded = (() {
         });
     });
 
+    Loader.shared.once("setup_TestAPI.NamingCornerCases.Shade", () {
+        // print("setting up TestAPI.NamingCornerCases.Shade (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_NamingCornerCases_Shade_setup(
+                Loader.shared.env,
+                ffi.Pointer.fromFunction(TestAPI.NamingCornerCases_Shade.ffi_constructor),
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_TestAPI.NamingCornerCases.ShadowBox", () {
+        // print("setting up TestAPI.NamingCornerCases.ShadowBox (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_NamingCornerCases_ShadowBox_setup(
+                Loader.shared.env,
+                ffi.Pointer.fromFunction(TestAPI.NamingCornerCases_ShadowBox.enumDiscriminator, 0),
+                ffi.Pointer.fromFunction(TestAPI.NamingCornerCases_ShadowBox.newShade),
+                ffi.Pointer.fromFunction(TestAPI.NamingCornerCases_ShadowBox.extractShade),
+                exn
+            );
+        });
+    });
+
     Loader.shared.once("setup_TestAPI.Primitives.PrimitiveHolder", () {
         // print("setting up TestAPI.Primitives.PrimitiveHolder (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
@@ -9453,6 +9374,16 @@ final ensureLoaded = (() {
         });
     });
 
+    Loader.shared.once("setup_TestAPI.NamingCornerCases", () {
+        // print("setting up TestAPI.NamingCornerCases (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_NamingCornerCases_setup(
+                Loader.shared.env,
+                exn
+            );
+        });
+    });
+
     Loader.shared.once("setup_TestAPI.Primitives", () {
         // print("setting up TestAPI.Primitives (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
@@ -9467,16 +9398,6 @@ final ensureLoaded = (() {
         // print("setting up TestAPI.ProtocolFixtures (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
             TestAPI_ProtocolFixtures_setup(
-                Loader.shared.env,
-                exn
-            );
-        });
-    });
-
-    Loader.shared.once("setup_TestAPI.PythonNamingCollisions", () {
-        // print("setting up TestAPI.PythonNamingCollisions (env=0x${Loader.shared.env.address.toRadixString(16)})...");
-        utils.check<void>((exn) {
-            TestAPI_PythonNamingCollisions_setup(
                 Loader.shared.env,
                 exn
             );
@@ -9518,34 +9439,6 @@ final ensureLoaded = (() {
         utils.check<void>((exn) {
             TestAPI_Results_setup(
                 Loader.shared.env,
-                exn
-            );
-        });
-    });
-
-    Loader.shared.once("setup_TestAPI.Shade", () {
-        // print("setting up TestAPI.Shade (env=0x${Loader.shared.env.address.toRadixString(16)})...");
-        utils.check<void>((exn) {
-            TestAPI_Shade_setup(
-                Loader.shared.env,
-                ffi.Pointer.fromFunction(TestAPI.Shade.ffi_constructor),
-                ffi.Pointer.fromFunction(TestAPI.Shade.ffi_get_darkness, 0.0),
-                ffi.Pointer.fromFunction(TestAPI.Shade.ffi_set_darkness),
-                exn
-            );
-        });
-    });
-
-    Loader.shared.once("setup_TestAPI.ShadowBox", () {
-        // print("setting up TestAPI.ShadowBox (env=0x${Loader.shared.env.address.toRadixString(16)})...");
-        utils.check<void>((exn) {
-            TestAPI_ShadowBox_setup(
-                Loader.shared.env,
-                ffi.Pointer.fromFunction(TestAPI.ShadowBox.enumDiscriminator, 0),
-                ffi.Pointer.fromFunction(TestAPI.ShadowBox.newShade),
-                ffi.Pointer.fromFunction(TestAPI.ShadowBox.extractShade),
-                ffi.Pointer.fromFunction(TestAPI.ShadowBox.newEmpty),
-                ffi.Pointer.fromFunction(TestAPI.ShadowBox.extractEmpty),
                 exn
             );
         });

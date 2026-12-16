@@ -5,10 +5,10 @@ import java.lang.Exception
 import kotlinx.coroutines.*
 
 /**
- * <!-- FishyJoes.export(PythonNamingCollisions) -->
+ * <!-- FishyJoes.export(NamingCornerCases) -->
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-sealed class PythonNamingCollisions {
+sealed class NamingCornerCases {
 
     companion object {
         /**
@@ -30,15 +30,6 @@ sealed class PythonNamingCollisions {
         private external fun __jni_get___dunder__(): Long
 
         /**
-         * <!-- FishyJoes.export(isNaN) -->
-         */
-        val isNaN: Boolean
-          get() = __jni_get_isNaN()
-        @JvmStatic
-        @JvmName("__jni_get_isNaN")
-        private external fun __jni_get_isNaN(): Boolean
-
-        /**
          * <!-- FishyJoes.export(_leadingUnderscore) -->
          */
         val _leadingUnderscore: Long
@@ -46,35 +37,6 @@ sealed class PythonNamingCollisions {
         @JvmStatic
         @JvmName("__jni_get__leadingUnderscore")
         private external fun __jni_get__leadingUnderscore(): Long
-
-        /**
-         * <!-- FishyJoes.export(list) -->
-         */
-        val list: Long
-          get() = __jni_get_list()
-        @JvmStatic
-        @JvmName("__jni_get_list")
-        private external fun __jni_get_list(): Long
-
-        /**
-         * `URL` and `Url` both snake-case to `url`; sibling collisions are a
-         * generation error, resolved with an explicit verbatim `python:` name.
-         * <!-- FishyJoes.export(Url, python: title_url) -->
-         */
-        val Url: kotlin.String
-          get() = __jni_get_Url()
-        @JvmStatic
-        @JvmName("__jni_get_Url")
-        private external fun __jni_get_Url(): kotlin.String
-
-        /**
-         * <!-- FishyJoes.export(URL) -->
-         */
-        val URL: kotlin.String
-          get() = __jni_get_URL()
-        @JvmStatic
-        @JvmName("__jni_get_URL")
-        private external fun __jni_get_URL(): kotlin.String
 
         /**
          * <!-- FishyJoes.export(from) -->
@@ -101,5 +63,43 @@ sealed class PythonNamingCollisions {
         ): Long
 
         init { loadNativeLibs() }
+    }
+
+    /**
+     * A type to test name shadowing
+     * <!-- FishyJoes.export(NamingCornerCases.Shade) -->
+     */
+    class Shade(
+    ) {
+        override fun equals(
+            other: Any?
+        ): kotlin.Boolean = other is NamingCornerCases.Shade
+
+        override fun hashCode(
+        ): kotlin.Int = (NamingCornerCases.Shade::class.java.name).hashCode()
+
+        override fun toString(
+        ): kotlin.String = "NamingCornerCases.Shade()"
+
+        fun copy(
+        ) = NamingCornerCases.Shade()
+
+        companion object {
+            init { loadNativeLibs() }
+        }
+    }
+
+    /**
+     * <!-- FishyJoes.export(NamingCornerCases.ShadowBox) -->
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    sealed class ShadowBox {
+        data class Shade(
+            var shadeValue: com.cricut.testapi.NamingCornerCases.Shade
+        ) : ShadowBox()
+
+        companion object {
+            init { loadNativeLibs() }
+        }
     }
 }

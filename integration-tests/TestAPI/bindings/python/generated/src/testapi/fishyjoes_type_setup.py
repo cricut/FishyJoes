@@ -17,8 +17,6 @@ from . import _external_witness__test_optionals_protocol_implementation as _test
 from . import _external_witness__test_properties_protocol_implementation as _testapi_ExternalWitness_TestPropertiesProtocol_impl
 from . import _external_witness_a_protocol_implementation as _testapi_ExternalWitness_AProtocol_impl
 from . import _methods_implementation as _testapi_Methods_impl
-from . import _shade_implementation as _testapi_Shade_impl
-from . import _shadow_box_implementation as _testapi_ShadowBox_impl
 from . import _simple_enum_implementation as _testapi_SimpleEnum_impl
 from . import _string__putting_types_into_questionable_places_implementation as _testapi_String_PuttingTypesIntoQuestionablePlaces_impl
 from . import _structs__putting_types_into_questionable_places_implementation as _testapi_Structs_PuttingTypesIntoQuestionablePlaces_impl
@@ -46,6 +44,8 @@ from . import _unicode_scalar__putting_types_into_questionable_places_implementa
 from ._c_api import _testapi_lib
 from .actors import _temperature_logger_implementation as _testapi_actors_TemperatureLogger_impl
 from .collections import _collection_holder_implementation as _testapi_collections_CollectionHolder_impl
+from .naming_corner_cases import _shade_implementation as _testapi_naming_corner_cases_Shade_impl
+from .naming_corner_cases import _shadow_box_implementation as _testapi_naming_corner_cases_ShadowBox_impl
 from .primitives import _primitive_holder_implementation as _testapi_primitives_PrimitiveHolder_impl
 from .reference_only_types import _marker_implementation as _testapi_reference_only_types_Marker_impl
 from .results import _error_implementation as _testapi_results_Error_impl
@@ -63,6 +63,15 @@ _testapi_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_new_thing: typing.Type
 ], fishyjoes_runtime.CreatedRef]
 _testapi_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_extract_thing: typing.TypeAlias = typing.Callable[[
     fishyjoes_runtime.UnownedRef,
+    fishyjoes_runtime.OutCreatedRef
+], None]
+_testapi_naming_corner_cases_ShadowBox_new_shade: typing.TypeAlias = typing.Callable[[
+    fishyjoes_runtime.ConsumedRef,
+    fishyjoes_runtime.OutCreatedRef
+], fishyjoes_runtime.CreatedRef]
+_testapi_naming_corner_cases_ShadowBox_extract_shade: typing.TypeAlias = typing.Callable[[
+    fishyjoes_runtime.UnownedRef,
+    fishyjoes_runtime.OutCreatedRef,
     fishyjoes_runtime.OutCreatedRef
 ], None]
 _testapi_AssociatedDataEnum_new_thing: typing.TypeAlias = typing.Callable[[
@@ -119,22 +128,6 @@ _testapi_AssociatedDataEnum_new_simpleEnum: typing.TypeAlias = typing.Callable[[
 _testapi_AssociatedDataEnum_extract_simpleEnum: typing.TypeAlias = typing.Callable[[
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.OutCreatedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ShadowBox_new_shade: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.ConsumedRef,
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ShadowBox_extract_shade: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
-    fishyjoes_runtime.OutCreatedRef,
-    fishyjoes_runtime.OutCreatedRef
-], None]
-_testapi_ShadowBox_new_empty: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.OutCreatedRef
-], fishyjoes_runtime.CreatedRef]
-_testapi_ShadowBox_extract_empty: typing.TypeAlias = typing.Callable[[
-    fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.OutCreatedRef
 ], None]
 _testapi_SimpleEnum_new_red: typing.TypeAlias = typing.Callable[[
@@ -226,6 +219,16 @@ TestAPI_Methods_TheMethodError_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Methods_TheMethodError_setup'))
+TestAPI_NamingCornerCases_Shade_setup: typing.Callable[[
+    fishyjoes_runtime.EnvRef,
+    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_NamingCornerCases_Shade_setup'))
+TestAPI_NamingCornerCases_ShadowBox_setup: typing.Callable[[
+    fishyjoes_runtime.EnvRef,
+    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], int],
+    typing.Callable[[fishyjoes_runtime.ConsumedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
+    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef, fishyjoes_runtime.OutCreatedRef], None],
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_NamingCornerCases_ShadowBox_setup'))
 TestAPI_Primitives_PrimitiveHolder_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[bool, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, int, fishyjoes_runtime.ConsumedRef, float, fishyjoes_runtime.ConsumedRef, float, fishyjoes_runtime.ConsumedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
@@ -442,15 +445,15 @@ TestAPI_Methods_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Methods_setup'))
+TestAPI_NamingCornerCases_setup: typing.Callable[[
+    fishyjoes_runtime.EnvRef,
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_NamingCornerCases_setup'))
 TestAPI_Primitives_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Primitives_setup'))
 TestAPI_ProtocolFixtures_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_ProtocolFixtures_setup'))
-TestAPI_PythonNamingCollisions_setup: typing.Callable[[
-    fishyjoes_runtime.EnvRef,
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_PythonNamingCollisions_setup'))
 TestAPI_Ranges_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Ranges_setup'))
@@ -463,20 +466,6 @@ TestAPI_ReferenceOnlyTypes_setup: typing.Callable[[
 TestAPI_Results_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Results_setup'))
-TestAPI_Shade_setup: typing.Callable[[
-    fishyjoes_runtime.EnvRef,
-    typing.Callable[[float, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], float],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, float, fishyjoes_runtime.OutCreatedRef], None],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_Shade_setup'))
-TestAPI_ShadowBox_setup: typing.Callable[[
-    fishyjoes_runtime.EnvRef,
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], int],
-    typing.Callable[[fishyjoes_runtime.ConsumedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef, fishyjoes_runtime.OutCreatedRef], None],
-    typing.Callable[[fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-    typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], None],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'TestAPI_ShadowBox_setup'))
 TestAPI_SimpleEnum_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], int],
@@ -1564,15 +1553,6 @@ def ensure_loaded() -> None:
                 (int,),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<TestAPI.Shade>') # type: ignore[unused-ignore,no-redef]
-        def setup_ArrayConverter_TestAPI_Shade_() -> None:
-            # print(f"setting up Array<Shade>")
-            fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_ArrayConverter_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-                string_bag.utf16("ArrayConverter<TestAPI.Shade>"),
-                (testapi.Shade,),
-            )
-
         @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<Swift.String>') # type: ignore[unused-ignore,no-redef]
         def setup_ArrayConverter_Swift_String_() -> None:
             # print(f"setting up Array<String>")
@@ -1779,13 +1759,6 @@ def ensure_loaded() -> None:
         @fishyjoes_runtime.eval_once_now('setup_OptionalConverter<Swift.Int8>') # type: ignore[unused-ignore,no-redef]
         def setup_OptionalConverter_Swift_Int8_() -> None:
             # print(f"setting up Optional<Int8>")
-            fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_OptionalConverter_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-            )
-
-        @fishyjoes_runtime.eval_once_now('setup_OptionalConverter<TestAPI.Shade>') # type: ignore[unused-ignore,no-redef]
-        def setup_OptionalConverter_TestAPI_Shade_() -> None:
-            # print(f"setting up Optional<Shade>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_OptionalConverter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
             )
@@ -2191,6 +2164,24 @@ def ensure_loaded() -> None:
                 _testapi_TheMethodError_impl.ffi_new,
             )
 
+        @fishyjoes_runtime.eval_once_now('setup_TestAPI.NamingCornerCases.Shade') # type: ignore[unused-ignore,no-redef]
+        def setup_TestAPI_NamingCornerCases_Shade() -> None:
+            # print(f"setting up TestAPI.NamingCornerCases.Shade")
+            testapi.fishyjoes_type_setup.TestAPI_NamingCornerCases_Shade_setup(
+                fishyjoes_runtime.Runtime.shared.env_ref,
+                _testapi_naming_corner_cases_Shade_impl.ffi_constructor,
+            )
+
+        @fishyjoes_runtime.eval_once_now('setup_TestAPI.NamingCornerCases.ShadowBox') # type: ignore[unused-ignore,no-redef]
+        def setup_TestAPI_NamingCornerCases_ShadowBox() -> None:
+            # print(f"setting up TestAPI.NamingCornerCases.ShadowBox")
+            testapi.fishyjoes_type_setup.TestAPI_NamingCornerCases_ShadowBox_setup(
+                fishyjoes_runtime.Runtime.shared.env_ref,
+                _testapi_naming_corner_cases_ShadowBox_impl.enum_discriminator,
+                _testapi_naming_corner_cases_ShadowBox_impl.new_shade,
+                _testapi_naming_corner_cases_ShadowBox_impl.extract_shade,
+            )
+
         @fishyjoes_runtime.eval_once_now('setup_TestAPI.Primitives.PrimitiveHolder') # type: ignore[unused-ignore,no-redef]
         def setup_TestAPI_Primitives_PrimitiveHolder() -> None:
             # print(f"setting up TestAPI.Primitives.PrimitiveHolder")
@@ -2511,6 +2502,13 @@ def ensure_loaded() -> None:
                 _testapi_Methods_impl.ffi_new,
             )
 
+        @fishyjoes_runtime.eval_once_now('setup_TestAPI.NamingCornerCases') # type: ignore[unused-ignore,no-redef]
+        def setup_TestAPI_NamingCornerCases() -> None:
+            # print(f"setting up TestAPI.NamingCornerCases")
+            testapi.fishyjoes_type_setup.TestAPI_NamingCornerCases_setup(
+                fishyjoes_runtime.Runtime.shared.env_ref,
+            )
+
         @fishyjoes_runtime.eval_once_now('setup_TestAPI.Primitives') # type: ignore[unused-ignore,no-redef]
         def setup_TestAPI_Primitives() -> None:
             # print(f"setting up TestAPI.Primitives")
@@ -2522,13 +2520,6 @@ def ensure_loaded() -> None:
         def setup_TestAPI_ProtocolFixtures() -> None:
             # print(f"setting up TestAPI.ProtocolFixtures")
             testapi.fishyjoes_type_setup.TestAPI_ProtocolFixtures_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-            )
-
-        @fishyjoes_runtime.eval_once_now('setup_TestAPI.PythonNamingCollisions') # type: ignore[unused-ignore,no-redef]
-        def setup_TestAPI_PythonNamingCollisions() -> None:
-            # print(f"setting up TestAPI.PythonNamingCollisions")
-            testapi.fishyjoes_type_setup.TestAPI_PythonNamingCollisions_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
             )
 
@@ -2558,28 +2549,6 @@ def ensure_loaded() -> None:
             # print(f"setting up TestAPI.Results")
             testapi.fishyjoes_type_setup.TestAPI_Results_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-            )
-
-        @fishyjoes_runtime.eval_once_now('setup_TestAPI.Shade') # type: ignore[unused-ignore,no-redef]
-        def setup_TestAPI_Shade() -> None:
-            # print(f"setting up TestAPI.Shade")
-            testapi.fishyjoes_type_setup.TestAPI_Shade_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-                _testapi_Shade_impl.ffi_constructor,
-                _testapi_Shade_impl.ffi_get_darkness,
-                _testapi_Shade_impl.ffi_set_darkness,
-            )
-
-        @fishyjoes_runtime.eval_once_now('setup_TestAPI.ShadowBox') # type: ignore[unused-ignore,no-redef]
-        def setup_TestAPI_ShadowBox() -> None:
-            # print(f"setting up TestAPI.ShadowBox")
-            testapi.fishyjoes_type_setup.TestAPI_ShadowBox_setup(
-                fishyjoes_runtime.Runtime.shared.env_ref,
-                _testapi_ShadowBox_impl.enum_discriminator,
-                _testapi_ShadowBox_impl.new_shade,
-                _testapi_ShadowBox_impl.extract_shade,
-                _testapi_ShadowBox_impl.new_empty,
-                _testapi_ShadowBox_impl.extract_empty,
             )
 
         @fishyjoes_runtime.eval_once_now('setup_TestAPI.SimpleEnum') # type: ignore[unused-ignore,no-redef]

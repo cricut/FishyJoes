@@ -1718,6 +1718,238 @@
         "named" : {
           "_0" : {
             "module" : "TestAPI",
+            "name" : "NamingCornerCases",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : false,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases"
+        }
+      },
+      "kotlinName" : "NamingCornerCases",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "NamingCornerCases",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "NamingCornerCases",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Shade",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases.Shade",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases_Shade",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases$Shade"
+        }
+      },
+      "kotlinName" : "NamingCornerCases.Shade",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases.Shade",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Shade",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ShadowBox",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases.ShadowBox",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases_ShadowBox",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases$ShadowBox"
+        }
+      },
+      "kotlinName" : "NamingCornerCases.ShadowBox",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases.ShadowBox",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases",
+              "shadow_box"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ShadowBox",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ShadowBox",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
             "name" : "Primitives",
             "namespace" : [
 
@@ -1931,79 +2163,6 @@
           "_0" : {
             "module" : "TestAPI",
             "name" : "ProtocolFixtures",
-            "namespace" : [
-
-            ]
-          }
-        }
-      }
-    },
-    {
-      "converterType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "PythonNamingCollisions",
-            "namespace" : [
-
-            ]
-          }
-        }
-      },
-      "cSharpType" : {
-        "named" : {
-          "name" : "PythonNamingCollisions",
-          "package" : "Cricut.TestAPI"
-        }
-      },
-      "dartType" : {
-        "named" : {
-          "name" : "PythonNamingCollisions",
-          "package" : "TestAPI"
-        }
-      },
-      "definingModule" : {
-        "dependencies" : [
-
-        ],
-        "extraDynamicLibraries" : [
-
-        ],
-        "name" : "TestAPI"
-      },
-      "iotaCTypes" : {
-        "consumed" : "consumed_host_ref",
-        "created" : "created_host_ref",
-        "unowned" : "unowned_host_ref"
-      },
-      "isInhabited" : false,
-      "jniType" : {
-        "object" : {
-          "_0" : "com/cricut/testapi/PythonNamingCollisions"
-        }
-      },
-      "kotlinName" : "PythonNamingCollisions",
-      "kotlinPackage" : "com.cricut.testapi",
-      "nodeName" : "TestAPI.PythonNamingCollisions",
-      "pythonType" : {
-        "dynamics" : [
-
-        ],
-        "static" : {
-          "named" : {
-            "module" : "testapi",
-            "name" : "PythonNamingCollisions",
-            "namespaces" : [
-
-            ]
-          }
-        }
-      },
-      "sourceType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "PythonNamingCollisions",
             "namespace" : [
 
             ]
@@ -2456,171 +2615,6 @@
             "name" : "Error",
             "namespace" : [
               "Results"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "converterType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "Shade",
-            "namespace" : [
-
-            ]
-          }
-        }
-      },
-      "cSharpType" : {
-        "named" : {
-          "name" : "Shade",
-          "package" : "Cricut.TestAPI"
-        }
-      },
-      "dartType" : {
-        "named" : {
-          "name" : "Shade",
-          "package" : "TestAPI"
-        }
-      },
-      "definingModule" : {
-        "dependencies" : [
-
-        ],
-        "extraDynamicLibraries" : [
-
-        ],
-        "name" : "TestAPI"
-      },
-      "iotaCTypes" : {
-        "consumed" : "consumed_host_ref",
-        "created" : "created_host_ref",
-        "unowned" : "unowned_host_ref"
-      },
-      "isInhabited" : true,
-      "jniType" : {
-        "object" : {
-          "_0" : "com/cricut/testapi/Shade"
-        }
-      },
-      "kotlinName" : "Shade",
-      "kotlinPackage" : "com.cricut.testapi",
-      "nodeName" : "TestAPI.Shade",
-      "pythonType" : {
-        "dynamics" : [
-          {
-            "module" : "testapi",
-            "name" : "Shade",
-            "namespaces" : [
-
-            ]
-          }
-        ],
-        "static" : {
-          "named" : {
-            "module" : "testapi",
-            "name" : "Shade",
-            "namespaces" : [
-
-            ]
-          }
-        }
-      },
-      "sourceType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "Shade",
-            "namespace" : [
-
-            ]
-          }
-        }
-      }
-    },
-    {
-      "converterType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "ShadowBox",
-            "namespace" : [
-
-            ]
-          }
-        }
-      },
-      "cSharpType" : {
-        "named" : {
-          "name" : "ShadowBox",
-          "package" : "Cricut.TestAPI"
-        }
-      },
-      "dartType" : {
-        "named" : {
-          "name" : "ShadowBox",
-          "package" : "TestAPI"
-        }
-      },
-      "definingModule" : {
-        "dependencies" : [
-
-        ],
-        "extraDynamicLibraries" : [
-
-        ],
-        "name" : "TestAPI"
-      },
-      "iotaCTypes" : {
-        "consumed" : "consumed_host_ref",
-        "created" : "created_host_ref",
-        "unowned" : "unowned_host_ref"
-      },
-      "isInhabited" : true,
-      "jniType" : {
-        "object" : {
-          "_0" : "com/cricut/testapi/ShadowBox"
-        }
-      },
-      "kotlinName" : "ShadowBox",
-      "kotlinPackage" : "com.cricut.testapi",
-      "nodeName" : "TestAPI.ShadowBox",
-      "pythonType" : {
-        "dynamics" : [
-          {
-            "module" : "testapi",
-            "name" : "Shade",
-            "namespaces" : [
-              "shadow_box"
-            ]
-          },
-          {
-            "module" : "testapi",
-            "name" : "Empty",
-            "namespaces" : [
-              "shadow_box"
-            ]
-          }
-        ],
-        "static" : {
-          "named" : {
-            "module" : "testapi",
-            "name" : "ShadowBox",
-            "namespaces" : [
-
-            ]
-          }
-        }
-      },
-      "sourceType" : {
-        "named" : {
-          "_0" : {
-            "module" : "TestAPI",
-            "name" : "ShadowBox",
-            "namespace" : [
-
             ]
           }
         }
@@ -6627,55 +6621,6 @@
             "constructor" : {
               "visible" : {
                 "names" : [
-                  "darkness"
-                ],
-                "types" : [
-                  {
-                    "named" : {
-                      "_0" : "number"
-                    }
-                  }
-                ]
-              }
-            },
-            "documentation" : [
-              "A type whose name matches a case of ``ShadowBox``. Inside ShadowBox's",
-              "generated Python class body, the case-type attribute (`Shade: ClassVar[...]`)",
-              "shadows this type's import, so annotations meaning this type must resolve",
-              "through a module-level alias in the generated stub.",
-              "<!-- FishyJoes.export(Shade) -->"
-            ],
-            "extends" : [
-
-            ],
-            "fields" : [
-              {
-                "documentation" : [
-
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : false,
-                "name" : "darkness",
-                "readOnly" : false,
-                "type" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              }
-            ],
-            "implements" : [
-
-            ],
-            "methods" : [
-
-            ],
-            "name" : "Shade"
-          },
-          {
-            "constructor" : {
-              "visible" : {
-                "names" : [
                   "const42",
                   "iabs",
                   "intCompose",
@@ -9587,32 +9532,6 @@
               }
             ],
             "name" : "AssociatedDataEnum_Common"
-          },
-          {
-            "documentation" : [
-
-            ],
-            "fields" : [
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(allShades) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : false,
-                "name" : "allShades",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "Shade[]"
-                  }
-                }
-              }
-            ],
-            "forNamespace" : "ShadowBox",
-            "methods" : [
-
-            ],
-            "name" : "ShadowBox_Common"
           },
           {
             "documentation" : [
@@ -13424,6 +13343,236 @@
 
             ]
           },
+          "NamingCornerCases" : {
+            "classes" : [
+              {
+                "constructor" : {
+                  "visible" : {
+                    "names" : [
+
+                    ],
+                    "types" : [
+
+                    ]
+                  }
+                },
+                "documentation" : [
+                  "A type to test name shadowing",
+                  "<!-- FishyJoes.export(NamingCornerCases.Shade) -->"
+                ],
+                "extends" : [
+
+                ],
+                "fields" : [
+
+                ],
+                "implements" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "Shade"
+              }
+            ],
+            "fields" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(class) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "class",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(__dunder__) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "__dunder__",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(_leadingUnderscore) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "_leadingUnderscore",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              }
+            ],
+            "interfaces" : [
+              {
+                "documentation" : [
+
+                ],
+                "fields" : [
+
+                ],
+                "forNamespace" : "NamingCornerCases.ShadowBox",
+                "methods" : [
+
+                ],
+                "name" : "ShadowBox_Common"
+              }
+            ],
+            "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(from) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "from",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(keywordArgs) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "keywordArgs",
+                "parameters" : [
+                  {
+                    "name" : "`class`",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "list",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              }
+            ],
+            "name" : "NamingCornerCases",
+            "namespaces" : {
+              "ShadowBox" : {
+                "classes" : [
+                  {
+                    "constructor" : {
+                      "visible" : {
+                        "names" : [
+                          "shadeValue"
+                        ],
+                        "types" : [
+                          {
+                            "named" : {
+                              "_0" : "NamingCornerCases.Shade"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "documentation" : [
+
+                    ],
+                    "extends" : [
+                      "NamingCornerCases.ShadowBox_Common"
+                    ],
+                    "fields" : [
+                      {
+                        "documentation" : [
+
+                        ],
+                        "hasDefaultImplementation" : false,
+                        "isStatic" : false,
+                        "name" : "shadeValue",
+                        "readOnly" : true,
+                        "type" : {
+                          "named" : {
+                            "_0" : "NamingCornerCases.Shade"
+                          }
+                        }
+                      }
+                    ],
+                    "implements" : [
+
+                    ],
+                    "methods" : [
+
+                    ],
+                    "name" : "Shade"
+                  }
+                ],
+                "fields" : [
+
+                ],
+                "interfaces" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "ShadowBox",
+                "namespaces" : {
+
+                },
+                "typealiases" : [
+
+                ]
+              }
+            },
+            "typealiases" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(NamingCornerCases.ShadowBox) -->"
+                ],
+                "name" : "ShadowBox",
+                "value" : {
+                  "union" : {
+                    "_0" : [
+                      {
+                        "named" : {
+                          "_0" : "NamingCornerCases.ShadowBox.Shade"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
           "Primitives" : {
             "classes" : [
               {
@@ -16053,174 +16202,6 @@
 
             ]
           },
-          "PythonNamingCollisions" : {
-            "classes" : [
-
-            ],
-            "fields" : [
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(class) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "class",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(__dunder__) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "__dunder__",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(isNaN) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "isNaN",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "boolean"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(_leadingUnderscore) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "_leadingUnderscore",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(list) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "list",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "`URL` and `Url` both snake-case to `url`; sibling collisions are a",
-                  "generation error, resolved with an explicit verbatim `python:` name.",
-                  "<!-- FishyJoes.export(Url, python: title_url) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "Url",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "string"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(URL) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isStatic" : true,
-                "name" : "URL",
-                "readOnly" : true,
-                "type" : {
-                  "named" : {
-                    "_0" : "string"
-                  }
-                }
-              }
-            ],
-            "interfaces" : [
-
-            ],
-            "methods" : [
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(from) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isAsync" : false,
-                "isStatic" : true,
-                "name" : "from",
-                "parameters" : [
-
-                ],
-                "returnType" : {
-                  "named" : {
-                    "_0" : "string"
-                  }
-                }
-              },
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(keywordArgs) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isAsync" : false,
-                "isStatic" : true,
-                "name" : "keywordArgs",
-                "parameters" : [
-                  {
-                    "name" : "`class`",
-                    "type" : {
-                      "named" : {
-                        "_0" : "number"
-                      }
-                    }
-                  },
-                  {
-                    "name" : "list",
-                    "type" : {
-                      "named" : {
-                        "_0" : "number"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "named" : {
-                    "_0" : "number"
-                  }
-                }
-              }
-            ],
-            "name" : "PythonNamingCollisions",
-            "namespaces" : {
-
-            },
-            "typealiases" : [
-
-            ]
-          },
           "Ranges" : {
             "classes" : [
 
@@ -16854,127 +16835,6 @@
               }
             ],
             "name" : "Results",
-            "namespaces" : {
-
-            },
-            "typealiases" : [
-
-            ]
-          },
-          "ShadowBox" : {
-            "classes" : [
-              {
-                "constructor" : {
-                  "visible" : {
-                    "names" : [
-                      "_0"
-                    ],
-                    "types" : [
-                      {
-                        "named" : {
-                          "_0" : "Shade"
-                        }
-                      }
-                    ]
-                  }
-                },
-                "documentation" : [
-
-                ],
-                "extends" : [
-                  "ShadowBox_Common"
-                ],
-                "fields" : [
-                  {
-                    "documentation" : [
-
-                    ],
-                    "hasDefaultImplementation" : false,
-                    "isStatic" : false,
-                    "name" : "_0",
-                    "readOnly" : true,
-                    "type" : {
-                      "named" : {
-                        "_0" : "Shade"
-                      }
-                    }
-                  }
-                ],
-                "implements" : [
-
-                ],
-                "methods" : [
-
-                ],
-                "name" : "Shade"
-              },
-              {
-                "constructor" : {
-                  "visible" : {
-                    "names" : [
-
-                    ],
-                    "types" : [
-
-                    ]
-                  }
-                },
-                "documentation" : [
-
-                ],
-                "extends" : [
-                  "ShadowBox_Common"
-                ],
-                "fields" : [
-
-                ],
-                "implements" : [
-
-                ],
-                "methods" : [
-
-                ],
-                "name" : "Empty"
-              }
-            ],
-            "fields" : [
-
-            ],
-            "interfaces" : [
-
-            ],
-            "methods" : [
-              {
-                "documentation" : [
-                  "<!-- FishyJoes.export(darkest) -->"
-                ],
-                "hasDefaultImplementation" : false,
-                "isAsync" : false,
-                "isStatic" : true,
-                "name" : "darkest",
-                "parameters" : [
-                  {
-                    "label" : "of",
-                    "name" : "shades",
-                    "type" : {
-                      "named" : {
-                        "_0" : "Shade[]"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "optional" : {
-                    "_0" : {
-                      "named" : {
-                        "_0" : "Shade"
-                      }
-                    }
-                  }
-                }
-              }
-            ],
-            "name" : "ShadowBox",
             "namespaces" : {
 
             },
@@ -18919,6 +18779,19 @@
           },
           {
             "documentation" : [
+              "<!-- FishyJoes.export(NamingCornerCases) -->"
+            ],
+            "name" : "NamingCornerCases",
+            "value" : {
+              "union" : {
+                "_0" : [
+
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
               "<!-- FishyJoes.export(Primitives) -->"
             ],
             "name" : "Primitives",
@@ -18935,19 +18808,6 @@
               "<!-- FishyJoes.export(ProtocolFixtures) -->"
             ],
             "name" : "ProtocolFixtures",
-            "value" : {
-              "union" : {
-                "_0" : [
-
-                ]
-              }
-            }
-          },
-          {
-            "documentation" : [
-              "<!-- FishyJoes.export(PythonNamingCollisions) -->"
-            ],
-            "name" : "PythonNamingCollisions",
             "value" : {
               "union" : {
                 "_0" : [
@@ -19004,28 +18864,6 @@
               "union" : {
                 "_0" : [
 
-                ]
-              }
-            }
-          },
-          {
-            "documentation" : [
-              "<!-- FishyJoes.export(ShadowBox) -->"
-            ],
-            "name" : "ShadowBox",
-            "value" : {
-              "union" : {
-                "_0" : [
-                  {
-                    "named" : {
-                      "_0" : "ShadowBox.Shade"
-                    }
-                  },
-                  {
-                    "named" : {
-                      "_0" : "ShadowBox.Empty"
-                    }
-                  }
                 ]
               }
             }

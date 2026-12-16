@@ -316,6 +316,26 @@ void TestAPI_Methods_setup(
     FishyJoes_ReferenceConstructorFn constructor,
     created_host_ref * outExn
 );
+typedef created_host_ref (*TestAPI_NamingCornerCases_Shade_constructorFn)(created_host_ref * outExn);
+void TestAPI_NamingCornerCases_Shade_setup(
+    fishyjoes_env envRef,
+    TestAPI_NamingCornerCases_Shade_constructorFn constructor,
+    created_host_ref * outExn
+);
+typedef intptr_t (*TestAPI_NamingCornerCases_ShadowBox_DiscriminatorFn)(unowned_host_ref obj, created_host_ref * outExn);
+typedef created_host_ref (*TestAPI_NamingCornerCases_ShadowBox_ShadeConstructorFn)(consumed_host_ref _field_shadeValue, created_host_ref * _outExn);
+typedef void (*TestAPI_NamingCornerCases_ShadowBox_ShadeExtractorFn)(unowned_host_ref obj, created_host_ref * _out_field_shadeValue, created_host_ref * _outExn);
+void TestAPI_NamingCornerCases_ShadowBox_setup(
+    fishyjoes_env envRef,
+    TestAPI_NamingCornerCases_ShadowBox_DiscriminatorFn discriminator,
+    TestAPI_NamingCornerCases_ShadowBox_ShadeConstructorFn shadeConstructor,
+    TestAPI_NamingCornerCases_ShadowBox_ShadeExtractorFn shadeExtractor,
+    created_host_ref * outExn
+);
+void TestAPI_NamingCornerCases_setup(
+    fishyjoes_env envRef,
+    created_host_ref * outExn
+);
 typedef created_host_ref (*TestAPI_Primitives_PrimitiveHolder_constructorFn)(uint8_t b, consumed_host_ref bq, uint8_t ui8, consumed_host_ref ui8q, uint16_t ui16, consumed_host_ref ui16q, uint32_t ui32, consumed_host_ref ui32q, uint64_t ui64, consumed_host_ref ui64q, uintptr_t ui, consumed_host_ref uiq, int8_t i8, consumed_host_ref i8q, int16_t i16, consumed_host_ref i16q, int32_t i32, consumed_host_ref i32q, int64_t i64, consumed_host_ref i64q, intptr_t i, consumed_host_ref iq, float f, consumed_host_ref fq, double d, consumed_host_ref dq, created_host_ref * outExn);
 typedef uint8_t (*TestAPI_Primitives_PrimitiveHolder_bGetterFn)(unowned_host_ref obj, created_host_ref * outExn);
 typedef void (*TestAPI_Primitives_PrimitiveHolder_bSetterFn)(unowned_host_ref obj, uint8_t newValue, created_host_ref * outExn);
@@ -434,10 +454,6 @@ void TestAPI_ProtocolFixtures_setup(
     fishyjoes_env envRef,
     created_host_ref * outExn
 );
-void TestAPI_PythonNamingCollisions_setup(
-    fishyjoes_env envRef,
-    created_host_ref * outExn
-);
 void TestAPI_Ranges_setup(
     fishyjoes_env envRef,
     created_host_ref * outExn
@@ -465,30 +481,6 @@ void TestAPI_Results_Error_setup(
 );
 void TestAPI_Results_setup(
     fishyjoes_env envRef,
-    created_host_ref * outExn
-);
-typedef created_host_ref (*TestAPI_Shade_constructorFn)(double darkness, created_host_ref * outExn);
-typedef double (*TestAPI_Shade_darknessGetterFn)(unowned_host_ref obj, created_host_ref * outExn);
-typedef void (*TestAPI_Shade_darknessSetterFn)(unowned_host_ref obj, double newValue, created_host_ref * outExn);
-void TestAPI_Shade_setup(
-    fishyjoes_env envRef,
-    TestAPI_Shade_constructorFn constructor,
-    TestAPI_Shade_darknessGetterFn darknessGetter,
-    TestAPI_Shade_darknessSetterFn darknessSetter,
-    created_host_ref * outExn
-);
-typedef intptr_t (*TestAPI_ShadowBox_DiscriminatorFn)(unowned_host_ref obj, created_host_ref * outExn);
-typedef created_host_ref (*TestAPI_ShadowBox_ShadeConstructorFn)(consumed_host_ref _field_0, created_host_ref * _outExn);
-typedef void (*TestAPI_ShadowBox_ShadeExtractorFn)(unowned_host_ref obj, created_host_ref * _out_field_0, created_host_ref * _outExn);
-typedef created_host_ref (*TestAPI_ShadowBox_EmptyConstructorFn)(created_host_ref * _outExn);
-typedef void (*TestAPI_ShadowBox_EmptyExtractorFn)(unowned_host_ref obj, created_host_ref * _outExn);
-void TestAPI_ShadowBox_setup(
-    fishyjoes_env envRef,
-    TestAPI_ShadowBox_DiscriminatorFn discriminator,
-    TestAPI_ShadowBox_ShadeConstructorFn shadeConstructor,
-    TestAPI_ShadowBox_ShadeExtractorFn shadeExtractor,
-    TestAPI_ShadowBox_EmptyConstructorFn emptyConstructor,
-    TestAPI_ShadowBox_EmptyExtractorFn emptyExtractor,
     created_host_ref * outExn
 );
 typedef intptr_t (*TestAPI_SimpleEnum_DiscriminatorFn)(unowned_host_ref obj, created_host_ref * outExn);
@@ -1307,6 +1299,16 @@ created_host_ref __iota_TestAPI_Methods_staticAsyncYield(
     fishyjoes_env envRef,
     created_host_ref * _exn
 );
+created_host_ref __iota_TestAPI_NamingCornerCases_from(
+    fishyjoes_env envRef,
+    created_host_ref * _exn
+);
+intptr_t __iota_TestAPI_NamingCornerCases_keywordArgs(
+    fishyjoes_env envRef,
+    intptr_t class,
+    intptr_t list,
+    created_host_ref * _exn
+);
 intptr_t __iota_TestAPI_Primitives_boolOverflow(
     fishyjoes_env envRef,
     uint8_t b0,
@@ -1475,16 +1477,6 @@ created_host_ref __iota_TestAPI_ProtocolFixtures_returnAProtocol(
     unowned_host_ref value,
     created_host_ref * _exn
 );
-created_host_ref __iota_TestAPI_PythonNamingCollisions_from(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-intptr_t __iota_TestAPI_PythonNamingCollisions_keywordArgs(
-    fishyjoes_env envRef,
-    intptr_t class,
-    intptr_t list,
-    created_host_ref * _exn
-);
 created_host_ref __iota_TestAPI_Ranges_echoInt16Range(
     fishyjoes_env envRef,
     unowned_host_ref range,
@@ -1556,11 +1548,6 @@ created_host_ref __iota_TestAPI_ReferenceOnlyTypes_marker(
 created_host_ref __iota_TestAPI_Results_processResult(
     fishyjoes_env envRef,
     unowned_host_ref result,
-    created_host_ref * _exn
-);
-created_host_ref __iota_TestAPI_ShadowBox_darkest(
-    fishyjoes_env envRef,
-    unowned_host_ref shades,
     created_host_ref * _exn
 );
 created_host_ref __iota_TestAPI_SimpleEnum_hexMethod(
@@ -2388,6 +2375,18 @@ intptr_t __iota_get_TestAPI_Methods_staticStored(
     fishyjoes_env envRef,
     created_host_ref * _exn
 );
+intptr_t __iota_get_TestAPI_NamingCornerCases___dunder__(
+    fishyjoes_env envRef,
+    created_host_ref * _exn
+);
+intptr_t __iota_get_TestAPI_NamingCornerCases__leadingUnderscore(
+    fishyjoes_env envRef,
+    created_host_ref * _exn
+);
+intptr_t __iota_get_TestAPI_NamingCornerCases_class(
+    fishyjoes_env envRef,
+    created_host_ref * _exn
+);
 created_host_ref __iota_get_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty(
     fishyjoes_env envRef,
     created_host_ref * _exn
@@ -2664,34 +2663,6 @@ uint8_t __iota_get_TestAPI_Primitives_zeroUInt8(
     fishyjoes_env envRef,
     created_host_ref * _exn
 );
-created_host_ref __iota_get_TestAPI_PythonNamingCollisions_URL(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-created_host_ref __iota_get_TestAPI_PythonNamingCollisions_Url(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-intptr_t __iota_get_TestAPI_PythonNamingCollisions___dunder__(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-intptr_t __iota_get_TestAPI_PythonNamingCollisions__leadingUnderscore(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-intptr_t __iota_get_TestAPI_PythonNamingCollisions_class(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-uint8_t __iota_get_TestAPI_PythonNamingCollisions_isNaN(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-intptr_t __iota_get_TestAPI_PythonNamingCollisions_list(
-    fishyjoes_env envRef,
-    created_host_ref * _exn
-);
 created_host_ref __iota_get_TestAPI_Ranges_int16Range(
     fishyjoes_env envRef,
     created_host_ref * _exn
@@ -2747,11 +2718,6 @@ created_host_ref __iota_get_TestAPI_Results_aFailure(
 );
 created_host_ref __iota_get_TestAPI_Results_aSuccess(
     fishyjoes_env envRef,
-    created_host_ref * _exn
-);
-created_host_ref __iota_get_TestAPI_ShadowBox_allShades(
-    fishyjoes_env envRef,
-    unowned_host_ref _iotaThis,
     created_host_ref * _exn
 );
 created_host_ref __iota_get_TestAPI_SimpleEnum_favoriteColor(

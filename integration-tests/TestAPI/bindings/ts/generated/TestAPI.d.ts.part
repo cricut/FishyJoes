@@ -1599,6 +1599,65 @@ export declare namespace TestAPI {
     }
 
     /**
+     * <!-- FishyJoes.export(NamingCornerCases) -->
+     */
+    export type NamingCornerCases = never;
+    export namespace NamingCornerCases {
+        /**
+         * A type to test name shadowing
+         * <!-- FishyJoes.export(NamingCornerCases.Shade) -->
+         */
+        export class Shade {
+            constructor()
+        }
+
+        /**
+         * <!-- FishyJoes.export(NamingCornerCases.ShadowBox) -->
+         */
+        export type ShadowBox = NamingCornerCases.ShadowBox.Shade;
+        export namespace ShadowBox {
+            interface Shade extends NamingCornerCases.ShadowBox_Common {}
+            export class Shade {
+                constructor(shadeValue: NamingCornerCases.Shade)
+
+                readonly shadeValue: NamingCornerCases.Shade;
+            }
+        }
+
+        interface ShadowBox_Common {
+        }
+
+        /**
+         * <!-- FishyJoes.export(__dunder__) -->
+         */
+        const __dunder__: number;
+
+        /**
+         * <!-- FishyJoes.export(_leadingUnderscore) -->
+         */
+        const _leadingUnderscore: number;
+
+        /**
+         * <!-- FishyJoes.export(class) -->
+         */
+        const class: number;
+
+        /**
+         * <!-- FishyJoes.export(from) -->
+         */
+        function from(
+        ): string;
+
+        /**
+         * <!-- FishyJoes.export(keywordArgs) -->
+         */
+        function keywordArgs(
+            `class`: number,
+            list: number
+        ): number;
+    }
+
+    /**
      * <!-- FishyJoes.export(Primitives) -->
      */
     export type Primitives = never;
@@ -2243,63 +2302,6 @@ export declare namespace TestAPI {
     }
 
     /**
-     * <!-- FishyJoes.export(PythonNamingCollisions) -->
-     */
-    export type PythonNamingCollisions = never;
-    export namespace PythonNamingCollisions {
-        /**
-         * <!-- FishyJoes.export(URL) -->
-         */
-        const URL: string;
-
-        /**
-         * `URL` and `Url` both snake-case to `url`; sibling collisions are a
-         * generation error, resolved with an explicit verbatim `python:` name.
-         * <!-- FishyJoes.export(Url, python: title_url) -->
-         */
-        const Url: string;
-
-        /**
-         * <!-- FishyJoes.export(__dunder__) -->
-         */
-        const __dunder__: number;
-
-        /**
-         * <!-- FishyJoes.export(_leadingUnderscore) -->
-         */
-        const _leadingUnderscore: number;
-
-        /**
-         * <!-- FishyJoes.export(class) -->
-         */
-        const class: number;
-
-        /**
-         * <!-- FishyJoes.export(from) -->
-         */
-        function from(
-        ): string;
-
-        /**
-         * <!-- FishyJoes.export(isNaN) -->
-         */
-        const isNaN: boolean;
-
-        /**
-         * <!-- FishyJoes.export(keywordArgs) -->
-         */
-        function keywordArgs(
-            `class`: number,
-            list: number
-        ): number;
-
-        /**
-         * <!-- FishyJoes.export(list) -->
-         */
-        const list: number;
-    }
-
-    /**
      * <!-- FishyJoes.export(Ranges) -->
      */
     export type Ranges = never;
@@ -2498,51 +2500,6 @@ export declare namespace TestAPI {
         function processResult(
             result: Runtime.Result<string, Results.Error>
         ): string;
-    }
-
-    /**
-     * A type whose name matches a case of ``ShadowBox``. Inside ShadowBox's
-     * generated Python class body, the case-type attribute (`Shade: ClassVar[...]`)
-     * shadows this type's import, so annotations meaning this type must resolve
-     * through a module-level alias in the generated stub.
-     * <!-- FishyJoes.export(Shade) -->
-     */
-    export class Shade {
-        constructor(darkness: number)
-
-        darkness: number;
-    }
-
-    /**
-     * <!-- FishyJoes.export(ShadowBox) -->
-     */
-    export type ShadowBox = ShadowBox.Shade | ShadowBox.Empty;
-    export namespace ShadowBox {
-        interface Empty extends ShadowBox_Common {}
-        export class Empty {
-            constructor()
-        }
-
-        interface Shade extends ShadowBox_Common {}
-        export class Shade {
-            constructor(_0: Shade)
-
-            readonly _0: Shade;
-        }
-
-        /**
-         * <!-- FishyJoes.export(darkest) -->
-         */
-        function darkest(
-            /* of */ shades: Shade[]
-        ): Optional<Shade>;
-    }
-
-    interface ShadowBox_Common {
-        /**
-         * <!-- FishyJoes.export(allShades) -->
-         */
-        readonly allShades: Shade[];
     }
 
     /**

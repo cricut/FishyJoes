@@ -10,14 +10,13 @@ from . import deprecations
 from . import empty_enum
 from . import fishyjoes_type_setup
 from . import functions
+from . import naming_corner_cases
 from . import primitives
 from . import protocol_fixtures
-from . import python_naming_collisions
 from . import ranges
 from . import reference_empty_enum
 from . import reference_only_types
 from . import results
-from . import shadow_box
 from . import simple_enum
 from . import strings
 from . import structs
@@ -55,15 +54,13 @@ from ._external_witness__test_properties_protocol_type import ExternalWitness_Te
 from ._external_witness_a_protocol_type import ExternalWitness_AProtocol
 from ._functions_type import Functions
 from ._methods_type import Methods
+from ._naming_corner_cases_type import NamingCornerCases
 from ._primitives_type import Primitives
 from ._protocol_fixtures_type import ProtocolFixtures
-from ._python_naming_collisions_type import PythonNamingCollisions
 from ._ranges_type import Ranges
 from ._reference_empty_enum_type import ReferenceEmptyEnum
 from ._reference_only_types_type import ReferenceOnlyTypes
 from ._results_type import Results
-from ._shade_type import Shade
-from ._shadow_box_type import ShadowBox
 from ._simple_enum_type import SimpleEnum
 from ._string__putting_types_into_questionable_places_type import String_PuttingTypesIntoQuestionablePlaces
 from ._strings_type import Strings
@@ -121,15 +118,13 @@ __all__: list[str] = [
     "ExternalWitness_TestPropertiesProtocol",
     "Functions",
     "Methods",
+    "NamingCornerCases",
     "Primitives",
     "ProtocolFixtures",
-    "PythonNamingCollisions",
     "Ranges",
     "ReferenceEmptyEnum",
     "ReferenceOnlyTypes",
     "Results",
-    "Shade",
-    "ShadowBox",
     "SimpleEnum",
     "String_PuttingTypesIntoQuestionablePlaces",
     "Strings",
@@ -169,14 +164,14 @@ __all__: list[str] = [
     "empty_enum",
     "fishyjoes_type_setup",
     "functions",
+    "naming_corner_cases",
+    "naming_corner_cases",
     "primitives",
     "protocol_fixtures",
-    "python_naming_collisions",
     "ranges",
     "reference_empty_enum",
     "reference_only_types",
     "results",
-    "shadow_box",
     "simple_enum",
     "strings",
     "structs",
