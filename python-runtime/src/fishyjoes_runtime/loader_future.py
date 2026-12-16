@@ -96,7 +96,6 @@ def _future_resolve(context: UnownedRef, future_ref: ConsumedRef, result_ref: Co
 @catch_by_out_ref(default=None)
 def _future_reject(context: UnownedRef, future_ref: ConsumedRef, failure_ref: ConsumedRef) -> None:
     future = consume_ref(future_ref, Future)
-    # TODO: This will probably crash, will probably need to wrap in an exception
     failure = consume_ref(failure_ref, BaseException)
     future.reject(failure)
 
