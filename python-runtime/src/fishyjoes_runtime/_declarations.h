@@ -1,16 +1,7 @@
 // #include <stdint.h>
 /*
-Shared FishyJoesIotaRuntime cffi declarations, owned by the fishyjoes-runtime
-package. These declare the runtime's own exported symbols and callback
-typedefs; generated binding packages contribute only their module-specific
-declarations in _generated_declarations.h. The Swift/Iota symbol model remains
-the source of truth; this header is its cffi-facing reflection.
-*/
-
-/*
-ABI pointer conventions:
-- calling-convention: cdecl for all exported functions and callback typedefs.
-- nullability: fishyjoes_env is nonnull; out_created_exception is nonnull; foreignObject values are nonnull unless named optional or documented otherwise.
+Shared FishyJoesIotaRuntime cffi declarations.
+The FishyJoesIotaRuntime swift module is the source of truth; this header is its cffi-facing reflection.
 */
 
 // libc functions
@@ -49,6 +40,11 @@ typedef created_host_ref *out_created_exception;
 // The FishyJoes runtime environment. Opaque from the host-side.
 struct fishyjoes_env_impl;
 typedef struct fishyjoes_env_impl *fishyjoes_env;
+
+// SECTION: Reference types
+// Intro/elim callbacks for host-side references to swift objects
+typedef created_host_ref (*FishyJoes_ReferenceConstructorFn)(consumed_swift_ref object, out_created_exception exn);
+typedef unowned_swift_ref (*FishyJoes_ReferencePointerGetterFn)(unowned_host_ref object, out_created_exception exn);
 
 // Core callbacks needed by the runtime environment
 typedef created_host_ref (*FishyJoes_NewRefFn)(unowned_host_ref object);
@@ -169,11 +165,6 @@ void Swift_Double_setup(
     FishyJoes_DoubleValueFn valueMethod,
     FishyJoes_DoubleConstructorFn constructor
 );
-
-// SECTION: Reference types
-// Intro/elim callbacks for host-side references to swift objects
-typedef created_host_ref (*FishyJoes_ReferenceConstructorFn)(consumed_swift_ref object, out_created_exception exn);
-typedef unowned_swift_ref (*FishyJoes_ReferencePointerGetterFn)(unowned_host_ref object, out_created_exception exn);
 
 // SECTION: Swift.String
 // Intro/elim callbacks for host-side strings
