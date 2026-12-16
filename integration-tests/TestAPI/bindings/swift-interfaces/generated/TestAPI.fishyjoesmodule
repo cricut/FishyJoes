@@ -5604,7 +5604,6 @@
               }
             },
             "documentation" : [
-              "A reference type with playful members for binding coverage.",
               "<!-- FishyJoes.exportReference(EmptyClass1) -->"
             ],
             "extends" : [
@@ -13007,7 +13006,6 @@
             "methods" : [
               {
                 "documentation" : [
-                  "An old greeting kept only for deprecation coverage.",
                   "<!-- FishyJoes.export(deprecatedMethod) -->",
                   "@deprecated don't use this"
                 ],
@@ -16179,6 +16177,38 @@
                 "returnType" : {
                   "named" : {
                     "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(keywordArgs) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "keywordArgs",
+                "parameters" : [
+                  {
+                    "name" : "`class`",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "list",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "number"
                   }
                 }
               }

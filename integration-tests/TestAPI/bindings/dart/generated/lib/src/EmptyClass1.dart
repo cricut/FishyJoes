@@ -15,7 +15,6 @@ import 'package:tuple/tuple.dart' as tuple;
 // ignore_for_file: file_names
 // ignore_for_file: annotate_overrides
 
-/// A reference type with playful members for binding coverage.
 /// <!-- FishyJoes.exportReference(EmptyClass1) -->
 class EmptyClass1 extends SwiftReference {
     EmptyClass1(ffi.Pointer reference): super(reference) {}

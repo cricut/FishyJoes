@@ -71,7 +71,7 @@ final class IotaTranslator: Translator {
 
         declareCInterface(
             name: cMethod,
-            args: formals.map { ($0.name, $0.cType) },
+            args: formals.map { ($0.name.unescapedSwiftIdentifier, $0.cType) },
             returnType: cReturnType
         )
 
@@ -110,7 +110,7 @@ final class IotaTranslator: Translator {
                     fragment.outputBlock("let _swiftFuture = Future {", newLineTerminated: false) {
                         fragment.outputBlock("\(method.isThrowing ? "try " : "")await \(selfExpression)\(callName)(") {
                             fragment.outputMap(method.parameters, separator: ",") { formal in
-                                (formal.label.map { "\($0): " } ?? "") + formal.name
+                                formal.callLabel + formal.name
                             }
                         }
                     }
@@ -158,7 +158,7 @@ final class IotaTranslator: Translator {
                                 fragment.outputBlock("\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).peekIota(\(formal.name), env: env)"
                                     }
                                 }
@@ -166,7 +166,7 @@ final class IotaTranslator: Translator {
                                 fragment.outputBlock("\(selfExpression)\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).peekIota(\(formal.name), env: env)"
                                     }
                                 }
@@ -236,7 +236,7 @@ final class IotaTranslator: Translator {
 
         declareCInterface(
             name: iotaGetName,
-            args: formals.map { ($0.name, $0.cType) },
+            args: formals.map { ($0.name.unescapedSwiftIdentifier, $0.cType) },
             returnType: resolvedVariable.iotaCTypes.created
         )
 
@@ -268,7 +268,7 @@ final class IotaTranslator: Translator {
 
             declareCInterface(
                 name: iotaSetName,
-                args: formals.map { ($0.name, $0.cType) },
+                args: formals.map { ($0.name.unescapedSwiftIdentifier, $0.cType) },
                 returnType: sourceResolved.iotaCTypes.created
             )
 

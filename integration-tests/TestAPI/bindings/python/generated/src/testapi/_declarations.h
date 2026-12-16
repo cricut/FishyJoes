@@ -1479,6 +1479,12 @@ created_host_ref __iota_TestAPI_PythonNamingCollisions_from(
     fishyjoes_env envRef,
     created_host_ref * _exn
 );
+intptr_t __iota_TestAPI_PythonNamingCollisions_keywordArgs(
+    fishyjoes_env envRef,
+    intptr_t class,
+    intptr_t list,
+    created_host_ref * _exn
+);
 created_host_ref __iota_TestAPI_Ranges_echoInt16Range(
     fishyjoes_env envRef,
     unowned_host_ref range,

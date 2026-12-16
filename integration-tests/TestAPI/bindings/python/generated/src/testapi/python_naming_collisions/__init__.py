@@ -14,6 +14,7 @@ __all__: list[str] = [
     "get_list",
     "get_title_url",
     "get_url",
+    "keyword_args",
 ]
 
 def get_class_() -> int:
@@ -55,4 +56,15 @@ def from_(
             fishyjoes_runtime.Runtime.shared.env_ref,
         ),
         str
+    )
+
+def keyword_args(
+    class_: int,
+    list_: int,
+) -> int:
+    """<!-- FishyJoes.export(keywordArgs) -->"""
+    return _impl.iota_TestAPI_PythonNamingCollisions_keywordArgs(
+        fishyjoes_runtime.Runtime.shared.env_ref,
+        class_,
+        list_,
     )

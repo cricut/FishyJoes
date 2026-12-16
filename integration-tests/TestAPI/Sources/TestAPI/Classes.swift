@@ -1,4 +1,3 @@
-/// A reference type with playful members for binding coverage.
 /// <!-- FishyJoes.exportReference(EmptyClass1) -->
 public class EmptyClass: Hashable {
     public static func == (lhs: EmptyClass, rhs: EmptyClass) -> Bool {

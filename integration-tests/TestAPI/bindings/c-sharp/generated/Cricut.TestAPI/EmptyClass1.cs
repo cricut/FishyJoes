@@ -6,7 +6,6 @@ using static Cricut.FishyJoesRuntime.Utilities;
 
 namespace Cricut.TestAPI {
     /// <summary>
-    /// <para>A reference type with playful members for binding coverage.</para>
     /// <!-- FishyJoes.exportReference(EmptyClass1) -->
     /// </summary>
     public class EmptyClass1 : SwiftReference {

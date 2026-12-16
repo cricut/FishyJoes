@@ -5,7 +5,6 @@ import java.lang.Exception
 import kotlinx.coroutines.*
 
 /**
- * A reference type with playful members for binding coverage.
  * <!-- FishyJoes.exportReference(EmptyClass1) -->
  */
 class EmptyClass1 private constructor(_swiftReference: Long): com.cricut.fishyjoes.runtime.SwiftReference(_swiftReference) {

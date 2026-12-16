@@ -6,9 +6,7 @@ import types
 import typing
 
 class EmptyClass1(fishyjoes_runtime.SwiftReference):
-    """ A reference type with playful members for binding coverage.
-    <!-- FishyJoes.exportReference(EmptyClass1) -->
-    """
+    """<!-- FishyJoes.exportReference(EmptyClass1) -->"""
 
     @property
     def blarg(self) -> str:

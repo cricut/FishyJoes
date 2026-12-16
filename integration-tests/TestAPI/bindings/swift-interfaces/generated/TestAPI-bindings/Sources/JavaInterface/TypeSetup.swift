@@ -2218,6 +2218,11 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         signature: bag.add("()J"),
         fnPtr: unsafeBitCast(java_get_TestAPI_PythonNamingCollisions_list, to: UnsafeMutableRawPointer.self)
     ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_keywordArgs"),
+        signature: bag.add("(JJ)J"),
+        fnPtr: unsafeBitCast(java_TestAPI_PythonNamingCollisions_keywordArgs, to: UnsafeMutableRawPointer.self)
+    ))
     try env.RegisterNatives(TestAPI.PythonNamingCollisions.javaClass, methods: nativeMethods)
 
     // print("setting up TestAPI.Ranges...")

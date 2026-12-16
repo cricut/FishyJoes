@@ -138,7 +138,7 @@ final class KotlinTranslator: Translator {
                                 fragment.outputBlock("try await _javaEnv.withRelinquishedJVMThread(jvm: _vm) {") {
                                     fragment.outputBlock("\(method.isThrowing ? "try " : "")\(method.isAsync ? "await " : "")\(selfExpression)\(callName)(", closeWith: ")") {
                                         fragment.outputMap(method.parameters, separator: ",") { formal in
-                                            (formal.label.map { "\($0): "} ?? "") + formal.name
+                                            formal.callLabel + formal.name
                                         }
                                     }
                                 }
@@ -167,7 +167,7 @@ final class KotlinTranslator: Translator {
                                 fragment.outputBlock("\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).fromJava(\(formal.name), env: _javaEnv)"
                                     }
                                 }
@@ -175,7 +175,7 @@ final class KotlinTranslator: Translator {
                                 fragment.outputBlock("\(method.isThrowing ? "try " : "")\(method.isAsync ? "await ": "")\(selfExpression)\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).fromJava(\(formal.name), env: _javaEnv)"
                                     }
                                 }

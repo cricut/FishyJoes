@@ -863,7 +863,6 @@ export declare namespace TestAPI {
     export type Deprecations = never;
     export namespace Deprecations {
         /**
-         * An old greeting kept only for deprecation coverage.
          * <!-- FishyJoes.export(deprecatedMethod) -->
          * @deprecated don't use this
          */
@@ -878,7 +877,6 @@ export declare namespace TestAPI {
     }
 
     /**
-     * A reference type with playful members for binding coverage.
      * <!-- FishyJoes.exportReference(EmptyClass1) -->
      */
     export class EmptyClass1 {
@@ -2286,6 +2284,14 @@ export declare namespace TestAPI {
          * <!-- FishyJoes.export(isNaN) -->
          */
         const isNaN: boolean;
+
+        /**
+         * <!-- FishyJoes.export(keywordArgs) -->
+         */
+        function keywordArgs(
+            `class`: number,
+            list: number
+        ): number;
 
         /**
          * <!-- FishyJoes.export(list) -->

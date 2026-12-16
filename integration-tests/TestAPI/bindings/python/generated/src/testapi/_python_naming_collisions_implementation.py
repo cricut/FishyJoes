@@ -48,6 +48,13 @@ iota_TestAPI_PythonNamingCollisions_from: typing.Callable[[
 ], fishyjoes_runtime.CreatedRef] = \
     fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, '__iota_TestAPI_PythonNamingCollisions_from'))
 
+iota_TestAPI_PythonNamingCollisions_keywordArgs: typing.Callable[[
+    fishyjoes_runtime.EnvRef,
+    int,
+    int,
+], int] = \
+    fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, '__iota_TestAPI_PythonNamingCollisions_keywordArgs'))
+
 # MARK: C callback implementations
 
 # MARK: setup
