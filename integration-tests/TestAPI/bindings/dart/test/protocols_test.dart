@@ -52,7 +52,6 @@ void main() {
       });
 
       test('testDartConformance', () {
-        // TODO: is this right?
         expect(ProtocolFixtures.describeAProtocol(DartAProtocol(), 1, 2), equals("dart foo|true|dart bar 3|false|dart bar 7 notBazzed"));
       });
 

@@ -58,6 +58,23 @@ typedef created_host_ref (*FishyJoes_NewErrorFn)(const char16_t *message);
 typedef char *(*FishyJoes_DescribeFn)(unowned_host_ref object);
 typedef void (*FishyJoes_ScheduleThreadWorkFn)(fishyjoes_env envRef, consumed_swift_ref context);
 
+fishyjoes_env FishyJoesCommonRuntime_Env_setup(
+    FishyJoes_NewRefFn newRefFn,
+    FishyJoes_DeleteRefFn deleteRefFn,
+    FishyJoes_NewErrorFn newErrorFn,
+    FishyJoes_DescribeFn describeFn,
+    FishyJoes_ScheduleThreadWorkFn scheduleThreadWorkFn
+);
+void FishyJoesCommonRuntime_runScheduledWork(fishyjoes_env envRef, void *callbackContext, out_created_exception exn);
+char *FishyJoesCommonRuntime_strdup(char *ptr);
+created_host_ref FishyJoesCommonRuntime_AnyBox_toString(fishyjoes_env envRef, unowned_swift_ref swiftReference, out_created_exception exn);
+void FishyJoesCommonRuntime_AnyBox_setup(
+    fishyjoes_env envRef,
+    FishyJoes_ReferenceConstructorFn constructor,
+    FishyJoes_ReferencePointerGetterFn refGetter
+);
+void FishyJoesCommonRuntime_AnyBox_releaseRef(fishyjoes_env envRef, consumed_swift_ref ptr, out_created_exception exn);
+
 // SECTION: primitive numeric types
 // Intro/elim for host-side boxed numeric types
 typedef uint8_t (*FishyJoes_BoolValueFn)(unowned_host_ref object, out_created_exception exn);
@@ -86,102 +103,11 @@ typedef created_host_ref (*FishyJoes_FloatConstructorFn)(float value);
 typedef double (*FishyJoes_DoubleValueFn)(unowned_host_ref object, out_created_exception exn);
 typedef created_host_ref (*FishyJoes_DoubleConstructorFn)(double value);
 
-// SECTION: Reference types
-// Intro/elim callbacks for host-side references to swift objects
-typedef created_host_ref (*FishyJoes_ReferenceConstructorFn)(consumed_swift_ref object, out_created_exception exn);
-typedef unowned_swift_ref (*FishyJoes_ReferencePointerGetterFn)(unowned_host_ref object, out_created_exception exn);
-
-// SECTION: Swift.String
-// Intro/elim callbacks for host-side strings
-typedef created_host_ref (*FishyJoes_StringConstructorFn)(const char16_t *code_units, intptr_t length, out_created_exception exn);
-typedef intptr_t (*FishyJoes_StringLengthFn)(unowned_host_ref object, out_created_exception exn);
-typedef void (*FishyJoes_StringCodeUnitsFn)(unowned_host_ref object, char *outBytes, out_created_exception exn);
-
-// SECTION: Foundation.Data
-// Intro/elim callbacks for host-side data
-typedef created_host_ref (*FishyJoes_DataConstructorFn)(const uint8_t *bytes, int length, out_created_exception exn);
-typedef int (*FishyJoes_DataLengthFn)(unowned_host_ref data, out_created_exception exn);
-typedef void (*FishyJoes_DataBytesFn)(unowned_host_ref data, uint8_t *outBytes, out_created_exception exn);
-
-// SECTION: `Foundation.URL`
-// Intro/elim callbacks for host-side URLs
-typedef created_host_ref (*FishyJoes_URLConstructorFn)(consumed_host_ref urlString, out_created_exception exn);
-typedef created_host_ref (*FishyJoes_URLAbsoluteURIFn)(unowned_host_ref object, out_created_exception exn);
-
-// SECTION: Collection types (`Swift.Array`, `Swift.Set`, and `Swift.Dictionary`)
-// Intro/elim callbacks for host-side collection types
-typedef created_host_ref (*FishyJoes_CollectionConstructorFn)(unowned_host_ref callbackContext, const unowned_host_ref *inValues, int length, out_created_exception exn);
-typedef int (*FishyJoes_CollectionLengthFn)(unowned_host_ref callbackContext, unowned_host_ref collection, out_created_exception exn);
-typedef void (*FishyJoes_CollectionValuesFn)(unowned_host_ref callbackContext, unowned_host_ref collection, created_host_ref *outValues, out_created_exception exn);
-
-// SECTION: Range types (`Swift.Range` and `Swift.ClosedRange`)
-// Intro/elim callbacks for host-side range types
-typedef created_host_ref (*FishyJoes_RangeConstructorFn)(unowned_host_ref callbackContext, unowned_host_ref lowerBound, unowned_host_ref upperBound, out_created_exception exn);
-typedef created_host_ref (*FishyJoes_RangeGetBoundFn)(unowned_host_ref callbackContext, unowned_host_ref range, out_created_exception exn);
-
-// SECTION: Tuple types
-// Intro/elim callbacks for host-side tuples
-typedef created_host_ref (*FishyJoes_TupleConstructorFn)(unowned_host_ref callbackContext, const unowned_host_ref *values, out_created_exception exn);
-typedef created_host_ref (*FishyJoes_TupleGetFn)(unowned_host_ref callbackContext, unowned_host_ref tuple, out_created_exception exn);
-
-// SECTION: `Swift.Result`
-// Intro/elim callbacks for host-side results
-typedef created_host_ref (*FishyJoes_ResultConstructorFn)(unowned_host_ref callbackContext, uint8_t isSuccess, consumed_host_ref contents, out_created_exception exn);
-typedef created_host_ref (*FishyJoes_ResultGetContentsFn)(unowned_host_ref callbackContext, unowned_host_ref result, uint8_t *outIsSuccess, out_created_exception exn);
-
-// SECTION: Function (closure) types
-// Intro/elim callbacks for host-side closures
-typedef created_host_ref (*FishyJoes_FunctionInvokeFn)(unowned_host_ref callbackContext, unowned_host_ref fn, const consumed_host_ref *args, out_created_exception exn);
-typedef created_host_ref (*FishyJoes_FunctionConstructorFn)(unowned_host_ref callbackContext, consumed_swift_ref fn, out_created_exception exn);
-
-// SECTION: `FishyJoesCommonRuntime.Future`
-// Intro/elim callbacks for host-side futures and promises
-typedef created_host_ref (*FishyJoes_FutureConstructorFn)(unowned_host_ref callbackContext, created_host_ref *outPromise, out_created_exception exn);
-typedef void (*FishyJoes_FutureSinkFn)(unowned_host_ref callbackContext, unowned_host_ref future, consumed_swift_ref handlerContext, out_created_exception exn);
-typedef void (*FishyJoes_FutureResolveRejectFn)(unowned_host_ref callbackContext, unowned_host_ref promise, consumed_host_ref result, out_created_exception exn);
-
-// SECTION: ???
-// TODO: organize these into above sections
-fishyjoes_env FishyJoesCommonRuntime_Env_setup(
-    FishyJoes_NewRefFn newRefFn,
-    FishyJoes_DeleteRefFn deleteRefFn,
-    FishyJoes_NewErrorFn newErrorFn,
-    FishyJoes_DescribeFn describeFn,
-    FishyJoes_ScheduleThreadWorkFn scheduleThreadWorkFn
-);
-
-void FishyJoesCommonRuntime_runScheduledWork(fishyjoes_env envRef, void *callbackContext, out_created_exception exn);
-char *FishyJoesCommonRuntime_strdup(char *ptr);
-created_host_ref FishyJoesCommonRuntime_AnyBox_toString(fishyjoes_env envRef, unowned_swift_ref swiftReference, out_created_exception exn);
-void FishyJoesCommonRuntime_AnyBox_setup(
-    fishyjoes_env envRef,
-    FishyJoes_ReferenceConstructorFn constructor,
-    FishyJoes_ReferencePointerGetterFn refGetter
-);
-void FishyJoesCommonRuntime_AnyBox_releaseRef(fishyjoes_env envRef, consumed_swift_ref ptr, out_created_exception exn);
-
 void Swift_Bool_setup(
     fishyjoes_env envRef,
     unowned_host_ref iotaTrue,
     unowned_host_ref iotaFalse,
     FishyJoes_BoolValueFn valueMethod
-);
-void Swift_String_setup(
-    fishyjoes_env envRef,
-    FishyJoes_StringLengthFn getLengthMethod,
-    FishyJoes_StringCodeUnitsFn getUtf8Method,
-    FishyJoes_StringConstructorFn constructor
-);
-void Foundation_Data_setup(
-    fishyjoes_env envRef,
-    FishyJoes_DataLengthFn lengthMethod,
-    FishyJoes_DataBytesFn bytesMethod,
-    FishyJoes_DataConstructorFn constructor
-);
-void Foundation_URL_setup(
-    fishyjoes_env envRef,
-    FishyJoes_URLAbsoluteURIFn absoluteURIMethod,
-    FishyJoes_URLConstructorFn constructor
 );
 void Swift_Int_setup(
     fishyjoes_env envRef,
@@ -243,6 +169,55 @@ void Swift_Double_setup(
     FishyJoes_DoubleValueFn valueMethod,
     FishyJoes_DoubleConstructorFn constructor
 );
+
+// SECTION: Reference types
+// Intro/elim callbacks for host-side references to swift objects
+typedef created_host_ref (*FishyJoes_ReferenceConstructorFn)(consumed_swift_ref object, out_created_exception exn);
+typedef unowned_swift_ref (*FishyJoes_ReferencePointerGetterFn)(unowned_host_ref object, out_created_exception exn);
+
+// SECTION: Swift.String
+// Intro/elim callbacks for host-side strings
+typedef created_host_ref (*FishyJoes_StringConstructorFn)(const char16_t *code_units, intptr_t length, out_created_exception exn);
+typedef intptr_t (*FishyJoes_StringLengthFn)(unowned_host_ref object, out_created_exception exn);
+typedef void (*FishyJoes_StringCodeUnitsFn)(unowned_host_ref object, char *outBytes, out_created_exception exn);
+
+void Swift_String_setup(
+    fishyjoes_env envRef,
+    FishyJoes_StringLengthFn getLengthMethod,
+    FishyJoes_StringCodeUnitsFn getUtf8Method,
+    FishyJoes_StringConstructorFn constructor
+);
+
+// SECTION: Foundation.Data
+// Intro/elim callbacks for host-side data
+typedef created_host_ref (*FishyJoes_DataConstructorFn)(const uint8_t *bytes, int length, out_created_exception exn);
+typedef int (*FishyJoes_DataLengthFn)(unowned_host_ref data, out_created_exception exn);
+typedef void (*FishyJoes_DataBytesFn)(unowned_host_ref data, uint8_t *outBytes, out_created_exception exn);
+
+void Foundation_Data_setup(
+    fishyjoes_env envRef,
+    FishyJoes_DataLengthFn lengthMethod,
+    FishyJoes_DataBytesFn bytesMethod,
+    FishyJoes_DataConstructorFn constructor
+);
+
+// SECTION: `Foundation.URL`
+// Intro/elim callbacks for host-side URLs
+typedef created_host_ref (*FishyJoes_URLConstructorFn)(consumed_host_ref urlString, out_created_exception exn);
+typedef created_host_ref (*FishyJoes_URLAbsoluteURIFn)(unowned_host_ref object, out_created_exception exn);
+
+void Foundation_URL_setup(
+    fishyjoes_env envRef,
+    FishyJoes_URLAbsoluteURIFn absoluteURIMethod,
+    FishyJoes_URLConstructorFn constructor
+);
+
+// SECTION: Collection types (`Swift.Array`, `Swift.Set`, and `Swift.Dictionary`)
+// Intro/elim callbacks for host-side collection types
+typedef created_host_ref (*FishyJoes_CollectionConstructorFn)(unowned_host_ref callbackContext, const unowned_host_ref *inValues, int length, out_created_exception exn);
+typedef int (*FishyJoes_CollectionLengthFn)(unowned_host_ref callbackContext, unowned_host_ref collection, out_created_exception exn);
+typedef void (*FishyJoes_CollectionValuesFn)(unowned_host_ref callbackContext, unowned_host_ref collection, created_host_ref *outValues, out_created_exception exn);
+
 void FishyJoesCommonRuntime_collection_setup(
     fishyjoes_env envRef,
     const char16_t *name,
@@ -252,6 +227,12 @@ void FishyJoesCommonRuntime_collection_setup(
     consumed_host_ref callbackContext,
     out_created_exception exn
 );
+
+// SECTION: Range types (`Swift.Range` and `Swift.ClosedRange`)
+// Intro/elim callbacks for host-side range types
+typedef created_host_ref (*FishyJoes_RangeConstructorFn)(unowned_host_ref callbackContext, unowned_host_ref lowerBound, unowned_host_ref upperBound, out_created_exception exn);
+typedef created_host_ref (*FishyJoes_RangeGetBoundFn)(unowned_host_ref callbackContext, unowned_host_ref range, out_created_exception exn);
+
 void FishyJoesCommonRuntime_RangeConverter_setup(
     fishyjoes_env envRef,
     const char16_t *name,
@@ -260,6 +241,12 @@ void FishyJoesCommonRuntime_RangeConverter_setup(
     FishyJoes_RangeConstructorFn constructor,
     consumed_host_ref callbackContext
 );
+
+// SECTION: Tuple types
+// Intro/elim callbacks for host-side tuples
+typedef created_host_ref (*FishyJoes_TupleConstructorFn)(unowned_host_ref callbackContext, const unowned_host_ref *values, out_created_exception exn);
+typedef created_host_ref (*FishyJoes_TupleGetFn)(unowned_host_ref callbackContext, unowned_host_ref tuple, out_created_exception exn);
+
 void FishyJoesCommonRuntime_TupleConverter_setup(
     fishyjoes_env envRef,
     const char16_t *name,
@@ -272,6 +259,12 @@ void FishyJoesCommonRuntime_TupleConverter_setup(
     FishyJoes_TupleConstructorFn constructor,
     consumed_host_ref callbackContext
 );
+
+// SECTION: `Swift.Result`
+// Intro/elim callbacks for host-side results
+typedef created_host_ref (*FishyJoes_ResultConstructorFn)(unowned_host_ref callbackContext, uint8_t isSuccess, consumed_host_ref contents, out_created_exception exn);
+typedef created_host_ref (*FishyJoes_ResultGetContentsFn)(unowned_host_ref callbackContext, unowned_host_ref result, uint8_t *outIsSuccess, out_created_exception exn);
+
 void FishyJoesCommonRuntime_ResultConverter_setup(
     fishyjoes_env envRef,
     const char16_t *name,
@@ -279,29 +272,18 @@ void FishyJoesCommonRuntime_ResultConverter_setup(
     FishyJoes_ResultConstructorFn constructor,
     consumed_host_ref callbackContext
 );
+
+// SECTION: Function (closure) types
+// Intro/elim callbacks for host-side closures
+typedef created_host_ref (*FishyJoes_FunctionInvokeFn)(unowned_host_ref callbackContext, unowned_host_ref fn, const consumed_host_ref *args, out_created_exception exn);
+typedef created_host_ref (*FishyJoes_FunctionConstructorFn)(unowned_host_ref callbackContext, consumed_swift_ref fn, out_created_exception exn);
+
 void FishyJoesCommonRuntime_FunctionConverter_setup(
     fishyjoes_env envRef,
     const char16_t *name,
     FishyJoes_FunctionConstructorFn constructor,
     FishyJoes_FunctionInvokeFn invoke,
     consumed_host_ref callbackContext,
-    out_created_exception exn
-);
-void FishyJoesCommonRuntime_FutureConverter_setup(
-    fishyjoes_env envRef,
-    const char16_t *name,
-    FishyJoes_FutureConstructorFn constructor,
-    FishyJoes_FutureSinkFn sinkFuture,
-    FishyJoes_FutureResolveRejectFn resolve,
-    FishyJoes_FutureResolveRejectFn reject,
-    consumed_host_ref callbackContext,
-    out_created_exception exn
-);
-void FishyJoesCommonRuntime_FutureConverter_invokeSinkHandler(
-    fishyjoes_env envRef,
-    consumed_swift_ref context,
-    uint32_t success,
-    consumed_host_ref result,
     out_created_exception exn
 );
 created_host_ref FishyJoesCommonRuntime_SwiftFunctionImpl_invoke0(
@@ -360,6 +342,32 @@ created_host_ref FishyJoesCommonRuntime_SwiftFunctionImpl_invoke6(
     unowned_host_ref p5,
     out_created_exception exn
 );
+
+// SECTION: `FishyJoesCommonRuntime.Future`
+// Intro/elim callbacks for host-side futures and promises
+typedef created_host_ref (*FishyJoes_FutureConstructorFn)(unowned_host_ref callbackContext, created_host_ref *outPromise, out_created_exception exn);
+typedef void (*FishyJoes_FutureSinkFn)(unowned_host_ref callbackContext, unowned_host_ref future, consumed_swift_ref handlerContext, out_created_exception exn);
+typedef void (*FishyJoes_FutureResolveRejectFn)(unowned_host_ref callbackContext, unowned_host_ref promise, consumed_host_ref result, out_created_exception exn);
+
+void FishyJoesCommonRuntime_FutureConverter_setup(
+    fishyjoes_env envRef,
+    const char16_t *name,
+    FishyJoes_FutureConstructorFn constructor,
+    FishyJoes_FutureSinkFn sinkFuture,
+    FishyJoes_FutureResolveRejectFn resolve,
+    FishyJoes_FutureResolveRejectFn reject,
+    consumed_host_ref callbackContext,
+    out_created_exception exn
+);
+void FishyJoesCommonRuntime_FutureConverter_invokeSinkHandler(
+    fishyjoes_env envRef,
+    consumed_swift_ref context,
+    uint32_t success,
+    consumed_host_ref result,
+    out_created_exception exn
+);
+
+// SECTION: `Foundation.AttributedString` and related types
 void Foundation_AttributedString_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
