@@ -49,6 +49,13 @@ class WorkflowTemplateTests: XCTestCase {
             XCTAssertTrue(workflow.contains("defaults:\n  run:\n    working-directory: Packages/Widgets/.\n"), language)
             XCTAssertTrue(workflow.contains("    paths:\n      - 'Packages/Widgets/**'\n"), language)
         }
+        for language in ["dart", "kotlin"] {
+            let workflow = try render(language, config: config)
+            try assertValid(workflow)
+            XCTAssertTrue(workflow.contains("      local-dependencies:\n"), language)
+            XCTAssertTrue(workflow.contains("pattern: 'Widgets-*_lib"), language)
+        }
+        XCTAssertTrue(try render("kotlin", config: config).contains("name: Widgets-maven-local\n"))
     }
 
     func testRootWorkflows() throws {
@@ -61,6 +68,11 @@ class WorkflowTemplateTests: XCTestCase {
             try assertValid(workflow)
             XCTAssertFalse(workflow.contains("paths:"), language)
             XCTAssertTrue(workflow.contains("defaults:\n  run:\n    working-directory: .\n"), language)
+        }
+        for language in ["dart", "kotlin"] {
+            let workflow = try render(language, config: config)
+            try assertValid(workflow)
+            XCTAssertFalse(workflow.contains("local-dependencies"), language)
         }
     }
 }

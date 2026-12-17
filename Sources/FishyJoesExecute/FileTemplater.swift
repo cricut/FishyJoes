@@ -92,9 +92,129 @@ public struct FileTemplater {
             // The workflows at the repository root keep their names, other workflows may refer to them.
             replacements["__WORKFLOW_NAME_PREFIX__"] = "\(config.module) "
             replacements["__PULL_REQUEST_PATHS_FILTER__"] = "\n    paths:" + watchedPaths.map { "\n      - '\($0)/**'" }.joined()
+
+            // The Kotlin and Dart workflows aren't triggered by releases: a release of one package would run the workflows
+            // of every package. The release workflow of the repository calls them in two stages of the same run instead.
+            // 'build' builds, tests and packs every package of the release, 'publish' then publishes the libraries uploaded
+            // by the build stage, so a failed build of any package publishes nothing.
+            replacements["__RELEASE_TRIGGER__"] = [
+                "workflow_call:",
+                "    inputs:",
+                "      ref:",
+                "        description: \"The commit to build, tagged with the release by the publish stage.\"",
+                "        type: string",
+                "        required: true",
+                "      version:",
+                "        description: \"The version of the release, without the tag prefix.\"",
+                "        type: string",
+                "        required: true",
+                "      stage:",
+                "        description: \"'build' or 'publish'.\"",
+                "        type: string",
+                "        required: true",
+                "      local-dependencies:",
+                "        description: \"The modules of the dependencies released in the same run, space separated. Their build stage has finished.\"",
+                "        type: string",
+                "        required: false",
+                "        default: \"\"",
+            ].joined(separator: "\n")
+            replacements["__PUBLISH_CONDITION__"] = "inputs.stage == 'publish'"
+            replacements["__RELEASE_TAG_EXPRESSION__"] = "${{ format('\(config.tagPrefix){0}', inputs.version) }}"
+            replacements["__BUILD_JOB_CONDITION__"] = "\n    if: inputs.stage != 'publish'"
+            // The publish stage skips the build jobs, which skips the jobs needing them unless the condition says otherwise.
+            replacements["__PUBLISH_JOB_CONDITION__"] = "${{ !cancelled() && !failure() }}"
+            // A called workflow runs in the concurrency context of the caller, github.workflow is the caller's name.
+            replacements["__CONCURRENCY_SUFFIX__"] = "${{ inputs.stage && format('-{0}-{1}', inputs.stage, github.run_id) || '' }}"
+            // The packages of a release share the artifacts of the run.
+            replacements["__ARTIFACT_PREFIX__"] = "\(config.module)-"
+            // The dependencies released in the same run don't have their Dart publish tags yet: the tests resolve them from
+            // their directories, with the libraries their build stage uploaded (see DartPhases.useLocalDependencies()).
+            replacements["__DART_LOCAL_DEPENDENCY_STEPS__"] = """
+            - name: Download local dependencies
+                    if: inputs.local-dependencies != ''
+                    uses: actions/download-artifact@v4
+                    with:
+                      pattern: '*_lib'
+                      path: ${{ runner.temp }}/local-dependencies
+
+                  - name: Use local dependencies
+                    if: inputs.local-dependencies != ''
+                    shell: bash
+                    env:
+                      LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+                    run: |
+                      echo "FISHYJOES_LOCAL_DEPENDENCIES=$LOCAL_DEPENDENCIES" >> "$GITHUB_ENV"
+                      echo "FISHYJOES_LOCAL_DEPENDENCY_ARTIFACTS=$RUNNER_TEMP/local-dependencies" >> "$GITHUB_ENV"
+
+                  
+            """
+            // The Kotlin builds resolve the dependencies released in the same run from the Maven local repository, which
+            // comes first in the repositories of build.gradle.kts. The build stage of each package uploads its version.
+            // NOTE: Gradle's Maven local repository is in the user's home, USERPROFILE on Windows.
+            replacements["__KOTLIN_LOCAL_DEPENDENCY_STEPS__"] = """
+            - name: Download local dependencies
+                    if: inputs.local-dependencies != ''
+                    uses: actions/download-artifact@v4
+                    with:
+                      pattern: '*-maven-local'
+                      path: ${{ runner.temp }}/local-dependencies
+
+                  - name: Install local dependencies
+                    if: inputs.local-dependencies != ''
+                    shell: bash
+                    env:
+                      LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+                    run: |
+                      set -euxo pipefail
+
+                      MAVEN_LOCAL="${USERPROFILE:-$HOME}/.m2/repository/com/cricut"
+                      mkdir -p "$MAVEN_LOCAL"
+                      for module in $LOCAL_DEPENDENCIES; do
+                          rm -rf "$MAVEN_LOCAL/$module"
+                          cp -R "$RUNNER_TEMP/local-dependencies/$module-maven-local" "$MAVEN_LOCAL/$module"
+                      done
+
+                  
+            """
+            // A runner may be persistent, the builds of other commits mustn't resolve the dependencies from there.
+            replacements["__KOTLIN_LOCAL_DEPENDENCY_CLEANUP__"] = """
+
+
+                  - name: Remove local dependencies
+                    if: always() && inputs.local-dependencies != ''
+                    shell: bash
+                    env:
+                      LOCAL_DEPENDENCIES: ${{ inputs.local-dependencies }}
+                    run: |
+                      for module in $LOCAL_DEPENDENCIES; do
+                          rm -rf "${USERPROFILE:-$HOME}/.m2/repository/com/cricut/$module"
+                      done
+            """
+            replacements["__KOTLIN_MAVEN_LOCAL_UPLOAD__"] = """
+            - name: Upload Maven local repository
+                    if: inputs.stage == 'build'
+                    uses: actions/upload-artifact@v7
+                    with:
+                      name: \(config.module)-maven-local
+                      path: ~/.m2/repository/com/cricut/\(config.module)
+                      if-no-files-found: error
+
+                  
+            """
         } else {
             replacements["__WORKFLOW_NAME_PREFIX__"] = ""
             replacements["__PULL_REQUEST_PATHS_FILTER__"] = ""
+            replacements["__RELEASE_TRIGGER__"] = "release:\n    types: [published]"
+            replacements["__PUBLISH_CONDITION__"] = "github.event_name == 'release'"
+            replacements["__RELEASE_TAG_EXPRESSION__"] = "${{ github.event.release.tag_name }}"
+            replacements["__BUILD_JOB_CONDITION__"] = ""
+            replacements["__PUBLISH_JOB_CONDITION__"] = "success()"
+            replacements["__CONCURRENCY_SUFFIX__"] = ""
+            replacements["__ARTIFACT_PREFIX__"] = ""
+            replacements["__DART_LOCAL_DEPENDENCY_STEPS__"] = ""
+            replacements["__KOTLIN_LOCAL_DEPENDENCY_STEPS__"] = ""
+            replacements["__KOTLIN_LOCAL_DEPENDENCY_CLEANUP__"] = ""
+            replacements["__KOTLIN_MAVEN_LOCAL_UPLOAD__"] = ""
         }
 
         if let token = config.ciDependencyAuth?.token {
@@ -138,6 +258,10 @@ public struct FileTemplater {
                 "    submodules: recursive",
             ]
         )
+        if config.packagePath != nil {
+            // The commit of a release (see __RELEASE_TRIGGER__), empty for the other triggers.
+            credentialStepLines.append("    ref: ${{ inputs.ref }}")
+        }
         if !credentialToken.isEmpty {
             credentialStepLines.append("    token: '\(credentialToken)'")
         }

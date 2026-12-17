@@ -8,15 +8,14 @@ name: "__WORKFLOW_NAME_PREFIX__Dart"
   label:
     types: [created]
   pull_request:__PULL_REQUEST_PATHS_FILTER__
-  release:
-    types: [published]
+  __RELEASE_TRIGGER__
 
 defaults:
   run:
     working-directory: __PACKAGE_DIR__.
 
 concurrency:
-  group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
+  group: build-${{ github.event.pull_request.number || github.ref }}-__WORKFLOW_NAME_PREFIX__Dart__CONCURRENCY_SUFFIX__
   cancel-in-progress: true
 
 env:
@@ -24,7 +23,7 @@ env:
 
 jobs:
   build-test-dart-mac:
-    name: "macOS: Build and test dart bindings"
+    name: "macOS: Build and test dart bindings"__BUILD_JOB_CONDITION__
     runs-on: __CI_RUNNER_MACOS__
     steps:
       - __CI_GIT_STEPS__
@@ -58,7 +57,7 @@ jobs:
         shell: bash
         run: __POST_BUILD_HOOK_YAML__
 
-      - name: Test library from dart
+      __DART_LOCAL_DEPENDENCY_STEPS__- name: Test library from dart
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -68,12 +67,12 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: mac_lib
+          name: __ARTIFACT_PREFIX__mac_lib
           path: __PACKAGE_DIR__bindings/dart/generated/macos/native/
           if-no-files-found: error
 
   build-test-dart-linux:
-    name: "Ubuntu: Build and test dart bindings"
+    name: "Ubuntu: Build and test dart bindings"__BUILD_JOB_CONDITION__
     runs-on: __CI_RUNNER_UBUNTU__
     steps:
       - __CI_GIT_STEPS__
@@ -125,7 +124,7 @@ jobs:
             patchelf --set-rpath $SWIFT_RUN_PATH $LIB
           done
 
-      - name: Test library from dart
+      __DART_LOCAL_DEPENDENCY_STEPS__- name: Test library from dart
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -135,12 +134,12 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: ubuntu_lib
+          name: __ARTIFACT_PREFIX__ubuntu_lib
           path: __PACKAGE_DIR__bindings/dart/generated/linux/native/
           if-no-files-found: error
 
   build-test-dart-windows:
-    name: "Windows: Build and test dart bindings"
+    name: "Windows: Build and test dart bindings"__BUILD_JOB_CONDITION__
     runs-on: __CI_RUNNER_WINDOWS__
     steps:
       - name: Configure git and vcpkg
@@ -190,7 +189,7 @@ jobs:
         shell: bash
         run: __POST_BUILD_HOOK_YAML__
 
-      - name: Test library from dart
+      __DART_LOCAL_DEPENDENCY_STEPS__- name: Test library from dart
         shell: bash
         run: |
           set -euxo pipefail
@@ -204,7 +203,7 @@ jobs:
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
-          name: windows_lib
+          name: __ARTIFACT_PREFIX__windows_lib
           path: __PACKAGE_DIR__bindings/dart/generated/windows/native/
           if-no-files-found: error
 
@@ -215,6 +214,7 @@ jobs:
       - build-test-dart-mac
       - build-test-dart-linux
       - build-test-dart-windows
+    if: __PUBLISH_JOB_CONDITION__
     permissions:
       contents: write
       packages: write
@@ -242,6 +242,8 @@ jobs:
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
         with:
+          # Only the libraries of this package, the release workflow builds several packages in the same run.
+          pattern: '__ARTIFACT_PREFIX__*_lib'
           path: __PACKAGE_DIR__.
 
       - name: Install artifacts
@@ -251,20 +253,23 @@ jobs:
 
           rm -rf bindings/dart/generated/{macos,linux,windows}/native
           # mkdir -p bindings/dart/generated/{macos,linux,windows}/native
-          mv mac_lib bindings/dart/generated/macos/native
-          mv ubuntu_lib bindings/dart/generated/linux/native
-          mv windows_lib bindings/dart/generated/windows/native
+          mv __ARTIFACT_PREFIX__mac_lib bindings/dart/generated/macos/native
+          mv __ARTIFACT_PREFIX__ubuntu_lib bindings/dart/generated/linux/native
+          mv __ARTIFACT_PREFIX__windows_lib bindings/dart/generated/windows/native
 
       - name: Determine version
         shell: zsh {0}
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euxo pipefail
 
           SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
 
-          if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == __TAG_PREFIX__* ]]; then
+          if [[ -n "$INPUT_VERSION" ]]; then
+              VERSION="$INPUT_VERSION"
+          elif [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == __TAG_PREFIX__* ]]; then
               VERSION="$RELEASE_TAG"
               VERSION=${VERSION#__TAG_PREFIX__}
           else
@@ -273,7 +278,7 @@ jobs:
           fi
 
           if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
-            if [[ "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == __TAG_PREFIX__* ]]; then
+            if [[ -n "$INPUT_VERSION" || "$GITHUB_EVENT_NAME" == "release" && "$RELEASE_TAG" == __TAG_PREFIX__* ]]; then
               echo "Unsupported release tag '$VERSION'" >&2
               exit 1
             fi
@@ -295,15 +300,15 @@ jobs:
           tar -tf bindings/packed-npm-packages/cricut-flutter-*.tgz
 
       - name: Checkout with release token
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '__TAG_PREFIX__')
+        if: __PUBLISH_CONDITION__
         uses: actions/checkout@v6
         with:
           token: ${{ github.token }}
-          ref: ${{ github.event.release.tag_name }}
+          ref: __RELEASE_TAG_EXPRESSION__
           clean: false
 
       - name: Prepare Dart publish tag
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '__TAG_PREFIX__')
+        if: __PUBLISH_CONDITION__
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -327,7 +332,7 @@ jobs:
           echo "Publish tag '$PUBLISH_TAG' prepared locally"
 
       - name: Push Dart publish tag
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '__TAG_PREFIX__')
+        if: __PUBLISH_CONDITION__
         shell: zsh {0}
         run: |
           set -euxo pipefail
@@ -345,14 +350,16 @@ jobs:
           name: __MODULE_NAME__-dart-binaries.tgz
           path: __PACKAGE_DIR__bindings/dart/generated/packages/__MODULE_NAME__-dart-binaries.tgz
           if-no-files-found: error
+          # Uploaded by both stages of a release (see the workflow_call trigger).
+          overwrite: true
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, '__TAG_PREFIX__')
+        if: __PUBLISH_CONDITION__
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          TAG_NAME: ${{ github.event.release.tag_name }}
+          TAG_NAME: __RELEASE_TAG_EXPRESSION__
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -368,15 +375,25 @@ jobs:
           tarballName=__MODULE_NAME__-dart-binaries.tgz
           tarballPath=bindings/dart/generated/packages/$tarballName
 
-          # Publish pure-dart tarball as a release artifact
+          # Publish pure-dart tarball as a release artifact. A re-run of a partially published release skips what exists.
           # https://docs.github.com/en/rest/releases/assets#upload-a-release-asset
-          curl -f \
-            -X POST \
-            -H 'Content-Type: application/gzip' \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H 'Accept: application/vnd.github.v3+json' \
-            "https://uploads.github.com/repos/$OWNER/$REPO/releases/$releaseID/assets?name=$tarballName" \
-            --data-binary @$tarballPath
+          if gh api "/repos/$OWNER/$REPO/releases/$releaseID/assets" -q '.[].name' | grep -qxF "$tarballName"; then
+              echo "Release '$TAG_NAME' already has $tarballName"
+          else
+              curl -f \
+                -X POST \
+                -H 'Content-Type: application/gzip' \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H 'Accept: application/vnd.github.v3+json' \
+                "https://uploads.github.com/repos/$OWNER/$REPO/releases/$releaseID/assets?name=$tarballName" \
+                --data-binary @$tarballPath
+          fi
 
           # publish flutter NPM package
-          npm publish bindings/packed-npm-packages/cricut-flutter-*.tgz
+          npmTarball=(bindings/packed-npm-packages/cricut-flutter-*.tgz)
+          npmPackage=$(tar -xOf "${npmTarball[1]}" package/package.json | jq -r .name)
+          if npm view "$npmPackage@$VERSION" version >/dev/null 2>&1; then
+              echo "$npmPackage@$VERSION is already published"
+          else
+              npm publish "${npmTarball[1]}"
+          fi
