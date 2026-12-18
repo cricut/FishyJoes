@@ -26,13 +26,13 @@ _Swift_String_setup: \
     Callable[[EnvRef, _StringLengthFn, _StringCodeUnitsFn, _StringConstructorFn], None] = \
     getattr(_fishyjoes_runtime_lib, "Swift_String_setup")
 
-_Foundation_Data_setup: \
+_FishyJoesCommonRuntime_Data_setup: \
     Callable[[EnvRef, _DataLengthFn, _DataBytesFn, _DataConstructorFn], None] = \
-    getattr(_fishyjoes_runtime_lib, "Foundation_Data_setup")
+    getattr(_fishyjoes_runtime_lib, "FishyJoesCommonRuntime_Data_setup")
 
-_Foundation_URL_setup: \
+_FishyJoesCommonRuntime_URL_setup: \
     Callable[[EnvRef, _URLAbsoluteURIFn, _URLConstructorFn], None] = \
-    getattr(_fishyjoes_runtime_lib, "Foundation_URL_setup")
+    getattr(_fishyjoes_runtime_lib, "FishyJoesCommonRuntime_URL_setup")
 
 
 # MARK: C callback implementations
@@ -102,13 +102,13 @@ def setup_misc() -> None:
         _string_code_units,
         _string_constructor,
     )
-    _Foundation_Data_setup(
+    _FishyJoesCommonRuntime_Data_setup(
         Runtime.shared.env_ref,
         _data_length,
         _data_bytes,
         _data_constructor
     )
-    _Foundation_URL_setup(
+    _FishyJoesCommonRuntime_URL_setup(
         Runtime.shared.env_ref,
         _url_absolute_uri,
         _url_constructor

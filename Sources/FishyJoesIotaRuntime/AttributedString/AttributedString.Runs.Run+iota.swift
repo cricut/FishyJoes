@@ -14,7 +14,7 @@ extension AttributedString.Runs.Run: IotaReferenceMutator {
     }
 }
 
-@_cdecl("Foundation_AttributedString_Runs_Run_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedString_Runs_Run_setup")
 public func FishyJoesRuntime_iota_AttributedString_Runs_Run_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedString.Runs.Run.Constructor,
@@ -25,8 +25,8 @@ public func FishyJoesRuntime_iota_AttributedString_Runs_Run_setup(
     AttributedString.Runs.Run.constructor[env] = constructor
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_Run_range")
-public func __iota_get_Foundation_AttributedString_Runs_Run_range(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -40,8 +40,8 @@ public func __iota_get_Foundation_AttributedString_Runs_Run_range(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_Run_attributes")
-public func __iota_get_Foundation_AttributedString_Runs_Run_attributes(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -55,7 +55,7 @@ public func __iota_get_Foundation_AttributedString_Runs_Run_attributes(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_Run_equals")
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals")
 public func AttributedString_Runs_Run_iotaEquals(
     envRef: EnvRef,
     lhs: HostObject,
@@ -71,7 +71,7 @@ public func AttributedString_Runs_Run_iotaEquals(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_Run_hash")
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash")
 public func AttributedString_Runs_Run_iotaHash(
     envRef: EnvRef,
     _iotaThis: HostObject,

@@ -179,25 +179,25 @@ void Swift_String_setup(
     FishyJoes_StringConstructorFn constructor
 );
 
-// SECTION: Foundation.Data
+// SECTION: FishyJoesCommonRuntime.Data
 // Intro/elim callbacks for host-side data
 typedef created_host_ref (*FishyJoes_DataConstructorFn)(const uint8_t *bytes, int length, out_created_exception exn);
 typedef int (*FishyJoes_DataLengthFn)(unowned_host_ref data, out_created_exception exn);
 typedef void (*FishyJoes_DataBytesFn)(unowned_host_ref data, uint8_t *outBytes, out_created_exception exn);
 
-void Foundation_Data_setup(
+void FishyJoesCommonRuntime_Data_setup(
     fishyjoes_env envRef,
     FishyJoes_DataLengthFn lengthMethod,
     FishyJoes_DataBytesFn bytesMethod,
     FishyJoes_DataConstructorFn constructor
 );
 
-// SECTION: `Foundation.URL`
+// SECTION: `FishyJoesCommonRuntime.URL`
 // Intro/elim callbacks for host-side URLs
 typedef created_host_ref (*FishyJoes_URLConstructorFn)(consumed_host_ref urlString, out_created_exception exn);
 typedef created_host_ref (*FishyJoes_URLAbsoluteURIFn)(unowned_host_ref object, out_created_exception exn);
 
-void Foundation_URL_setup(
+void FishyJoesCommonRuntime_URL_setup(
     fishyjoes_env envRef,
     FishyJoes_URLAbsoluteURIFn absoluteURIMethod,
     FishyJoes_URLConstructorFn constructor
@@ -358,167 +358,167 @@ void FishyJoesCommonRuntime_FutureConverter_invokeSinkHandler(
     out_created_exception exn
 );
 
-// SECTION: `Foundation.AttributedString` and related types
-void Foundation_AttributedString_setup(
+// SECTION: `FishyJoesCommonRuntime.AttributedString` and related types
+void FishyJoesCommonRuntime_AttributedString_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_Index_setup(
+void FishyJoesCommonRuntime_AttributedString_Index_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_UnicodeScalarView_setup(
+void FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_CharacterView_setup(
+void FishyJoesCommonRuntime_AttributedString_CharacterView_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_Runs_setup(
+void FishyJoesCommonRuntime_AttributedString_Runs_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_Runs_Index_setup(
+void FishyJoesCommonRuntime_AttributedString_Runs_Index_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-void Foundation_AttributedString_Runs_Run_setup(
+void FishyJoesCommonRuntime_AttributedString_Runs_Run_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_create(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_create(
     fishyjoes_env envRef,
     unowned_host_ref string,
     unowned_host_ref attributes,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_string(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_string(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_substring(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_substring(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedString_equals(
+uint8_t __iota_FishyJoesCommonRuntime_AttributedString_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedString_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedString_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_runs(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_runs(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_characters(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_characters(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_unicodeScalars(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_unicodeScalars(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_substringForRange(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_substringForRange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_startIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_startIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_endIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_endIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_append(
+void __iota_FishyJoesCommonRuntime_AttributedString_append(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref attributedString,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_appendSubstring(
+void __iota_FishyJoesCommonRuntime_AttributedString_appendSubstring(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref substring,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_insert(
+void __iota_FishyJoesCommonRuntime_AttributedString_insert(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref attributedString,
     unowned_host_ref index,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_insertSubstring(
+void __iota_FishyJoesCommonRuntime_AttributedString_insertSubstring(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref substring,
     unowned_host_ref index,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_replaceSubrange(
+void __iota_FishyJoesCommonRuntime_AttributedString_replaceSubrange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     unowned_host_ref attributedString,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_replaceSubrangeWithSubstring(
+void __iota_FishyJoesCommonRuntime_AttributedString_replaceSubrangeWithSubstring(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     unowned_host_ref substring,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_removeSubrange(
+void __iota_FishyJoesCommonRuntime_AttributedString_removeSubrange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_setAttributes(
+void __iota_FishyJoesCommonRuntime_AttributedString_setAttributes(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref attributes,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_setAttributesForRange(
+void __iota_FishyJoesCommonRuntime_AttributedString_setAttributesForRange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     unowned_host_ref attributes,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_mergeAttributes(
+void __iota_FishyJoesCommonRuntime_AttributedString_mergeAttributes(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref attributes,
     uint8_t keepCurrent,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_mergeAttributesForRange(
+void __iota_FishyJoesCommonRuntime_AttributedString_mergeAttributesForRange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
@@ -526,14 +526,14 @@ void __iota_Foundation_AttributedString_mergeAttributesForRange(
     uint8_t keepCurrent,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_replaceAttributes(
+void __iota_FishyJoesCommonRuntime_AttributedString_replaceAttributes(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref attributes,
     unowned_host_ref others,
     out_created_exception exn
 );
-void __iota_Foundation_AttributedString_replaceAttributesForRange(
+void __iota_FishyJoesCommonRuntime_AttributedString_replaceAttributesForRange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
@@ -541,234 +541,234 @@ void __iota_Foundation_AttributedString_replaceAttributesForRange(
     unowned_host_ref others,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_createEmpty(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_createEmpty(
     fishyjoes_env envRef,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_createFromSubstring(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_createFromSubstring(
     fishyjoes_env envRef,
     unowned_host_ref substring,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedString_Index_equals(
+uint8_t __iota_FishyJoesCommonRuntime_AttributedString_Index_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedString_Index_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-intptr_t __iota_Foundation_AttributedString_Index_compare(
+intptr_t __iota_FishyJoesCommonRuntime_AttributedString_Index_compare(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref other,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_UnicodeScalarView_indexBefore(
-    fishyjoes_env envRef,
-    unowned_host_ref self,
-    unowned_host_ref index,
-    out_created_exception exn
-);
-created_host_ref __iota_Foundation_AttributedString_UnicodeScalarView_indexAfter(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-uint32_t __iota_Foundation_AttributedString_UnicodeScalarView_elementAt(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_CharacterView_startIndex(
-    fishyjoes_env envRef,
-    unowned_host_ref self,
-    out_created_exception exn
-);
-created_host_ref __iota_get_Foundation_AttributedString_CharacterView_endIndex(
-    fishyjoes_env envRef,
-    unowned_host_ref self,
-    out_created_exception exn
-);
-created_host_ref __iota_Foundation_AttributedString_CharacterView_indexBefore(
+uint32_t __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_CharacterView_indexAfter(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex(
+    fishyjoes_env envRef,
+    unowned_host_ref self,
+    out_created_exception exn
+);
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex(
+    fishyjoes_env envRef,
+    unowned_host_ref self,
+    out_created_exception exn
+);
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_CharacterView_elementAt(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_Runs_startIndex(
-    fishyjoes_env envRef,
-    unowned_host_ref self,
-    out_created_exception exn
-);
-created_host_ref __iota_get_Foundation_AttributedString_Runs_endIndex(
-    fishyjoes_env envRef,
-    unowned_host_ref self,
-    out_created_exception exn
-);
-created_host_ref __iota_Foundation_AttributedString_Runs_indexBefore(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_Runs_indexAfter(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_startIndex(
+    fishyjoes_env envRef,
+    unowned_host_ref self,
+    out_created_exception exn
+);
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_endIndex(
+    fishyjoes_env envRef,
+    unowned_host_ref self,
+    out_created_exception exn
+);
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_Runs_indexBefore(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_Runs_elementAt(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_Runs_indexAfter(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedString_Runs_elementAtPosition(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAt(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref index,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedString_Runs_equals(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAtPosition(
+    fishyjoes_env envRef,
+    unowned_host_ref self,
+    unowned_host_ref index,
+    out_created_exception exn
+);
+uint8_t __iota_FishyJoesCommonRuntime_AttributedString_Runs_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedString_Runs_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedString_Runs_Index_equals(
+uint8_t __iota_FishyJoesCommonRuntime_AttributedString_Runs_Index_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedString_Runs_Index_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Index_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-intptr_t __iota_Foundation_AttributedString_Runs_Index_compare(
+intptr_t __iota_FishyJoesCommonRuntime_AttributedString_Runs_Index_compare(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref other,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_Runs_Run_range(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedString_Runs_Run_attributes(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedString_Runs_Run_equals(
+uint8_t __iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedString_Runs_Run_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-void Foundation_AttributedSubstring_setup(
+void FishyJoesCommonRuntime_AttributedSubstring_setup(
     fishyjoes_env envRef,
     FishyJoes_ReferenceConstructorFn constructor,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_base(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_string(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_substring(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-uint8_t __iota_Foundation_AttributedSubstring_equals(
+uint8_t __iota_FishyJoesCommonRuntime_AttributedSubstring_equals(
     fishyjoes_env envRef,
     unowned_host_ref lhs,
     unowned_host_ref rhs,
     out_created_exception exn
 );
-int32_t __iota_get_Foundation_AttributedSubstring_hash(
+int32_t __iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_runs(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_characters(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_unicodeScalars(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_startIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_get_Foundation_AttributedSubstring_endIndex(
+created_host_ref __iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(
     fishyjoes_env envRef,
     unowned_host_ref self,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedSubstring_substringForRange(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(
     fishyjoes_env envRef,
     unowned_host_ref self,
     unowned_host_ref range,
     out_created_exception exn
 );
-created_host_ref __iota_Foundation_AttributedSubstring_createEmpty(
+created_host_ref __iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(
     fishyjoes_env envRef,
     out_created_exception exn
 );

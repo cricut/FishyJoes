@@ -7,18 +7,18 @@ from .._fishyjoesruntime_c_api import _fishyjoes_runtime_lib
 
 # MARK: C APIs
 
-iota_Foundation_AttributedString_Index_compare: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedString_Index_compare: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], int] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedString_Index_compare'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedString_Index_compare'))
 
-iota_get_Foundation_AttributedString_Index_hash: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], int] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_Index_hash'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash'))
 
 # MARK: C callback implementations
 

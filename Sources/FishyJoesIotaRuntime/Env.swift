@@ -35,10 +35,10 @@ public func Env_setup(
     )
 
     // Register generic types that the runtime makes use of
-    Env.registerType(RangeConverter<AttributedString.Index>.self, as: "RangeConverter<Foundation.AttributedString.Index>")
-    Env.registerType(RangeConverter<AttributedString.Runs.Index>.self, as: "RangeConverter<Foundation.AttributedString.Runs.Index>")
-    Env.registerType(ClosedRangeConverter<AttributedString.Index>.self, as: "ClosedRangeConverter<Foundation.AttributedString.Index>")
-    Env.registerType(ClosedRangeConverter<AttributedString.Runs.Index>.self, as: "ClosedRangeConverter<Foundation.AttributedString.Runs.Index>")
+    Env.registerType(RangeConverter<AttributedString.Index>.self, as: "RangeConverter<FishyJoesCommonRuntime.AttributedString.Index>")
+    Env.registerType(RangeConverter<AttributedString.Runs.Index>.self, as: "RangeConverter<FishyJoesCommonRuntime.AttributedString.Runs.Index>")
+    Env.registerType(ClosedRangeConverter<AttributedString.Index>.self, as: "ClosedRangeConverter<FishyJoesCommonRuntime.AttributedString.Index>")
+    Env.registerType(ClosedRangeConverter<AttributedString.Runs.Index>.self, as: "ClosedRangeConverter<FishyJoesCommonRuntime.AttributedString.Runs.Index>")
 
     return env.id
 }

@@ -16,7 +16,7 @@ class Index(fishyjoes_runtime.SwiftReference):
         if self is other: return True
         if not isinstance(other, fishyjoes_runtime.attributed_string.runs.Index): return False
         with fishyjoes_runtime.local_handles(self, other) as (self_handle, other_handle):
-            return _impl.iota_Foundation_AttributedString_Runs_Index_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_Runs_Index_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref, self_handle, other_handle
             )
 
@@ -26,7 +26,7 @@ class Index(fishyjoes_runtime.SwiftReference):
         rhs: fishyjoes_runtime.attributed_string.runs.Index | None,
     ) -> bool:
         with fishyjoes_runtime.local_handles(lhs, rhs) as (_lhsHandle, _rhsHandle,):
-            return _impl.iota_Foundation_AttributedString_Runs_Index_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_Runs_Index_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _lhsHandle,
                 _rhsHandle,
@@ -36,7 +36,7 @@ class Index(fishyjoes_runtime.SwiftReference):
         self,
     ) -> int:
         with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
-            return _impl.iota_get_Foundation_AttributedString_Runs_Index_hash(
+            return _impl.iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Index_hash(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )

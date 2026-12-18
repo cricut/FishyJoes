@@ -1,5 +1,11 @@
 import NodeAPI
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
 @available(*, deprecated, message: "Not actually deprecated, but this silences warnings because it may refer to deprecated methods")
 public func registerModuleRuntime(env: NAPI.Env, exports: NAPI.Value) throws -> NAPI.Value {
     let module = try env.createObject()

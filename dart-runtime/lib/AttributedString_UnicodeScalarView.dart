@@ -17,7 +17,7 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -28,7 +28,7 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -49,7 +49,7 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_UnicodeScalarView_indexBefore(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -76,7 +76,7 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_UnicodeScalarView_indexAfter(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -102,7 +102,7 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
     (_thisHandle) => GCRef.using(
       index,
       (_indexHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_UnicodeScalarView_elementAt(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt(
           Loader.shared.env,
           _thisHandle.ptr,
           _indexHandle.ptr,
@@ -118,15 +118,15 @@ class AttributedString_UnicodeScalarView extends SwiftReference with Iterable<in
   Iterator<int> get iterator => AttributedString_UnicodeScalarView_Iterator(this);
 
   static late int Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_UnicodeScalarView_elementAt;
+  f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_UnicodeScalarView_indexAfter;
+  f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_UnicodeScalarView_indexBefore;
+  f__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex;
 }
 
 class AttributedString_UnicodeScalarView_Iterator implements Iterator<int> {

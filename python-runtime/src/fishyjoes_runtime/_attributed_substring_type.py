@@ -22,7 +22,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(base) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_base(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributedString)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributedString)
 
     @property
     def characters(self) -> fishyjoes_runtime.attributed_string.CharacterView:
@@ -30,7 +30,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(characters) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_characters(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.CharacterView)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.CharacterView)
 
     @property
     def end_index(self) -> fishyjoes_runtime.attributed_string.Index:
@@ -41,7 +41,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(endIndex) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_endIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
 
     @property
     def runs(self) -> fishyjoes_runtime.attributed_string.Runs:
@@ -58,7 +58,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(runs) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_runs(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Runs)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Runs)
 
     @property
     def start_index(self) -> fishyjoes_runtime.attributed_string.Index:
@@ -69,7 +69,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(startIndex) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_startIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
 
     @property
     def string(self) -> str:
@@ -80,7 +80,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(string) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_string(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), str)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), str)
 
     @property
     def substring(self) -> fishyjoes_runtime.AttributedSubstring:
@@ -88,7 +88,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(substring) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_substring(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributedSubstring)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributedSubstring)
 
     @property
     def unicode_scalars(self) -> fishyjoes_runtime.attributed_string.UnicodeScalarView:
@@ -96,7 +96,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(unicodeScalars) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedSubstring_unicodeScalars(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.UnicodeScalarView)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.UnicodeScalarView)
 
     def substring_for_range(
         self,
@@ -111,7 +111,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         """
         with fishyjoes_runtime.local_handles(self, range_) as (_selfHandle, _rangeHandle,):
             return fishyjoes_runtime.consume_created_ref(
-                _impl.iota_Foundation_AttributedSubstring_substringForRange(
+                _impl.iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(
                     fishyjoes_runtime.Runtime.shared.env_ref,
                     _selfHandle,
                     _rangeHandle,
@@ -126,7 +126,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(createEmpty) -->
         """
         return fishyjoes_runtime.consume_created_ref(
-            _impl.iota_Foundation_AttributedSubstring_createEmpty(
+            _impl.iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(
                 fishyjoes_runtime.Runtime.shared.env_ref,
             ),
             fishyjoes_runtime.AttributedSubstring
@@ -139,7 +139,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         if self is other: return True
         if not isinstance(other, fishyjoes_runtime.AttributedSubstring): return False
         with fishyjoes_runtime.local_handles(self, other) as (self_handle, other_handle):
-            return _impl.iota_Foundation_AttributedSubstring_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedSubstring_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref, self_handle, other_handle
             )
 
@@ -149,7 +149,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         rhs: fishyjoes_runtime.AttributedSubstring | None,
     ) -> bool:
         with fishyjoes_runtime.local_handles(lhs, rhs) as (_lhsHandle, _rhsHandle,):
-            return _impl.iota_Foundation_AttributedSubstring_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedSubstring_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _lhsHandle,
                 _rhsHandle,
@@ -159,7 +159,7 @@ class AttributedSubstring(fishyjoes_runtime.SwiftReference):
         self,
     ) -> int:
         with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
-            return _impl.iota_get_Foundation_AttributedSubstring_hash(
+            return _impl.iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )

@@ -496,7 +496,7 @@ extension String: IotaConverter {
 
 // MARK: - Data Type Conversion
 
-@_cdecl("Foundation_Data_setup")
+@_cdecl("FishyJoesCommonRuntime_Data_setup")
 public func Data_iota_setup(
     envRef: EnvRef,
     lengthMethod: @escaping Data.LengthMethod,
@@ -543,7 +543,7 @@ extension Data: IotaConverter {
 
 // MARK: - URL Type Conversion
 
-@_cdecl("Foundation_URL_setup")
+@_cdecl("FishyJoesCommonRuntime_URL_setup")
 public func URL_iota_setup(
     envRef: EnvRef,
     absoluteURIMethod: @escaping URL.AbsoluteURIMethod,

@@ -14,7 +14,7 @@ extension AttributedString.UnicodeScalarView: IotaReferenceMutator {
     }
 }
 
-@_cdecl("Foundation_AttributedString_UnicodeScalarView_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_setup")
 public func FishyJoesRuntime_iota_AttributedString_UnicodeScalarView_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedString.UnicodeScalarView.Constructor,
@@ -25,8 +25,8 @@ public func FishyJoesRuntime_iota_AttributedString_UnicodeScalarView_setup(
     AttributedString.UnicodeScalarView.constructor[env] = constructor
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex")
-public func __iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -40,8 +40,8 @@ public func __iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex")
-public func __iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -55,8 +55,8 @@ public func __iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_UnicodeScalarView_indexBefore")
-public func __iota_Foundation_AttributedString_UnicodeScalarView_indexBefore(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore")
+public func __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore(
     envRef: EnvRef,
     _iotaThis: HostObject,
     i: AttributedString.Index.CType,
@@ -73,8 +73,8 @@ public func __iota_Foundation_AttributedString_UnicodeScalarView_indexBefore(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_UnicodeScalarView_indexAfter")
-public func __iota_Foundation_AttributedString_UnicodeScalarView_indexAfter(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter")
+public func __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter(
     envRef: EnvRef,
     _iotaThis: HostObject,
     i: AttributedString.Index.CType,
@@ -91,8 +91,8 @@ public func __iota_Foundation_AttributedString_UnicodeScalarView_indexAfter(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_UnicodeScalarView_elementAt")
-public func __iota_Foundation_AttributedString_UnicodeScalarView_elementAt(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt")
+public func __iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt(
     envRef: EnvRef,
     _iotaThis: HostObject,
     index: AttributedString.Index.CType,

@@ -26,13 +26,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_base(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_base(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -47,13 +47,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_string(Loader.env, _thisHandle.ptr, out exn).Consume<string>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(Loader.env, _thisHandle.ptr, out exn).Consume<string>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_string(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -74,13 +74,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_runs(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.RunsView>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.RunsView>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_runs(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -92,13 +92,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_characters(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.CharacterView>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.CharacterView>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_characters(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -110,13 +110,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_unicodeScalars(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.UnicodeScalarView>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.UnicodeScalarView>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_unicodeScalars(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -131,13 +131,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_startIndex(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.Index>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.Index>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_startIndex(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -152,13 +152,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_endIndex(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.Index>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedString.Index>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_endIndex(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -170,13 +170,13 @@ namespace Cricut.FishyJoesRuntime {
             get {
                 using var _thisHandle = new GCRef(this);
                 return Check((out CreatedRef exn) =>
-                    __iota_get_Foundation_AttributedSubstring_substring(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>()
+                    __iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(Loader.env, _thisHandle.ptr, out exn).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>()
                 );
             }
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_get_Foundation_AttributedSubstring_substring(
+        private static extern CreatedRef __iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -191,11 +191,11 @@ namespace Cricut.FishyJoesRuntime {
         ) {
             using var _thisHandle = new GCRef(this);
             using var _rangeHandle = new GCRef(range);
-            return Check((out CreatedRef _exn) => __iota_Foundation_AttributedSubstring_substringForRange(Loader.env, _thisHandle.ptr, _rangeHandle.ptr, out _exn)).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>();
+            return Check((out CreatedRef _exn) => __iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(Loader.env, _thisHandle.ptr, _rangeHandle.ptr, out _exn)).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>();
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_Foundation_AttributedSubstring_substringForRange(
+        private static extern CreatedRef __iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(
             IntPtr envRef,
             UnownedRef self,
             UnownedRef range,
@@ -207,12 +207,12 @@ namespace Cricut.FishyJoesRuntime {
         ) {
             using var _thisHandle = new GCRef(this);
             using var _otherHandle = new GCRef(other as Cricut.FishyJoesRuntime.AttributedSubstring);
-            return Check((out CreatedRef exn) => __iota_Foundation_AttributedSubstring_equals(Loader.env, _thisHandle.ptr, _otherHandle.ptr, out exn));
+            return Check((out CreatedRef exn) => __iota_FishyJoesCommonRuntime_AttributedSubstring_equals(Loader.env, _thisHandle.ptr, _otherHandle.ptr, out exn));
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
         [return: MarshalAs(UnmanagedType.I1)]
-        private static extern bool __iota_Foundation_AttributedSubstring_equals(
+        private static extern bool __iota_FishyJoesCommonRuntime_AttributedSubstring_equals(
             IntPtr envRef,
             UnownedRef lhs,
             UnownedRef rhs,
@@ -222,11 +222,11 @@ namespace Cricut.FishyJoesRuntime {
         public override int GetHashCode(
         ) {
             using var _thisHandle = new GCRef(this);
-            return Check((out CreatedRef _exn) => __iota_get_Foundation_AttributedSubstring_hash(Loader.env, _thisHandle.ptr, out _exn));
+            return Check((out CreatedRef _exn) => __iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash(Loader.env, _thisHandle.ptr, out _exn));
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern int __iota_get_Foundation_AttributedSubstring_hash(
+        private static extern int __iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash(
             IntPtr envRef,
             UnownedRef self,
             out CreatedRef exn
@@ -236,11 +236,11 @@ namespace Cricut.FishyJoesRuntime {
         /// <!-- FishyJoes.export(createEmpty) -->
         public static Cricut.FishyJoesRuntime.AttributedSubstring CreateEmpty(
         ) {
-            return Check((out CreatedRef _exn) => __iota_Foundation_AttributedSubstring_createEmpty(Loader.env, out _exn)).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>();
+            return Check((out CreatedRef _exn) => __iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(Loader.env, out _exn)).Consume<Cricut.FishyJoesRuntime.AttributedSubstring>();
         }
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        private static extern CreatedRef __iota_Foundation_AttributedSubstring_createEmpty(
+        private static extern CreatedRef __iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(
             IntPtr envRef,
             out CreatedRef exn
         );

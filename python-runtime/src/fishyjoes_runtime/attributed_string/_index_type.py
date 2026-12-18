@@ -11,7 +11,7 @@ class Index(fishyjoes_runtime.SwiftReference):
 
     def compare(self, other: Index) -> int:
         with fishyjoes_runtime.local_handles(self, other) as (self_handle, other_handle):
-            return _impl.iota_Foundation_AttributedString_Index_compare(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_Index_compare(
                 fishyjoes_runtime.Runtime.shared.env_ref, self_handle, other_handle
             )
 
@@ -28,7 +28,7 @@ class Index(fishyjoes_runtime.SwiftReference):
         self,
     ) -> int:
         with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
-            return _impl.iota_get_Foundation_AttributedString_Index_hash(
+            return _impl.iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )

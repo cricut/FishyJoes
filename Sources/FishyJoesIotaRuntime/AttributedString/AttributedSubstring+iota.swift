@@ -14,7 +14,7 @@ extension AttributedSubstring: IotaReferenceMutator {
     }
 }
 
-@_cdecl("Foundation_AttributedSubstring_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedSubstring_setup")
 public func FishyJoesRuntime_iota_AttributedSubstring_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedSubstring.Constructor,
@@ -25,8 +25,8 @@ public func FishyJoesRuntime_iota_AttributedSubstring_setup(
     AttributedSubstring.constructor[env] = constructor
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_base")
-public func __iota_get_Foundation_AttributedSubstring_base(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_base")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -40,8 +40,8 @@ public func __iota_get_Foundation_AttributedSubstring_base(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_string")
-public func __iota_get_Foundation_AttributedSubstring_string(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_string")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -56,8 +56,8 @@ public func __iota_get_Foundation_AttributedSubstring_string(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_runs")
-public func __iota_get_Foundation_AttributedSubstring_runs(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -71,8 +71,8 @@ public func __iota_get_Foundation_AttributedSubstring_runs(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_characters")
-public func __iota_get_Foundation_AttributedSubstring_characters(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -86,8 +86,8 @@ public func __iota_get_Foundation_AttributedSubstring_characters(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_unicodeScalars")
-public func __iota_get_Foundation_AttributedSubstring_unicodeScalars(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -101,8 +101,8 @@ public func __iota_get_Foundation_AttributedSubstring_unicodeScalars(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_startIndex")
-public func __iota_get_Foundation_AttributedSubstring_startIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -116,8 +116,8 @@ public func __iota_get_Foundation_AttributedSubstring_startIndex(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_endIndex")
-public func __iota_get_Foundation_AttributedSubstring_endIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -131,8 +131,8 @@ public func __iota_get_Foundation_AttributedSubstring_endIndex(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_substring")
-public func __iota_get_Foundation_AttributedSubstring_substring(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring")
+public func __iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -147,8 +147,8 @@ public func __iota_get_Foundation_AttributedSubstring_substring(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedSubstring_substringForRange")
-public func __iota_Foundation_AttributedSubstring_substringForRange(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange")
+public func __iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(
     envRef: EnvRef,
     _iotaThis: HostObject,
     range: RangeConverter<AttributedString.Index>.CType,
@@ -165,7 +165,7 @@ public func __iota_Foundation_AttributedSubstring_substringForRange(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedSubstring_equals")
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedSubstring_equals")
 public func AttributedSubstring_iotaEquals(
     envRef: EnvRef,
     lhs: HostObject,
@@ -186,7 +186,7 @@ public func AttributedSubstring_iotaEquals(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedSubstring_hash")
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash")
 public func AttributedSubstring_iotaHash(
     envRef: EnvRef,
     _iotaThis: HostObject,
@@ -201,8 +201,8 @@ public func AttributedSubstring_iotaHash(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedSubstring_createEmpty")
-public func __iota_Foundation_AttributedSubstring_createEmpty(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty")
+public func __iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(
     envRef: EnvRef,
     _exn: OutHostException
 ) -> AttributedSubstring.CType {

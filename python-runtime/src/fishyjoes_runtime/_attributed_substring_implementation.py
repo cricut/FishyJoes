@@ -7,78 +7,78 @@ from ._fishyjoesruntime_c_api import _fishyjoes_runtime_lib
 
 # MARK: C APIs
 
-iota_get_Foundation_AttributedSubstring_base: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_base: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_base'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_base'))
 
-iota_get_Foundation_AttributedSubstring_characters: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_characters'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters'))
 
-iota_get_Foundation_AttributedSubstring_endIndex: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_endIndex'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex'))
 
-iota_get_Foundation_AttributedSubstring_runs: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_runs'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs'))
 
-iota_get_Foundation_AttributedSubstring_startIndex: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_startIndex'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex'))
 
-iota_get_Foundation_AttributedSubstring_string: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_string: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_string'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_string'))
 
-iota_get_Foundation_AttributedSubstring_substring: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_substring'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring'))
 
-iota_get_Foundation_AttributedSubstring_unicodeScalars: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_unicodeScalars'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars'))
 
-iota_Foundation_AttributedSubstring_substringForRange: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedSubstring_substringForRange'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange'))
 
-iota_Foundation_AttributedSubstring_createEmpty: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty: typing.Callable[[
     fishyjoes_runtime.EnvRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedSubstring_createEmpty'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty'))
 
-iota_Foundation_AttributedSubstring_equals: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedSubstring_equals: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], bool] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedSubstring_equals'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedSubstring_equals'))
 
-iota_get_Foundation_AttributedSubstring_hash: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], int] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedSubstring_hash'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash'))
 
 # MARK: C callback implementations
 

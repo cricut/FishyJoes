@@ -7,38 +7,38 @@ from .._fishyjoesruntime_c_api import _fishyjoes_runtime_lib
 
 # MARK: C APIs
 
-iota_get_Foundation_AttributedString_CharacterView_endIndex: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_CharacterView_endIndex'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex'))
 
-iota_get_Foundation_AttributedString_CharacterView_startIndex: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_CharacterView_startIndex'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex'))
 
-iota_Foundation_AttributedString_CharacterView_indexBefore: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedString_CharacterView_indexBefore'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore'))
 
-iota_Foundation_AttributedString_CharacterView_indexAfter: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedString_CharacterView_indexAfter'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter'))
 
-iota_Foundation_AttributedString_CharacterView_elementAt: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedString_CharacterView_elementAt'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt'))
 
 # MARK: C callback implementations
 

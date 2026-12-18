@@ -18,7 +18,7 @@ class AttributedString_Runs_Run extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<SwiftRange<AttributedString_Index>>(
-        f__iota_get_Foundation_AttributedString_Runs_Run_range(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -29,7 +29,7 @@ class AttributedString_Runs_Run extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributeContainer>(
-        f__iota_get_Foundation_AttributedString_Runs_Run_attributes(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -38,7 +38,7 @@ class AttributedString_Runs_Run extends SwiftReference {
   int get hashCode => GCRef.using(
     this,
     (_thisHandle) =>
-        check((exn) => f__iota_get_Foundation_AttributedString_Runs_Run_hash(Loader.shared.env, _thisHandle.ptr, exn)),
+        check((exn) => f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash(Loader.shared.env, _thisHandle.ptr, exn)),
   );
 
   @override
@@ -49,7 +49,7 @@ class AttributedString_Runs_Run extends SwiftReference {
     (thisHandle) => GCRef.using(
       other as AttributedString_Runs_Run,
       (otherHandle) => check(
-        (exn) => f__iota_Foundation_AttributedString_Runs_Run_equals(
+        (exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals(
           Loader.shared.env,
           thisHandle.ptr,
           otherHandle.ptr,
@@ -60,11 +60,11 @@ class AttributedString_Runs_Run extends SwiftReference {
   );
 
   static late bool Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_Run_equals;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_Run_attributes;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes;
   static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_Run_hash;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_Run_range;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range;
 }

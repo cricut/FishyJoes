@@ -14,7 +14,7 @@ extension AttributedString.Index: IotaReferenceMutator {
     }
 }
 
-@_cdecl("Foundation_AttributedString_Index_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedString_Index_setup")
 public func FishyJoesRuntime_iota_AttributedString_Index_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedString.Index.Constructor,
@@ -25,7 +25,7 @@ public func FishyJoesRuntime_iota_AttributedString_Index_setup(
     AttributedString.Index.constructor[env] = constructor
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Index_equals")
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Index_equals")
 public func AttributedString_Index_iotaEquals(
     envRef: EnvRef,
     lhs: HostObject,
@@ -41,7 +41,7 @@ public func AttributedString_Index_iotaEquals(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Index_hash")
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash")
 public func AttributedString_Index_iotaHash(
     envRef: EnvRef,
     _iotaThis: HostObject,
@@ -64,7 +64,7 @@ public func AttributedString_Index_iotaHash(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Index_compare")
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Index_compare")
 public func AttributedString_Index_iotaCompare(
     envRef: EnvRef,
     _iotaThis: HostObject,

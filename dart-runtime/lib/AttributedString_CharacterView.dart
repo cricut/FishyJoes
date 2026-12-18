@@ -17,7 +17,7 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_CharacterView_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -28,7 +28,7 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_CharacterView_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -49,7 +49,7 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_CharacterView_indexBefore(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -76,7 +76,7 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_CharacterView_indexAfter(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -103,7 +103,7 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
       index,
       (_indexHandle) => consumeCreatedRef<String>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_CharacterView_elementAt(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -120,15 +120,15 @@ class AttributedString_CharacterView extends SwiftReference with Iterable<String
   Iterator<String> get iterator => AttributedString_CharacterView_Iterator(this);
 
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_CharacterView_elementAt;
+  f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_CharacterView_indexAfter;
+  f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_CharacterView_indexBefore;
+  f__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_CharacterView_endIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_CharacterView_startIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex;
 }
 
 class AttributedString_CharacterView_Iterator implements Iterator<String> {

@@ -1,5 +1,3 @@
-import Foundation
-
 extension AttributeContainer.FoundationAttributes: IotaReferenceMutator {
     public typealias Constructor = IotaSwiftReferenceConstructor
     fileprivate static var constructor = Env.CallbackMap<Constructor>()
@@ -30,10 +28,10 @@ public func __iota_get_FishyJoesRuntime_AttributeContainer_FoundationAttributes_
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
-) -> OptionalConverter<Foundation.URL>.CType {
+) -> OptionalConverter<FishyJoesCommonRuntime.URL>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
-        try OptionalConverter<Foundation.URL>.toIota(
+        try OptionalConverter<FishyJoesCommonRuntime.URL>.toIota(
             AttributeContainer.FoundationAttributes.peekIota(_iotaThis, env: env).link,
             env: env
         )
@@ -44,13 +42,13 @@ public func __iota_get_FishyJoesRuntime_AttributeContainer_FoundationAttributes_
 public func __iota_set_FishyJoesRuntime_AttributeContainer_FoundationAttributes_Link(
     envRef: EnvRef,
     _iotaThis: HostObject,
-    newValue: OptionalConverter<Foundation.URL>.CType,
+    newValue: OptionalConverter<FishyJoesCommonRuntime.URL>.CType,
     _exn: OutHostException
 ) {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         try AttributeContainer.FoundationAttributes.withMutatingIota(_iotaThis, env: env) { value in
-            value.link = try OptionalConverter<Foundation.URL>.peekIota(newValue, env: env)
+            value.link = try OptionalConverter<FishyJoesCommonRuntime.URL>.peekIota(newValue, env: env)
         }
     }
 }
@@ -132,14 +130,14 @@ public func __iota_FishyJoesRuntime_AttributeContainer_FoundationAttributes_crea
 @_cdecl("__iota_FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_createFromContainer")
 public func __iota_FishyJoesRuntime_AttributeContainer_FoundationAttributes_createFromContainer(
     envRef: EnvRef,
-    container: Foundation.AttributeContainer.CType,
+    container: FishyJoesCommonRuntime.AttributeContainer.CType,
     _exn: OutHostException
 ) -> AttributeContainer.FoundationAttributes.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         return try AttributeContainer.FoundationAttributes.toIota(
             AttributeContainer.FoundationAttributes(
-                try Foundation.AttributeContainer.peekIota(container, env: env)
+                try FishyJoesCommonRuntime.AttributeContainer.peekIota(container, env: env)
             ),
             env: env
         )

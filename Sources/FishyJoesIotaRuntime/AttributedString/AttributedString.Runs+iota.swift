@@ -14,7 +14,7 @@ extension AttributedString.Runs: IotaReferenceMutator {
     }
 }
 
-@_cdecl("Foundation_AttributedString_Runs_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedString_Runs_setup")
 public func FishyJoesRuntime_iota_AttributedString_Runs_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedString.Runs.Constructor,
@@ -25,8 +25,8 @@ public func FishyJoesRuntime_iota_AttributedString_Runs_setup(
     AttributedString.Runs.constructor[env] = constructor
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_startIndex")
-public func __iota_get_Foundation_AttributedString_Runs_startIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_startIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_startIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -40,8 +40,8 @@ public func __iota_get_Foundation_AttributedString_Runs_startIndex(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_endIndex")
-public func __iota_get_Foundation_AttributedString_Runs_endIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_endIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_Runs_endIndex(
     envRef: EnvRef,
     _iotaThis: HostObject,
     _exn: OutHostException
@@ -55,8 +55,8 @@ public func __iota_get_Foundation_AttributedString_Runs_endIndex(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_indexBefore")
-public func __iota_Foundation_AttributedString_Runs_indexBefore(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexBefore")
+public func __iota_FishyJoesCommonRuntime_AttributedString_Runs_indexBefore(
     envRef: EnvRef,
     _iotaThis: HostObject,
     i: AttributedString.Runs.Index.CType,
@@ -73,8 +73,8 @@ public func __iota_Foundation_AttributedString_Runs_indexBefore(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_indexAfter")
-public func __iota_Foundation_AttributedString_Runs_indexAfter(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexAfter")
+public func __iota_FishyJoesCommonRuntime_AttributedString_Runs_indexAfter(
     envRef: EnvRef,
     _iotaThis: HostObject,
     i: AttributedString.Runs.Index.CType,
@@ -91,8 +91,8 @@ public func __iota_Foundation_AttributedString_Runs_indexAfter(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_elementAt")
-public func __iota_Foundation_AttributedString_Runs_elementAt(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAt")
+public func __iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAt(
     envRef: EnvRef,
     _iotaThis: HostObject,
     index: AttributedString.Runs.Index.CType,
@@ -109,8 +109,8 @@ public func __iota_Foundation_AttributedString_Runs_elementAt(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_elementAtPosition")
-public func __iota_Foundation_AttributedString_Runs_elementAtPosition(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAtPosition")
+public func __iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAtPosition(
     envRef: EnvRef,
     _iotaThis: HostObject,
     index: AttributedString.Index.CType,
@@ -127,7 +127,7 @@ public func __iota_Foundation_AttributedString_Runs_elementAtPosition(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_Runs_equals")
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_Runs_equals")
 public func AttributedString_Runs_iotaEquals(
     envRef: EnvRef,
     lhs: HostObject,
@@ -143,7 +143,7 @@ public func AttributedString_Runs_iotaEquals(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_Runs_hash")
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_hash")
 public func AttributedString_Runs_iotaHash(
     envRef: EnvRef,
     _iotaThis: HostObject,

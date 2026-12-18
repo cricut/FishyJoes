@@ -15,7 +15,7 @@ class Run(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(attributes) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedString_Runs_Run_attributes(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributeContainer)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.AttributeContainer)
 
     @property
     def range(self) -> fishyjoes_runtime.SwiftRange[fishyjoes_runtime.attributed_string.Index]:
@@ -23,7 +23,7 @@ class Run(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(range) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedString_Runs_Run_range(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.SwiftRange)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.SwiftRange)
 
     def __eq__(
         self,
@@ -32,7 +32,7 @@ class Run(fishyjoes_runtime.SwiftReference):
         if self is other: return True
         if not isinstance(other, fishyjoes_runtime.attributed_string.runs.Run): return False
         with fishyjoes_runtime.local_handles(self, other) as (self_handle, other_handle):
-            return _impl.iota_Foundation_AttributedString_Runs_Run_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref, self_handle, other_handle
             )
 
@@ -42,7 +42,7 @@ class Run(fishyjoes_runtime.SwiftReference):
         rhs: fishyjoes_runtime.attributed_string.runs.Run | None,
     ) -> bool:
         with fishyjoes_runtime.local_handles(lhs, rhs) as (_lhsHandle, _rhsHandle,):
-            return _impl.iota_Foundation_AttributedString_Runs_Run_equals(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _lhsHandle,
                 _rhsHandle,
@@ -52,7 +52,7 @@ class Run(fishyjoes_runtime.SwiftReference):
         self,
     ) -> int:
         with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
-            return _impl.iota_get_Foundation_AttributedString_Runs_Run_hash(
+            return _impl.iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )

@@ -7,30 +7,30 @@ from ..._fishyjoesruntime_c_api import _fishyjoes_runtime_lib
 
 # MARK: C APIs
 
-iota_get_Foundation_AttributedString_Runs_Run_attributes: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_Runs_Run_attributes'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_attributes'))
 
-iota_get_Foundation_AttributedString_Runs_Run_range: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], fishyjoes_runtime.CreatedRef] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_Runs_Run_range'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_range'))
 
-iota_Foundation_AttributedString_Runs_Run_equals: typing.Callable[[
+iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
     fishyjoes_runtime.UnownedRef,
 ], bool] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_Foundation_AttributedString_Runs_Run_equals'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_FishyJoesCommonRuntime_AttributedString_Runs_Run_equals'))
 
-iota_get_Foundation_AttributedString_Runs_Run_hash: typing.Callable[[
+iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     fishyjoes_runtime.UnownedRef,
 ], int] = \
-    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_Foundation_AttributedString_Runs_Run_hash'))
+    fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, '__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_Run_hash'))
 
 # MARK: C callback implementations
 

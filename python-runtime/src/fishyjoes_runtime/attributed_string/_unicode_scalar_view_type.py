@@ -17,7 +17,7 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(endIndex) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedString_UnicodeScalarView_endIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_endIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
 
     @property
     def start_index(self) -> fishyjoes_runtime.attributed_string.Index:
@@ -25,7 +25,7 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(startIndex) -->
         """
         with fishyjoes_runtime.local_handles(self) as (self_handle,):
-            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_Foundation_AttributedString_UnicodeScalarView_startIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
+            return fishyjoes_runtime.consume_created_ref(_impl.iota_get_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_startIndex(fishyjoes_runtime.Runtime.shared.env_ref, self_handle), fishyjoes_runtime.attributed_string.Index)
 
     def index_before(
         self,
@@ -42,7 +42,7 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
         """
         with fishyjoes_runtime.local_handles(self, index) as (_selfHandle, _indexHandle,):
             return fishyjoes_runtime.consume_created_ref(
-                _impl.iota_Foundation_AttributedString_UnicodeScalarView_indexBefore(
+                _impl.iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexBefore(
                     fishyjoes_runtime.Runtime.shared.env_ref,
                     _selfHandle,
                     _indexHandle,
@@ -65,7 +65,7 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
         """
         with fishyjoes_runtime.local_handles(self, index) as (_selfHandle, _indexHandle,):
             return fishyjoes_runtime.consume_created_ref(
-                _impl.iota_Foundation_AttributedString_UnicodeScalarView_indexAfter(
+                _impl.iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_indexAfter(
                     fishyjoes_runtime.Runtime.shared.env_ref,
                     _selfHandle,
                     _indexHandle,
@@ -87,7 +87,7 @@ class UnicodeScalarView(fishyjoes_runtime.SwiftReference):
         <!-- FishyJoes.export(elementAt) -->
         """
         with fishyjoes_runtime.local_handles(self, index) as (_selfHandle, _indexHandle,):
-            return _impl.iota_Foundation_AttributedString_UnicodeScalarView_elementAt(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_elementAt(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
                 _indexHandle,

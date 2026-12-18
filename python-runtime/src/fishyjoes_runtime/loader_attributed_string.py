@@ -26,63 +26,63 @@ FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_setup: typing.Cal
 ], None] = fishyjoes_runtime.raise_by_out_ref(
     getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributeContainer_FoundationAttributes_setup'),
 )
-Foundation_AttributedString_Runs_Index_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_Runs_Index_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_Runs_Index_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_Runs_Index_setup'),
 )
-Foundation_AttributedString_Runs_Run_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_Runs_Run_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_Runs_Run_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_Runs_Run_setup'),
 )
-Foundation_AttributedString_CharacterView_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_CharacterView_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_CharacterView_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_CharacterView_setup'),
 )
-Foundation_AttributedString_Index_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_Index_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_Index_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_Index_setup'),
 )
-Foundation_AttributedString_Runs_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_Runs_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_Runs_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_Runs_setup'),
 )
-Foundation_AttributedString_UnicodeScalarView_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(
-    getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_UnicodeScalarView_setup'),
+    getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_setup'),
 )
 FishyJoesCommonRuntime_AttributeContainer_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
 ], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributeContainer_setup'))
-Foundation_AttributedString_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedString_setup'))
-Foundation_AttributedSubstring_setup: typing.Callable[[
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedString_setup'))
+FishyJoesCommonRuntime_AttributedSubstring_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[
         [fishyjoes_runtime.ConsumedSwiftRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, 'Foundation_AttributedSubstring_setup'))
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_fishyjoes_runtime_lib, 'FishyJoesCommonRuntime_AttributedSubstring_setup'))
 
 def setup_attributed_strings() -> None:
     with fishyjoes_runtime.CStringBag() as string_bag:
@@ -99,9 +99,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.Runs.Index',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_Runs_Index() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_Runs_Index() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.Runs.Index")
-            Foundation_AttributedString_Runs_Index_setup(
+            FishyJoesCommonRuntime_AttributedString_Runs_Index_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_runs_Index_impl.ffi_new,
             )
@@ -109,9 +109,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.Runs.Run',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_Runs_Run() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_Runs_Run() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.Runs.Run")
-            Foundation_AttributedString_Runs_Run_setup(
+            FishyJoesCommonRuntime_AttributedString_Runs_Run_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_runs_Run_impl.ffi_new,
             )
@@ -119,9 +119,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.CharacterView',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_CharacterView() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_CharacterView() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.CharacterView")
-            Foundation_AttributedString_CharacterView_setup(
+            FishyJoesCommonRuntime_AttributedString_CharacterView_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_CharacterView_impl.ffi_new,
             )
@@ -129,9 +129,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.Index',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_Index() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_Index() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.Index")
-            Foundation_AttributedString_Index_setup(
+            FishyJoesCommonRuntime_AttributedString_Index_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_Index_impl.ffi_new,
             )
@@ -139,9 +139,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.Runs',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_Runs() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_Runs() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.Runs")
-            Foundation_AttributedString_Runs_setup(
+            FishyJoesCommonRuntime_AttributedString_Runs_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_Runs_impl.ffi_new,
             )
@@ -149,9 +149,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedString.UnicodeScalarView',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_UnicodeScalarView() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString_UnicodeScalarView() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString.UnicodeScalarView")
-            Foundation_AttributedString_UnicodeScalarView_setup(
+            FishyJoesCommonRuntime_AttributedString_UnicodeScalarView_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _attributed_string_UnicodeScalarView_impl.ffi_new,
             )
@@ -165,9 +165,9 @@ def setup_attributed_strings() -> None:
             )
 
         @fishyjoes_runtime.eval_once_now('setup_FishyJoesCommonRuntime.AttributedString')  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedString() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedString")
-            Foundation_AttributedString_setup(
+            FishyJoesCommonRuntime_AttributedString_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _AttributedString_impl.ffi_new,
             )
@@ -175,9 +175,9 @@ def setup_attributed_strings() -> None:
         @fishyjoes_runtime.eval_once_now(
             'setup_FishyJoesCommonRuntime.AttributedSubstring',
         )  # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedSubstring() -> None:
+        def setup_FishyJoesCommonRuntime_AttributedSubstring() -> None:
             # print(f"setting up FishyJoesCommonRuntime.AttributedSubstring")
-            Foundation_AttributedSubstring_setup(
+            FishyJoesCommonRuntime_AttributedSubstring_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _AttributedSubstring_impl.ffi_new,
             )
