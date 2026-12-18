@@ -28,7 +28,7 @@ class AttributedString_PuttingTypesIntoQuestionablePlaces:
     ) -> int:
         """<!-- FishyJoes.export(testCall) -->"""
         with fishyjoes_runtime.local_handles(self) as (_selfHandle,):
-            return _impl.iota_Foundation_AttributedString_PuttingTypesIntoQuestionablePlaces_testCall(
+            return _impl.iota_FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_testCall(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _selfHandle,
             )

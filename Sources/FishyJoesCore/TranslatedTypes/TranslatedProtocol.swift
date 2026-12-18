@@ -104,10 +104,7 @@ struct TranslatedProtocol: TranslatedType {
     }
 
     func commonDefinitionFragment(in context: FishyJoesContext) -> SourceFragment {
-        let fragment = context.swiftFragment(
-            "CommonInterface/\(converterType.name).swift",
-            additionalImports: ["Foundation"]
-        )
+        let fragment = context.swiftFragment("CommonInterface/\(converterType.name).swift")
 
         fragment.outputBlock("public enum \(converterType.unqualifiedName) {") {
             fragment.output("public typealias SwiftType = \(sourceType.name)")
@@ -193,7 +190,6 @@ struct TranslatedProtocol: TranslatedType {
         let fragment = context.swiftFragment(
             "NodeInterface/\(sourceType.name)+node.swift",
             additionalImports: [
-                "Foundation",
                 "FishyJoesNodeRuntime",
                 "\(context.module.name)_CommonInterface",
                 "NodeAPI"
@@ -406,7 +402,7 @@ struct TranslatedProtocol: TranslatedType {
     func iotaDefinitionFragment(in context: FishyJoesContext) -> SourceFragment {
         let fragment = context.swiftFragment(
             "IotaInterface/\(sourceType.name)+iota-type.swift",
-            additionalImports: ["Foundation", "FishyJoesIotaRuntime", "\(context.module.name)_CommonInterface"]
+            additionalImports: ["FishyJoesIotaRuntime", "\(context.module.name)_CommonInterface"]
         )
 
         let foreignProtocolType = "_Iota\(sourceType.unqualifiedName)"
@@ -614,7 +610,7 @@ struct TranslatedProtocol: TranslatedType {
     func jniDefinitionFragments(in context: FishyJoesContext) -> [SourceFragment] {
         let fragment = context.swiftFragment(
             "JavaInterface/\(sourceType.name)+java-type.swift",
-            additionalImports: ["Foundation", "FishyJoesJavaRuntime", "\(context.module.name)_CommonInterface"]
+            additionalImports: ["FishyJoesJavaRuntime", "\(context.module.name)_CommonInterface"]
         )
 
         let foreignProtocolType = "_Java\(sourceType.unqualifiedName)"

@@ -173,11 +173,11 @@ _testapi_TestProtocolEnum_extract_qux: typing.TypeAlias = typing.Callable[[
     fishyjoes_runtime.OutCreatedRef
 ], None]
 
-Foundation_AttributedString_PuttingTypesIntoQuestionablePlaces_setup: typing.Callable[[
+FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[fishyjoes_runtime.ConsumedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
     typing.Callable[[fishyjoes_runtime.UnownedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
-], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'Foundation_AttributedString_PuttingTypesIntoQuestionablePlaces_setup'))
+], None] = fishyjoes_runtime.raise_by_out_ref(getattr(_testapi_lib, 'FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_setup'))
 Swift_String_PuttingTypesIntoQuestionablePlaces_setup: typing.Callable[[
     fishyjoes_runtime.EnvRef,
     typing.Callable[[fishyjoes_runtime.ConsumedRef, fishyjoes_runtime.OutCreatedRef], fishyjoes_runtime.CreatedRef],
@@ -876,12 +876,12 @@ def ensure_loaded() -> None:
                 (float,),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_Function3Converter<Swift.Int, Foundation.Data, Swift.Bool, FutureConverter<ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>>') # type: ignore[unused-ignore,no-redef]
-        def setup_Function3Converter_Swift_Int__Foundation_Data__Swift_Bool__FutureConverter_ResultConverter_Swift_Int__TestAPI_Methods_TheMethodError___() -> None:
-            # print(f"setting up (Swift.Int, Foundation.Data, Swift.Bool) throws -> Future<Result<Swift.Int, TestAPI.Methods.TheMethodError>>")
+        @fishyjoes_runtime.eval_once_now('setup_Function3Converter<Swift.Int, FishyJoesCommonRuntime.Data, Swift.Bool, FutureConverter<ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>>') # type: ignore[unused-ignore,no-redef]
+        def setup_Function3Converter_Swift_Int__FishyJoesCommonRuntime_Data__Swift_Bool__FutureConverter_ResultConverter_Swift_Int__TestAPI_Methods_TheMethodError___() -> None:
+            # print(f"setting up (Swift.Int, FishyJoesCommonRuntime.Data, Swift.Bool) throws -> Future<Result<Swift.Int, TestAPI.Methods.TheMethodError>>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_Function3Converter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-                string_bag.utf16("Function3Converter<Swift.Int, Foundation.Data, Swift.Bool, FutureConverter<ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>>"),
+                string_bag.utf16("Function3Converter<Swift.Int, FishyJoesCommonRuntime.Data, Swift.Bool, FutureConverter<ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>>"),
                 (int,),
                 (bytes,),
                 (bool,),
@@ -1011,8 +1011,8 @@ def ensure_loaded() -> None:
                 fishyjoes_runtime.Runtime.shared.env_ref,
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_AsyncFunction3Converter<Swift.Int, Foundation.Data, Swift.Bool, ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>') # type: ignore[unused-ignore,no-redef]
-        def setup_AsyncFunction3Converter_Swift_Int__Foundation_Data__Swift_Bool__ResultConverter_Swift_Int__TestAPI_Methods_TheMethodError__() -> None:
+        @fishyjoes_runtime.eval_once_now('setup_AsyncFunction3Converter<Swift.Int, FishyJoesCommonRuntime.Data, Swift.Bool, ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>') # type: ignore[unused-ignore,no-redef]
+        def setup_AsyncFunction3Converter_Swift_Int__FishyJoesCommonRuntime_Data__Swift_Bool__ResultConverter_Swift_Int__TestAPI_Methods_TheMethodError__() -> None:
             # print(f"setting up (Int, Data, Bool) async throws -> Result<Int, Methods.TheMethodError>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_AsyncFunction3Converter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
@@ -1463,21 +1463,21 @@ def ensure_loaded() -> None:
                 (int, types.NoneType),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<Foundation.AttributedString.Runs.Run>') # type: ignore[unused-ignore,no-redef]
-        def setup_ArrayConverter_Foundation_AttributedString_Runs_Run_() -> None:
+        @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<FishyJoesCommonRuntime.AttributedString.Runs.Run>') # type: ignore[unused-ignore,no-redef]
+        def setup_ArrayConverter_FishyJoesCommonRuntime_AttributedString_Runs_Run_() -> None:
             # print(f"setting up Array<AttributedString.Runs.Run>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_ArrayConverter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-                string_bag.utf16("ArrayConverter<Foundation.AttributedString.Runs.Run>"),
+                string_bag.utf16("ArrayConverter<FishyJoesCommonRuntime.AttributedString.Runs.Run>"),
                 (fishyjoes_runtime.attributed_string.runs.Run,),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<Foundation.AttributedSubstring>') # type: ignore[unused-ignore,no-redef]
-        def setup_ArrayConverter_Foundation_AttributedSubstring_() -> None:
+        @fishyjoes_runtime.eval_once_now('setup_ArrayConverter<FishyJoesCommonRuntime.AttributedSubstring>') # type: ignore[unused-ignore,no-redef]
+        def setup_ArrayConverter_FishyJoesCommonRuntime_AttributedSubstring_() -> None:
             # print(f"setting up Array<AttributedSubstring>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_ArrayConverter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-                string_bag.utf16("ArrayConverter<Foundation.AttributedSubstring>"),
+                string_bag.utf16("ArrayConverter<FishyJoesCommonRuntime.AttributedSubstring>"),
                 (fishyjoes_runtime.AttributedSubstring,),
             )
 
@@ -1929,12 +1929,12 @@ def ensure_loaded() -> None:
                 (int,),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_RangeConverter<Foundation.AttributedString.Index>') # type: ignore[unused-ignore,no-redef]
-        def setup_RangeConverter_Foundation_AttributedString_Index_() -> None:
+        @fishyjoes_runtime.eval_once_now('setup_RangeConverter<FishyJoesCommonRuntime.AttributedString.Index>') # type: ignore[unused-ignore,no-redef]
+        def setup_RangeConverter_FishyJoesCommonRuntime_AttributedString_Index_() -> None:
             # print(f"setting up Range<AttributedString.Index>")
             fishyjoes_runtime.fishyjoes_type_setup.FishyJoesCommonRuntime_RangeConverter_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
-                string_bag.utf16("RangeConverter<Foundation.AttributedString.Index>"),
+                string_bag.utf16("RangeConverter<FishyJoesCommonRuntime.AttributedString.Index>"),
                 (fishyjoes_runtime.attributed_string.Index,),
             )
 
@@ -2094,10 +2094,10 @@ def ensure_loaded() -> None:
                 (str,),
             )
 
-        @fishyjoes_runtime.eval_once_now('setup_Foundation.AttributedString.PuttingTypesIntoQuestionablePlaces') # type: ignore[unused-ignore,no-redef]
-        def setup_Foundation_AttributedString_PuttingTypesIntoQuestionablePlaces() -> None:
-            # print(f"setting up Foundation.AttributedString.PuttingTypesIntoQuestionablePlaces")
-            testapi.fishyjoes_type_setup.Foundation_AttributedString_PuttingTypesIntoQuestionablePlaces_setup(
+        @fishyjoes_runtime.eval_once_now('setup_FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces') # type: ignore[unused-ignore,no-redef]
+        def setup_FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces() -> None:
+            # print(f"setting up FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces")
+            testapi.fishyjoes_type_setup.FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_setup(
                 fishyjoes_runtime.Runtime.shared.env_ref,
                 _testapi_AttributedString_PuttingTypesIntoQuestionablePlaces_impl.ffi_constructor,
                 _testapi_AttributedString_PuttingTypesIntoQuestionablePlaces_impl.ffi_get_x,

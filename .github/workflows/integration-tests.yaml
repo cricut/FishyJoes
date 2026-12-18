@@ -213,6 +213,13 @@ jobs:
           mkdir -p python-runtime/src/fishyjoes_runtime/native/
           FISHYJOES_UBUNTU_DEST=python-runtime/src/fishyjoes_runtime/native/ ./scripts/copy-linux-swift-stdlib.sh
 
+      - name: Check wasm links only FoundationEssentials
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          ./scripts/check-wasm-foundation-essentials.sh
+
       - name: Build FishyJoesIotaRuntime
         shell: zsh {0}
         run: |
