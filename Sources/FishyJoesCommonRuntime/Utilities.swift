@@ -1,4 +1,16 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(Android)
+import Android
+#elseif canImport(ucrt)
+import ucrt
+#elseif canImport(WASILibc)
+import WASILibc
+#else
+#error("unknown platform, can't import libc")
+#endif
 
 // Used to silence warnings in generated code where an expression may or may not throw
 @inlinable
