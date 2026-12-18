@@ -2,8 +2,10 @@ import Foundation
 import swsh
 
 class DartPhases: IotaPhases, Phases {
-    func generationPhaseTemplateReplacements() throws -> [String: String] {
-        let dartDependencies = [
+    private typealias DartDependencyNames = (swift: String, path: String, dart: String, npm: String, npmSubPath: String)
+
+    private var dartDependencies: [DartDependencyNames] {
+        [
             (
                 swift: "FishyJoes",
                 path: "dart-runtime",
@@ -20,7 +22,9 @@ class DartPhases: IotaPhases, Phases {
                 npmSubPath: "bindings/dart/generated/flutter-package"
             )
         }
+    }
 
+    func generationPhaseTemplateReplacements() throws -> [String: String] {
         let pureDartDependencyLines = dartDependencies.flatMap { depNames -> [String] in
             let lines = ["\(depNames.dart):"]
             guard let dependency = options.packageInfo.dependencyMap[depNames.swift] else {
@@ -28,6 +32,8 @@ class DartPhases: IotaPhases, Phases {
                     "  path: DEPENDENCY_NOT_FOUND",
                 ]
             }
+            // Pub supports flexible git dependencies via tag_pattern plus a version constraint.
+            // Without that mode, emit an exact git ref because plain refs do not support semver ranges.
             if options.config.flexibleVersions,
                let tagPattern = dependency.tagPatternAndVersionConstraint() {
                 return lines + [
@@ -100,11 +106,10 @@ class DartPhases: IotaPhases, Phases {
     func testPhase() throws {
         // Use dart to execute the test suite
         try withDirectory("bindings/dart/generated") {
-            let env = options.codeCoveragePath.map {
-                [
-                    "LLVM_PROFILE_FILE": "\($0)/fishy-joes-test-\(platform)-\(UUID()).profraw",
-                ]
-            } ?? [:]
+            var env = [String: String]()
+            if let codeCoveragePath = options.codeCoveragePath {
+                env["LLVM_PROFILE_FILE"] = "\(codeCoveragePath)/fishy-joes-test-\(platform)-\(UUID()).profraw"
+            }
             try cmd("dart", "test", "--chain-stack-traces", addEnv: env).run()
         }
     }

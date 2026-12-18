@@ -13,6 +13,7 @@ struct SwiftFormal: Hashable {
 }
 
 extension SwiftFormal {
+    /// Form of the label and name for a function declaration
     var labelAndName: String {
         var paramStr = ""
         if let label = label {
@@ -24,6 +25,11 @@ extension SwiftFormal {
         }
         paramStr += name
         return paramStr
+    }
+
+    /// Form of label for a function call
+    var callLabel: String {
+        label.map { "\($0.unescapedSwiftIdentifier): " } ?? ""
     }
 }
 

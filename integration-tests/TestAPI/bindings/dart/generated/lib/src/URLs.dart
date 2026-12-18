@@ -15,7 +15,7 @@ import 'package:tuple/tuple.dart' as tuple;
 // ignore_for_file: file_names
 // ignore_for_file: annotate_overrides
 
-/// <!-- FishyJoes.export(URLs) -->
+/// <!-- FishyJoes.export(URLs, python: Urls) -->
 class URLs {
     URLs._();
 

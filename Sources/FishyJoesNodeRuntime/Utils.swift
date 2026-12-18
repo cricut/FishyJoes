@@ -247,6 +247,16 @@ public func setupOnMainThreadEntryPoint(env: NAPI.Env) throws {
             }
         }
     )
+    try env.addEnvCleanupHook({ _ in shutdownOnMainThreadEntryPoint() }, nil)
+}
+
+func shutdownOnMainThreadEntryPoint() {
+    try? JSMainThread.dispatchFunction?.release(mode: .release)
+    JSMainThread.dispatchFunction = nil
+    JSMainThread.env = nil
+    #if !os(WASI)
+    JSMainThread.thread = nil
+    #endif
 }
 
 /// Perform an operation on the main thread.
@@ -254,7 +264,13 @@ public func setupOnMainThreadEntryPoint(env: NAPI.Env) throws {
 /// - Parameter env: The main thread NAPI.Env.
 public func onMainThread(blocking callMode: NAPI.ThreadsafeFunction.CallMode = .nonblocking, _ operation: @escaping (_ env: NAPI.Env) throws -> Void) throws {
     let box = Box(operation)
-    try JSMainThread.dispatchFunction!.dispatch(data: box.retainedOpaque(), callMode: callMode)
+    let data = box.retainedOpaque()
+    do {
+        try JSMainThread.dispatchFunction!.dispatch(data: data, callMode: callMode)
+    } catch {
+        _ = try? Box<(NAPI.Env) throws -> Void>.takeRetainedOpaque(data)
+        throw error
+    }
 }
 
 /// Perform an operation on the main thread and wait for the result.

@@ -19,7 +19,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Runs_Index>(
-        f__iota_get_Foundation_AttributedString_Runs_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -30,7 +30,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Runs_Index>(
-        f__iota_get_Foundation_AttributedString_Runs_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -38,7 +38,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
   int get hashCode => GCRef.using(
     this,
     (_thisHandle) =>
-        check((exn) => f__iota_get_Foundation_AttributedString_Runs_hash(Loader.shared.env, _thisHandle.ptr, exn)),
+        check((exn) => f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_hash(Loader.shared.env, _thisHandle.ptr, exn)),
   );
 
   /// Obtains the run index before another index.
@@ -57,7 +57,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Runs_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_Runs_indexBefore(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexBefore(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -84,7 +84,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Runs_Index>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_Runs_indexAfter(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexAfter(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -111,7 +111,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Runs_Run>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_Runs_elementAt(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAt(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -139,7 +139,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
       index,
       (_indexHandle) => consumeCreatedRef<AttributedString_Runs_Run>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_Runs_elementAtPosition(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAtPosition(
             Loader.shared.env,
             _thisHandle.ptr,
             _indexHandle.ptr,
@@ -162,7 +162,7 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
       other as AttributedString_Runs,
       (otherHandle) => check(
         (exn) =>
-            f__iota_Foundation_AttributedString_Runs_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
+            f__iota_FishyJoesCommonRuntime_AttributedString_Runs_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
       ),
     ),
   );
@@ -170,21 +170,21 @@ class AttributedString_Runs extends SwiftReference with Iterable<AttributedStrin
   AttributedString_Runs_Run operator [](AttributedString_Runs_Index index) => elementAtIndex(index);
 
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_elementAt;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAt;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_elementAtPosition;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_elementAtPosition;
   static late bool Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_equals;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_equals;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_indexAfter;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexAfter;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Runs_indexBefore;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Runs_indexBefore;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_endIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_endIndex;
   static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_hash;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_hash;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Runs_startIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Runs_startIndex;
 }
 
 class AttributedString_Runs_Iterator implements Iterator<AttributedString_Runs_Run> {

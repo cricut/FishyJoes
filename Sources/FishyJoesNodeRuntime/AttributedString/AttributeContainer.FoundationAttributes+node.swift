@@ -1,3 +1,9 @@
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
 extension AttributeContainer.FoundationAttributes: FishyJoesNodeRuntime.NodeConverter {
     public static func fromNode(_ value: NAPI.Value, env: NAPI.Env) throws -> AttributeContainer.FoundationAttributes {
         guard let nonNilPointer = try env.unwrap(value) else {

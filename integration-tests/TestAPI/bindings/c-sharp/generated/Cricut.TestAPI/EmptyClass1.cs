@@ -12,6 +12,7 @@ namespace Cricut.TestAPI {
         internal EmptyClass1(ConsumedRef reference): base(reference) {}
 
         /// <summary>
+        /// <para>A cheerful nonsense string.</para>
         /// <!-- FishyJoes.export(blarg) -->
         /// </summary>
         public string GetBlarg() {
@@ -52,6 +53,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
+        /// <para>Returns a short pirate greeting.</para>
         /// <!-- FishyJoes.export(shme) -->
         /// </summary>
         public string Shme(

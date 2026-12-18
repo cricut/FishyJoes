@@ -6,7 +6,7 @@ using static Cricut.FishyJoesRuntime.Utilities;
 
 namespace Cricut.TestAPI {
     /// <summary>
-    /// <!-- FishyJoes.export(URLs) -->
+    /// <!-- FishyJoes.export(URLs, python: Urls) -->
     /// </summary>
     public record URLs {
         private URLs() {}

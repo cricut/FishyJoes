@@ -11,6 +11,7 @@ public class EmptyClass: Hashable {
     /// <!-- FishyJoes.export(create) -->
     public init() { }
 
+    /// A cheerful nonsense string.
     /// <!-- FishyJoes.export(blarg) -->
     public var blarg: String {
         "Blarg!"
@@ -21,6 +22,7 @@ public class EmptyClass: Hashable {
         "<wibble>*Wobble*"
     }
 
+    /// Returns a short pirate greeting.
     /// <!-- FishyJoes.export(shme) -->
     public func shme() -> String {
         "Shme! Hand me my hook."

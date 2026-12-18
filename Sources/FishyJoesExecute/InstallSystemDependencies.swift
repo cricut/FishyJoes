@@ -9,6 +9,7 @@ struct InstallSystemDependencies: ParsableCommand {
         abstract: "Script to install FishyJoes' system dependencies",
         aliases: ["install-toolchains"]
     )
+
     struct Error: Swift.Error {}
 
     enum Component: String, CaseIterable, ExpressibleByArgument {

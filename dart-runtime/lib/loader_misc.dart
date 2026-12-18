@@ -14,7 +14,7 @@ typedef _Swift_String_setup<R> =
 typedef _DataGetLengthMethod = ffi.Int32 Function(UnownedRef obj, OutCreatedRef exn);
 typedef _DataGetBytesMethod = ffi.Void Function(UnownedRef obj, ffi.Pointer<ffi.Uint8> outBytes, OutCreatedRef exn);
 typedef _DataConstructor = CreatedRef Function(ffi.Pointer<ffi.Uint8> bytes, ffi.Int32 length, OutCreatedRef exn);
-typedef _Foundation_Data_setup<R> =
+typedef _FishyJoesCommonRuntime_Data_setup<R> =
     R Function(
       Env env,
       ffi.Pointer<ffi.NativeFunction<_DataGetLengthMethod>> getLengthMethod,
@@ -23,12 +23,12 @@ typedef _Foundation_Data_setup<R> =
     );
 
 typedef _UriAbsoluteURIMethod = CreatedRef Function(UnownedRef obj, OutCreatedRef exn);
-typedef _UriConstructor = CreatedRef Function(UnownedRef string, OutCreatedRef exn);
-typedef _Foundation_URL_setup<R> =
+typedef _UriConstructor = CreatedRef Function(ConsumedRef string, OutCreatedRef exn);
+typedef _FishyJoesCommonRuntime_URL_setup<R> =
     R Function(
       Env env,
-      ffi.Pointer<ffi.NativeFunction<_UriAbsoluteURIMethod>> getLengthMethod,
-      ffi.Pointer<ffi.NativeFunction<_UriConstructor>> getBytesMethod,
+      ffi.Pointer<ffi.NativeFunction<_UriAbsoluteURIMethod>> absoluteURIMethod,
+      ffi.Pointer<ffi.NativeFunction<_UriConstructor>> constructor,
     );
 
 extension LoaderMisc on Loader {
@@ -67,8 +67,8 @@ extension LoaderMisc on Loader {
     return createRef(absoluteURI);
   });
 
-  static CreatedRef _uriConstructor(UnownedRef string, OutCreatedRef exn) => catchingRef(exn, () {
-    final uriString = peekRef<String>(string);
+  static CreatedRef _uriConstructor(ConsumedRef string, OutCreatedRef exn) => catchingRef(exn, () {
+    final uriString = consumeRef<String>(string);
     final uri = Uri.parse(uriString);
     return createRef(uri);
   });
@@ -80,15 +80,15 @@ extension LoaderMisc on Loader {
       ffi.Pointer.fromFunction<_StringGetUtf16Method>(_stringGetUtf16Method),
       ffi.Pointer.fromFunction<_StringConstructor>(_stringConstructor),
     );
-    Loader._dylib.lookupFunction<_Foundation_Data_setup<ffi.Void>, _Foundation_Data_setup<void>>(
-      'Foundation_Data_setup',
+    Loader._dylib.lookupFunction<_FishyJoesCommonRuntime_Data_setup<ffi.Void>, _FishyJoesCommonRuntime_Data_setup<void>>(
+      'FishyJoesCommonRuntime_Data_setup',
     )(
       env,
       ffi.Pointer.fromFunction<_DataGetLengthMethod>(_dataGetLengthMethod, 0),
       ffi.Pointer.fromFunction<_DataGetBytesMethod>(_dataGetBytesMethod),
       ffi.Pointer.fromFunction<_DataConstructor>(_dataConstructor),
     );
-    Loader._dylib.lookupFunction<_Foundation_URL_setup<ffi.Void>, _Foundation_URL_setup<void>>('Foundation_URL_setup')(
+    Loader._dylib.lookupFunction<_FishyJoesCommonRuntime_URL_setup<ffi.Void>, _FishyJoesCommonRuntime_URL_setup<void>>('FishyJoesCommonRuntime_URL_setup')(
       env,
       ffi.Pointer.fromFunction<_UriAbsoluteURIMethod>(_uriAbsoluteURIMethod),
       ffi.Pointer.fromFunction<_UriConstructor>(_uriConstructor),

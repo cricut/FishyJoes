@@ -6,6 +6,7 @@ private enum AttributeName: String, Hashable, CaseIterable {
     case generic
     case `override`
     case cSharp
+    case python
     case noReturn
     case compatibilityOrder
 }
@@ -13,7 +14,8 @@ private enum AttributeName: String, Hashable, CaseIterable {
 struct ExportAnnotation: Hashable {
     let kind: Kind
     let name: String
-    let cSharpName: String
+    let cSharpName: String?
+    let pythonName: String?
     let isOverride: Bool
     let noReturn: Bool
     let genericOverrides: [String: BetterType]
@@ -24,6 +26,7 @@ struct ExportAnnotation: Hashable {
         kind: Kind = .unmodified,
         name: String,
         cSharpName: String?,
+        pythonName: String?,
         isOverride: Bool = false,
         noReturn: Bool = false,
         genericOverrides: [String: BetterType] = [:],
@@ -32,7 +35,8 @@ struct ExportAnnotation: Hashable {
     ) {
         self.kind = kind
         self.name = name
-        self.cSharpName = cSharpName ?? name
+        self.cSharpName = cSharpName
+        self.pythonName = pythonName
         self.isOverride = isOverride
         self.noReturn = noReturn
         self.genericOverrides = genericOverrides
@@ -232,6 +236,14 @@ extension Documented {
                 cSharpName = name
             }
 
+            var pythonName: String?
+            if let pythonParse = attrs[.python] {
+                guard case .token(let name) = pythonParse else {
+                    fatalErr("invalid python name in \(docLine).")
+                }
+                pythonName = name
+            }
+
             var genericOverrides: [String: BetterType] = [:]
             if let genericParse = attrs[.generic] {
                 guard case .squareBracketed(let list) = genericParse else {
@@ -270,6 +282,7 @@ extension Documented {
                 kind: kind,
                 name: exportName,
                 cSharpName: cSharpName,
+                pythonName: pythonName,
                 isOverride: isOverride,
                 noReturn: noReturn,
                 genericOverrides: genericOverrides,

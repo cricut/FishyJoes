@@ -10,8 +10,10 @@ struct TranslatedArray: TranslatedType {
     let containedNamedTypes: [TranslatedType]
     let kotlinPackage: String? = "kotlin.collections"
     let jniType = JNIType.object("java/util/List")
+    let iotaCTypes = IotaCTypes.hostRef
     var cSharpType: CSharpClass.CSType
     var dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingModule = Module.runtime
     let definingTSNamespace: String? = nil
 
@@ -24,6 +26,7 @@ struct TranslatedArray: TranslatedType {
         self.containedNamedTypes = element.containedNamedTypes
         self.cSharpType = .named(package: "System.Collections.Generic", name: "IList<\(element.cSharpType.name)>")
         self.dartType = .named(package: nil, name: "List", genericArgs: [element.dartType])
+        self.pythonType = .list(element.pythonType)
     }
 
     func cSharpSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<String>] {
@@ -40,6 +43,17 @@ struct TranslatedArray: TranslatedType {
             .type(typeValue: elementType.dartType),
             .value(name: "typeName", type: .string) { fragment in
                 fragment.output("\"\(converterType.name)\",")
+            },
+        ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+            .value(name: "element_dyn_type", type: elementType.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(elementType.pythonType.dynamicsStringAsTuple),")
             },
         ]
     }

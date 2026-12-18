@@ -84,7 +84,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_stringRange(): com.cricut.fishyjoes.runtime.SwiftClosedRange<kotlin.String>
 
         /**
-         * <!-- FishyJoes.export(uInt16Range) -->
+         * <!-- FishyJoes.export(uInt16Range, python: uint16_range) -->
          */
         val uInt16Range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UShort>
           get() = __jni_get_uInt16Range()
@@ -93,7 +93,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_uInt16Range(): com.cricut.fishyjoes.runtime.SwiftClosedRange<UShort>
 
         /**
-         * <!-- FishyJoes.export(uInt32Range) -->
+         * <!-- FishyJoes.export(uInt32Range, python: uint32_range) -->
          */
         val uInt32Range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UInt>
           get() = __jni_get_uInt32Range()
@@ -102,7 +102,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_uInt32Range(): com.cricut.fishyjoes.runtime.SwiftClosedRange<UInt>
 
         /**
-         * <!-- FishyJoes.export(uInt64Range) -->
+         * <!-- FishyJoes.export(uInt64Range, python: uint64_range) -->
          */
         val uInt64Range: com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
           get() = __jni_get_uInt64Range()
@@ -111,7 +111,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_uInt64Range(): com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
 
         /**
-         * <!-- FishyJoes.export(uInt8Range) -->
+         * <!-- FishyJoes.export(uInt8Range, python: uint8_range) -->
          */
         val uInt8Range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UByte>
           get() = __jni_get_uInt8Range()
@@ -120,7 +120,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_uInt8Range(): com.cricut.fishyjoes.runtime.SwiftClosedRange<UByte>
 
         /**
-         * <!-- FishyJoes.export(uIntRange) -->
+         * <!-- FishyJoes.export(uIntRange, python: uint_range) -->
          */
         val uIntRange: com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
           get() = __jni_get_uIntRange()
@@ -129,7 +129,7 @@ sealed class ClosedRanges {
         private external fun __jni_get_uIntRange(): com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
 
         /**
-         * <!-- FishyJoes.export(echoUInt8Range) -->
+         * <!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->
          */
         fun echoUInt8Range(
             range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UByte>
@@ -141,7 +141,7 @@ sealed class ClosedRanges {
         ): com.cricut.fishyjoes.runtime.SwiftClosedRange<UByte>
 
         /**
-         * <!-- FishyJoes.export(echoUInt16Range) -->
+         * <!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->
          */
         fun echoUInt16Range(
             range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UShort>
@@ -153,7 +153,7 @@ sealed class ClosedRanges {
         ): com.cricut.fishyjoes.runtime.SwiftClosedRange<UShort>
 
         /**
-         * <!-- FishyJoes.export(echoUInt32Range) -->
+         * <!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->
          */
         fun echoUInt32Range(
             range: com.cricut.fishyjoes.runtime.SwiftClosedRange<UInt>
@@ -165,7 +165,7 @@ sealed class ClosedRanges {
         ): com.cricut.fishyjoes.runtime.SwiftClosedRange<UInt>
 
         /**
-         * <!-- FishyJoes.export(echoUInt64Range) -->
+         * <!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->
          */
         fun echoUInt64Range(
             range: com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
@@ -177,7 +177,7 @@ sealed class ClosedRanges {
         ): com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>
 
         /**
-         * <!-- FishyJoes.export(echoUIntRange) -->
+         * <!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->
          */
         fun echoUIntRange(
             range: com.cricut.fishyjoes.runtime.SwiftClosedRange<ULong>

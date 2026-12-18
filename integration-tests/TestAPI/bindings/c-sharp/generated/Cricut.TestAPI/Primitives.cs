@@ -293,7 +293,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeInt8(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyMaybeUInt) -->
+        /// <!-- FishyJoes.export(manyMaybeUInt, python: many_maybe_uint) -->
         /// </summary>
         public static System.Collections.Generic.IList<nuint?> ManyMaybeUInt {
             get {
@@ -307,7 +307,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeUInt(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyMaybeUInt16) -->
+        /// <!-- FishyJoes.export(manyMaybeUInt16, python: many_maybe_uint16) -->
         /// </summary>
         public static System.Collections.Generic.IList<ushort?> ManyMaybeUInt16 {
             get {
@@ -321,7 +321,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeUInt16(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyMaybeUInt32) -->
+        /// <!-- FishyJoes.export(manyMaybeUInt32, python: many_maybe_uint32) -->
         /// </summary>
         public static System.Collections.Generic.IList<uint?> ManyMaybeUInt32 {
             get {
@@ -335,7 +335,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeUInt32(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyMaybeUInt64) -->
+        /// <!-- FishyJoes.export(manyMaybeUInt64, python: many_maybe_uint64) -->
         /// </summary>
         public static System.Collections.Generic.IList<ulong?> ManyMaybeUInt64 {
             get {
@@ -349,7 +349,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeUInt64(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyMaybeUInt8) -->
+        /// <!-- FishyJoes.export(manyMaybeUInt8, python: many_maybe_uint8) -->
         /// </summary>
         public static System.Collections.Generic.IList<byte?> ManyMaybeUInt8 {
             get {
@@ -363,7 +363,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyMaybeUInt8(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyUInt) -->
+        /// <!-- FishyJoes.export(manyUInt, python: many_uint) -->
         /// </summary>
         public static System.Collections.Generic.IList<nuint> ManyUInt {
             get {
@@ -377,7 +377,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyUInt(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyUInt16) -->
+        /// <!-- FishyJoes.export(manyUInt16, python: many_uint16) -->
         /// </summary>
         public static System.Collections.Generic.IList<ushort> ManyUInt16 {
             get {
@@ -391,7 +391,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyUInt16(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyUInt32) -->
+        /// <!-- FishyJoes.export(manyUInt32, python: many_uint32) -->
         /// </summary>
         public static System.Collections.Generic.IList<uint> ManyUInt32 {
             get {
@@ -405,7 +405,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyUInt32(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyUInt64) -->
+        /// <!-- FishyJoes.export(manyUInt64, python: many_uint64) -->
         /// </summary>
         public static System.Collections.Generic.IList<ulong> ManyUInt64 {
             get {
@@ -419,7 +419,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_Primitives_manyUInt64(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(manyUInt8) -->
+        /// <!-- FishyJoes.export(manyUInt8, python: many_uint8) -->
         /// </summary>
         public static System.Collections.Generic.IList<byte> ManyUInt8 {
             get {
@@ -531,7 +531,7 @@ namespace Cricut.TestAPI {
         private static extern sbyte __iota_get_TestAPI_Primitives_maxInt8(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(maxUInt) -->
+        /// <!-- FishyJoes.export(maxUInt, python: max_uint) -->
         /// </summary>
         public static nuint MaxUInt {
             get {
@@ -545,7 +545,7 @@ namespace Cricut.TestAPI {
         private static extern nuint __iota_get_TestAPI_Primitives_maxUInt(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(maxUInt16) -->
+        /// <!-- FishyJoes.export(maxUInt16, python: max_uint16) -->
         /// </summary>
         public static ushort MaxUInt16 {
             get {
@@ -559,7 +559,7 @@ namespace Cricut.TestAPI {
         private static extern ushort __iota_get_TestAPI_Primitives_maxUInt16(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(maxUInt32) -->
+        /// <!-- FishyJoes.export(maxUInt32, python: max_uint32) -->
         /// </summary>
         public static uint MaxUInt32 {
             get {
@@ -573,7 +573,7 @@ namespace Cricut.TestAPI {
         private static extern uint __iota_get_TestAPI_Primitives_maxUInt32(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(maxUInt64) -->
+        /// <!-- FishyJoes.export(maxUInt64, python: max_uint64) -->
         /// </summary>
         public static ulong MaxUInt64 {
             get {
@@ -587,7 +587,7 @@ namespace Cricut.TestAPI {
         private static extern ulong __iota_get_TestAPI_Primitives_maxUInt64(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(maxUInt8) -->
+        /// <!-- FishyJoes.export(maxUInt8, python: max_uint8) -->
         /// </summary>
         public static byte MaxUInt8 {
             get {
@@ -699,7 +699,7 @@ namespace Cricut.TestAPI {
         private static extern sbyte __iota_get_TestAPI_Primitives_minInt8(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(minUInt) -->
+        /// <!-- FishyJoes.export(minUInt, python: min_uint) -->
         /// </summary>
         public static nuint MinUInt {
             get {
@@ -713,7 +713,7 @@ namespace Cricut.TestAPI {
         private static extern nuint __iota_get_TestAPI_Primitives_minUInt(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(minUInt16) -->
+        /// <!-- FishyJoes.export(minUInt16, python: min_uint16) -->
         /// </summary>
         public static ushort MinUInt16 {
             get {
@@ -727,7 +727,7 @@ namespace Cricut.TestAPI {
         private static extern ushort __iota_get_TestAPI_Primitives_minUInt16(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(minUInt32) -->
+        /// <!-- FishyJoes.export(minUInt32, python: min_uint32) -->
         /// </summary>
         public static uint MinUInt32 {
             get {
@@ -741,7 +741,7 @@ namespace Cricut.TestAPI {
         private static extern uint __iota_get_TestAPI_Primitives_minUInt32(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(minUInt64) -->
+        /// <!-- FishyJoes.export(minUInt64, python: min_uint64) -->
         /// </summary>
         public static ulong MinUInt64 {
             get {
@@ -755,7 +755,7 @@ namespace Cricut.TestAPI {
         private static extern ulong __iota_get_TestAPI_Primitives_minUInt64(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(minUInt8) -->
+        /// <!-- FishyJoes.export(minUInt8, python: min_uint8) -->
         /// </summary>
         public static byte MinUInt8 {
             get {
@@ -882,7 +882,7 @@ namespace Cricut.TestAPI {
         private static extern sbyte __iota_get_TestAPI_Primitives_zeroInt8(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(zeroUInt) -->
+        /// <!-- FishyJoes.export(zeroUInt, python: zero_uint) -->
         /// </summary>
         public static nuint ZeroUInt {
             get {
@@ -896,7 +896,7 @@ namespace Cricut.TestAPI {
         private static extern nuint __iota_get_TestAPI_Primitives_zeroUInt(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(zeroUInt16) -->
+        /// <!-- FishyJoes.export(zeroUInt16, python: zero_uint16) -->
         /// </summary>
         public static ushort ZeroUInt16 {
             get {
@@ -910,7 +910,7 @@ namespace Cricut.TestAPI {
         private static extern ushort __iota_get_TestAPI_Primitives_zeroUInt16(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(zeroUInt32) -->
+        /// <!-- FishyJoes.export(zeroUInt32, python: zero_uint32) -->
         /// </summary>
         public static uint ZeroUInt32 {
             get {
@@ -924,7 +924,7 @@ namespace Cricut.TestAPI {
         private static extern uint __iota_get_TestAPI_Primitives_zeroUInt32(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(zeroUInt64) -->
+        /// <!-- FishyJoes.export(zeroUInt64, python: zero_uint64) -->
         /// </summary>
         public static ulong ZeroUInt64 {
             get {
@@ -938,7 +938,7 @@ namespace Cricut.TestAPI {
         private static extern ulong __iota_get_TestAPI_Primitives_zeroUInt64(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(zeroUInt8) -->
+        /// <!-- FishyJoes.export(zeroUInt8, python: zero_uint8) -->
         /// </summary>
         public static byte ZeroUInt8 {
             get {
@@ -969,7 +969,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt8) -->
+        /// <!-- FishyJoes.export(echoUInt8, python: echo_uint8) -->
         /// </summary>
         public static byte EchoUInt8(
             byte value
@@ -985,7 +985,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt16) -->
+        /// <!-- FishyJoes.export(echoUInt16, python: echo_uint16) -->
         /// </summary>
         public static ushort EchoUInt16(
             ushort value
@@ -1001,7 +1001,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt32) -->
+        /// <!-- FishyJoes.export(echoUInt32, python: echo_uint32) -->
         /// </summary>
         public static uint EchoUInt32(
             uint value
@@ -1017,7 +1017,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt64) -->
+        /// <!-- FishyJoes.export(echoUInt64, python: echo_uint64) -->
         /// </summary>
         public static ulong EchoUInt64(
             ulong value
@@ -1033,7 +1033,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt) -->
+        /// <!-- FishyJoes.export(echoUInt, python: echo_uint) -->
         /// </summary>
         public static nuint EchoUInt(
             nuint value
@@ -1178,7 +1178,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(maybeEchoUInt8) -->
+        /// <!-- FishyJoes.export(maybeEchoUInt8, python: maybe_echo_uint8) -->
         /// </summary>
         public static byte? MaybeEchoUInt8(
             byte? value
@@ -1195,7 +1195,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(maybeEchoUInt16) -->
+        /// <!-- FishyJoes.export(maybeEchoUInt16, python: maybe_echo_uint16) -->
         /// </summary>
         public static ushort? MaybeEchoUInt16(
             ushort? value
@@ -1212,7 +1212,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(maybeEchoUInt32) -->
+        /// <!-- FishyJoes.export(maybeEchoUInt32, python: maybe_echo_uint32) -->
         /// </summary>
         public static uint? MaybeEchoUInt32(
             uint? value
@@ -1229,7 +1229,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(maybeEchoUInt64) -->
+        /// <!-- FishyJoes.export(maybeEchoUInt64, python: maybe_echo_uint64) -->
         /// </summary>
         public static ulong? MaybeEchoUInt64(
             ulong? value
@@ -1246,7 +1246,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(maybeEchoUInt) -->
+        /// <!-- FishyJoes.export(maybeEchoUInt, python: maybe_echo_uint) -->
         /// </summary>
         public static nuint? MaybeEchoUInt(
             nuint? value

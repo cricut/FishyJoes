@@ -192,7 +192,7 @@ extension BetterType {
         }
     }
 
-    var nonNamespacedName: String {
+    var unqualifiedName: String {
         switch self {
         case let .named(name):
             return name.name

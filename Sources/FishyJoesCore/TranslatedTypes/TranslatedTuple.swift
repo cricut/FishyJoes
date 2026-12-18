@@ -36,12 +36,18 @@ struct TranslatedTuple: TranslatedType {
         }
     }
 
+    let iotaCTypes = IotaCTypes.hostRef
+
     var cSharpType: CSharpClass.CSType {
         .named(package: "System", name: "Tuple<\(elements.lazy.map(\.type.cSharpType.name).joined(separator: ", "))>")
     }
 
     var dartType: DartClass.DartType {
         .named(package: "tuple", name: "Tuple\(elements.count)", genericArgs: elements.map(\.type.dartType))
+    }
+
+    var pythonType: PythonType {
+        .tuple(elements.map(\.type.pythonType))
     }
 
     let cSharpNamespace: String? = nil
@@ -80,5 +86,17 @@ struct TranslatedTuple: TranslatedType {
                 fragment.output("\"\(converterType.name)\",")
             },
         ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+        ] + elements.map { element in
+            .value(name: "dyn_types_\(element.label)", type: element.type.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(element.type.pythonType.dynamicsStringAsTuple),")
+            }
+        }
     }
 }

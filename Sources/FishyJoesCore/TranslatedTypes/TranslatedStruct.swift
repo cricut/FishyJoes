@@ -6,8 +6,10 @@ struct TranslatedStruct: TranslatedType {
     let kotlinName: String
     var containedNamedTypes: [TranslatedType] { [self] }
     let kotlinPackage: String?
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let storedVariables: [Field]
     let computedVariables: [Field]
     let methods: [Method]
@@ -16,6 +18,7 @@ struct TranslatedStruct: TranslatedType {
     let isInhabited: Bool
     let definingModule: Module
     let conformances: Set<BetterType>
+    let hashable: Bool
 
     init(context: FishyJoesContext, type: SourceryType) {
         guard let exportAnnotation = type.exportAnnotation else {
@@ -27,8 +30,9 @@ struct TranslatedStruct: TranslatedType {
         self.nodeName = exportAnnotation.name
         self.kotlinName = exportAnnotation.name
         self.kotlinPackage = context.module.kotlinPackage
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(exportAnnotation.name))
+        self.pythonType = .class(module: context.module.pythonPackageName, qualifiedName: exportAnnotation.pythonName ?? exportAnnotation.name)
         self.jniType = .object(context.kotlinTranslator.javaClassName(nodeName, in: context))
 
         self.storedVariables = type.storedVariables.compactMap { Field($0, inType: type, context: context) }
@@ -40,6 +44,7 @@ struct TranslatedStruct: TranslatedType {
         self.definingModule = context.module
 
         self.conformances = Set(type.implements.map(\.better))
+        self.hashable = type.hashable
     }
 
     func definitionFragments(in context: FishyJoesContext) -> [SourceFragment] {
@@ -348,7 +353,7 @@ struct TranslatedStruct: TranslatedType {
         return fragment
     }
 
-    func cSharpSetupDelegates(in context: FishyJoesContext) -> [String] {
+    func cSharpSetupTypeAliases(in context: FishyJoesContext) -> [String] {
         var lines: [String] = []
         let created = cSharpType.pInvokeCreatedName
         lines += created.returnMark
@@ -432,7 +437,7 @@ struct TranslatedStruct: TranslatedType {
         }
     }
 
-    func dartSetupDelegates(in context: FishyJoesContext) -> [String] {
+    func dartSetupTypeAliases(in context: FishyJoesContext) -> [String] {
         var lines: [String] = []
         lines.append("typedef _\(converterType.genericBaseName.mangledName)Constructor = \(dartType.ffiCreatedName) Function(")
         for storedVar in storedVariables {
@@ -499,29 +504,133 @@ struct TranslatedStruct: TranslatedType {
         return setupParams
     }
 
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        var setupParams = [ForeignSetupParameter<PythonType>]()
+
+        let (importLine, implLocalName) = PythonNamingConventions.importImplemenationModule(for: pythonType)
+
+        setupParams.append(
+            .value(
+                name: "constructor",
+                type: .callable(
+                    args: storedVariables.map {
+                        context.resolve(type: $0.type).pythonType.static.ffiConsumedType
+                    } + [.outCreatedHostRef],
+                    return: .createdHostRef
+                )
+            ) { fragment in
+                context.addHeader(to: fragment, importLine)
+                fragment.output("\(implLocalName).ffi_constructor,")
+            }
+        )
+
+        for storedVar in storedVariables {
+            let staticType = context.resolve(type: storedVar.type).pythonType.static
+            let pyName = PythonClass.deforbidify(snakify(storedVar.name), localVar: false)
+            setupParams.append(
+                .value(
+                    name: "get_\(pyName)",
+                    type: .callable(args: [.unownedHostRef, .outCreatedHostRef], return: staticType.ffiCreatedType)
+                ) { fragment in
+                    fragment.output("\(implLocalName).ffi_get_\(pyName),")
+                }
+            )
+            if storedVar.isMutable {
+                setupParams.append(
+                    .value(
+                        name: "set_\(storedVar.name)",
+                        type: .callable(args: [.unownedHostRef, staticType.ffiConsumedType, .outCreatedHostRef], return: .none)
+                    ) { fragment in
+                        fragment.output("\(implLocalName).ffi_set_\(pyName),")
+                    }
+                )
+            }
+        }
+
+        return setupParams
+    }
+
     func iotaDefinitionFragment(in context: FishyJoesContext) -> SourceFragment {
         let fragment = context.swiftFragment(
             "IotaInterface/\(sourceType.name)+iota-type.swift",
             additionalImports: ["FishyJoesIotaRuntime"]
         )
 
+        var setupMethods = [
+            (
+                name: "constructor",
+                args: storedVariables.map { storedVar in
+                    let resolved = context.resolve(type: storedVar.type)
+                    return (
+                        name: storedVar.name,
+                        swiftType: "\(resolved.converterType.name).CType",
+                        cType: resolved.iotaCTypes.consumed
+                    )
+                } + [
+                    (name: "outExn", swiftType: "OutHostException", cType: "created_host_ref *")
+                ],
+                swiftReturnType: "HostObject",
+                cReturnType: "created_host_ref"
+            )
+        ]
+        for storedVar in storedVariables {
+            let resolved = context.resolve(type: storedVar.type)
+            // let getterTypedefName = "\(mangledName)_GetFn_\(upperCaseFirst(storedVar.name))"
+            // let setterTypedefName = "\(mangledName)_SetFn_\(upperCaseFirst(storedVar.name))"
+            setupMethods.append(
+                (
+                    name: "\(storedVar.name)Getter",
+                    args: [
+                        (name: "obj", swiftType: "HostObject", cType: "unowned_host_ref"),
+                        (name: "outExn", swiftType: "OutHostException", cType: "created_host_ref *"),
+                    ],
+                    swiftReturnType: "\(resolved.converterType.name).CType",
+                    cReturnType: resolved.iotaCTypes.created
+                )
+            )
+            if storedVar.isMutable {
+                setupMethods.append(
+                    (
+                        name: "\(storedVar.name)Setter",
+                        args: [
+                            (name: "obj", swiftType: "HostObject", cType: "unowned_host_ref"),
+                            (name: "newValue", swiftType: "\(resolved.converterType.name).CType", cType: resolved.iotaCTypes.consumed),
+                            (name: "outExn", swiftType: "OutHostException", cType: "created_host_ref *"),
+                        ],
+                        swiftReturnType: "Void",
+                        cReturnType: "void"
+                    )
+                )
+            }
+        }
+
+        var cInterfaceArgs: [(name: String, type: String)] = []
+        var typedefs: [String] = []
+        for method in setupMethods {
+            let typedefName = "\(sourceType.name)_\(method.name)Fn".mangled
+            let params = method.args.map { "\($0.cType) \($0.name)" }
+            typedefs.append("typedef \(method.cReturnType) (*\(typedefName))(\(params.joined(separator: ", ")));")
+            cInterfaceArgs.append((name: method.name, type: typedefName))
+        }
+        context.iotaTranslator.declareCInterface(
+            preludeLines: typedefs,
+            name: iotaSetupName,
+            args: [("envRef", "fishyjoes_env")] + cInterfaceArgs + [("outExn", "created_host_ref *")],
+            returnType: "void"
+        )
+
         fragment.output("@_cdecl(\"\(iotaSetupName)\")")
         fragment.outputBlock("public func \(iotaSetupName)(", newLineTerminated: false) {
             fragment.output("envRef: EnvRef,")
-            fragment.output("constructorMethod: @escaping \(converterType.name)._ConstructorMethod,")
-            for storedVar in storedVariables {
-                let resolved = context.resolve(type: storedVar.type)
-                fragment.output("_ \(storedVar.name)Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> \(resolved.converterType.name).CType,")
-                if storedVar.isMutable {
-                    fragment.output("_ \(storedVar.name)Setter: @escaping @convention(c) (foreignObject, \(resolved.converterType.name).CType, _ exn: foreignOutExn) -> Void,")
-                }
+            for method in setupMethods {
+                fragment.output("\(method.name): @escaping \(sourceType.name)._\(upperCaseFirst(method.name))Fn,")
             }
-            fragment.output("_ exn: foreignOutExn")
+            fragment.output("_ exn: OutHostException")
         }
         fragment.outputBlock(" {") {
             fragment.output("let env = Env(envRef)")
-            fragment.output("if \(converterType.name)._constructorMethod.isInitialized(env) { return }")
-            fragment.output("\(converterType.name)._constructorMethod[env] = constructorMethod")
+            fragment.output("if \(converterType.name)._constructor.isInitialized(env) { return }")
+            fragment.output("\(converterType.name)._constructor[env] = constructor")
             for storedVar in storedVariables {
                 fragment.output("\(converterType.name)._\(storedVar.name)Getter[env] = \(storedVar.name)Getter")
                 if storedVar.isMutable {
@@ -532,24 +641,15 @@ struct TranslatedStruct: TranslatedType {
         fragment.blankLine()
 
         fragment.outputBlock("extension \(converterType.name): FishyJoesIotaRuntime.IotaMutator {") {
-            for storedVar in storedVariables {
-                let resolved = context.resolve(type: storedVar.type)
-                fragment.output("fileprivate static let _\(storedVar.name)Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> \(resolved.converterType.name).CType>()")
-                if storedVar.isMutable {
-                    fragment.output("fileprivate static let _\(storedVar.name)Setter = Env.CallbackMap<@convention(c) (foreignObject, \(resolved.converterType.name).CType, _ exn: foreignOutExn) -> Void>()")
+            for method in setupMethods {
+                fragment.outputBlock("public typealias _\(upperCaseFirst(method.name))Fn = @convention(c) (", closeWith: ") -> \(method.swiftReturnType)") {
+                    fragment.outputMap(method.args, separator: ",") { $0.swiftType }
                 }
+                fragment.output("fileprivate static let _\(method.name) = Env.CallbackMap<_\(upperCaseFirst(method.name))Fn>()")
             }
-            fragment.outputBlock("public typealias _ConstructorMethod = @convention(c) (", closeWith: ") -> foreignObject") {
-                for storedVar in storedVariables {
-                    let resolved = context.resolve(type: storedVar.type)
-                    fragment.output("\(resolved.converterType.name).CType,")
-                }
-                fragment.output("_ exn: foreignOutExn")
-            }
-            fragment.output("fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()")
             fragment.blankLine()
 
-            fragment.outputBlock("public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {") {
+            fragment.outputBlock("public static func peekIota(_ value: HostObject, env: Env) throws -> Self {") {
                 fragment.outputBlock("Self(") {
                     for (index, storedVar) in storedVariables.enumerated() {
                         let resolved = context.resolve(type: storedVar.type)
@@ -563,9 +663,9 @@ struct TranslatedStruct: TranslatedType {
             }
             fragment.blankLine()
 
-            fragment.outputBlock("public static func toIota(_ value: Self, env: Env) throws -> foreignObject {") {
+            fragment.outputBlock("public static func toIota(_ value: Self, env: Env) throws -> HostObject {") {
                 fragment.outputBlock("try env.check { exn in", closeWith: "}") {
-                    fragment.outputBlock("_constructorMethod[env](") {
+                    fragment.outputBlock("_constructor[env](") {
                         for storedVar in storedVariables {
                             let resolved = context.resolve(type: storedVar.type)
                             fragment.output("try \(resolved.converterType.name).toIota(value.\(storedVar.name), env: env),")
@@ -576,7 +676,7 @@ struct TranslatedStruct: TranslatedType {
             }
             fragment.blankLine()
 
-            fragment.outputBlock("public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {") {
+            fragment.outputBlock("public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {") {
                 for storedVar in storedVariables {
                     let resolved = context.resolve(type: storedVar.type)
                     if storedVar.isMutable {
@@ -592,6 +692,7 @@ struct TranslatedStruct: TranslatedType {
 
         registerDartClass(context: context)
         registerCSharpClass(context: context)
+        registerPythonClass(context: context)
 
         return fragment
     }
@@ -627,7 +728,7 @@ struct TranslatedStruct: TranslatedType {
                 constructor: .`public`(fields: storedFields),
                 fields: productFields,
                 methods: productMethods,
-                conformances: Set(exportedConformances(in: context).map { $0.cSharpType})
+                conformances: Set(exportedConformances(in: context).map { $0.cSharpType })
             )
         )
     }
@@ -658,8 +759,91 @@ struct TranslatedStruct: TranslatedType {
                 ),
                 fields: fields,
                 methods: methods,
-                conformances: Set(exportedConformances(in: context).map { $0.dartType})
+                conformances: Set(exportedConformances(in: context).map { $0.dartType })
             )
+        )
+    }
+
+    func registerPythonClass(context: FishyJoesContext) {
+        var fieldsAndMethods = computedVariables.compactMap {
+            context.python(field: $0, of: self, useNativeName: false)
+        } + methods.compactMap {
+            context.python(method: $0, of: self)
+        }
+
+        let storedVarNames = storedVariables.map { storedVar in
+            PythonClass.deforbidify(snakify(storedVar.name), localVar: false)
+        }
+
+        fieldsAndMethods.append(
+            .method(
+                PythonClass.Method(
+                    documentation: [],
+                    isStatic: false,
+                    isOverride: false,
+                    name: "__eq__",
+                    mangledName: "__eq__",
+                    parameters: [.init(labelComment: nil, name: "other", type: .object, defaultValue: nil)],
+                    returnType: .bool,
+                    deprecation: nil,
+                    implementationKind: .explicitBody(
+                        lines: [
+                            "if self is other: return True",
+                            "return isinstance(other, \(pythonType.static.baseName)) and \\",
+                        ] + storedVarNames.map {
+                            "    self.\($0) == other.\($0) and \\"
+                        } + [
+                            // TODO: bookeeping to avoid inserting the last "and"
+                            "    True",
+                        ]
+                    )
+                )
+            )
+        )
+
+        if hashable {
+            var hashTuple = storedVarNames.map { "self.\($0)" }.joined(separator: ", ")
+            if storedVarNames.count == 1 {
+                hashTuple.append(",")
+            }
+            fieldsAndMethods.append(
+                .method(
+                    PythonClass.Method(
+                        documentation: [],
+                        isStatic: false,
+                        isOverride: false,
+                        name: "__hash__",
+                        mangledName: "__hash__",
+                        parameters: [],
+                        returnType: .int,
+                        deprecation: nil,
+                        implementationKind: .explicitBody(lines: ["return hash((\(hashTuple)))"])
+                    )
+                )
+            )
+        }
+
+        let (fields, methods) = PythonClass.separate(fieldsAndMethods: fieldsAndMethods)
+
+        context.add(
+            pythonClass: PythonProductClass(
+                module: context.module,
+                documentation: documentation,
+                namespaces: pythonType.static.namespaces,
+                qualifiedName: pythonType.static.name(),
+                mangledName: sourceType.name.mangled,
+                constructor: .`public`(
+                    fields: storedVariables.compactMap {
+                        switch context.python(field: $0, of: self, useNativeName: true) {
+                        case .method: fatalErr("Can't export a stored variable `\(self.sourceType.name).\($0.name)` as a method")
+                        case .variable(let field): return field
+                        case nil: return nil
+                        }
+                    }
+                ),
+                fields: fields,
+                methods: methods
+            ).conforming(to: exportedConformances(in: context), context: context)
         )
     }
 }

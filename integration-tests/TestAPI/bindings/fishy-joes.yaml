@@ -16,3 +16,6 @@ CIPostBuildHook: |
   echo "POST BUILD hook"
 
 CIEnableSPMCache: true
+
+packageRegistries:
+  pythonIndexName: "some-hypothetical-index"

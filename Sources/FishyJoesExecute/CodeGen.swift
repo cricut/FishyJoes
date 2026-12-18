@@ -26,6 +26,9 @@ public class CodeGen: ParsableCommand {
     @Flag(name: .long, inversion: .prefixedNo, help: "Generate a Dart package")
     var dart = false
 
+    @Flag(name: .long, inversion: .prefixedNo, help: "Generate a Python package")
+    var python = false
+
     @Flag(name: [.long, .customLong("wasmopt")], inversion: .prefixedNo, help: "Additional wasm optimizations (takes some time)")
     var wasmOpt = true
 
@@ -70,6 +73,7 @@ public class CodeGen: ParsableCommand {
         case kotlinFast
         case cSharp
         case dart
+        case python
         case wasmOpt
         case version
         case buildStep
@@ -79,6 +83,7 @@ public class CodeGen: ParsableCommand {
         case disableParallelism
     }
 
+    var dependencyConfigs: [String: ProjectConfig]!
     var config: ProjectConfig!
     var packageInfo: SwiftPackage!
 
@@ -122,8 +127,13 @@ public class CodeGen: ParsableCommand {
 
     lazy var fishyJoesDependency: SwiftPackage.Dependency = {
         guard let fishyJoesDependency = packageInfo.dependencyMap["FishyJoes"] else {
-            Log.error("Couldn't locate FishyJoes dependency in Package.swift")
-            fatalError()
+            fatalError(
+                """
+                    Couldn't locate a FishyJoes dependency in Package.swift.
+                    The bindings package must declare FishyJoes as a package dependency
+                    (named exactly \"FishyJoes\") for fishy-joes to resolve.
+                    """
+            )
         }
         printAndFlush("Found FishyJoes at: \(fishyJoesDependency.localPath)")
         return fishyJoesDependency
@@ -131,7 +141,18 @@ public class CodeGen: ParsableCommand {
 
     var platforms: [Platform] = []
 
+    // Whenever any code generation takes place, generate for every language and platform, not just the ones selected for build/test
+    lazy var generationPhases: [any Phases] = Platform.allCases.map(phases(for:))
+
     public required init() {}
+
+    /// Create a dummy instance of the CodeGen command to provide context for package-init's templating steps
+    static func forTemplating(withConfig config: ProjectConfig) throws -> CodeGen {
+        let result = try parse(["generate"])
+        result.config = config
+        try result.validate()
+        return result
+    }
 }
 
 extension CodeGen {
@@ -142,15 +163,28 @@ extension CodeGen {
             throw ValidationError("No Package.swift found in current directory. fishy-joes must be run in the root of the bindings package")
         }
 
-        config = try ProjectConfig.readFromFile(basePath: ".")
+        config = try config ?? ProjectConfig.readFromFile(basePath: ".")
 
         // Parse swift package information from the Package.swift file for the bindings module
         let packageJSON = try cmd("swift", "package", "dump-package").runData()
         do {
             packageInfo = try JSONDecoder().decode(SwiftPackage.self, from: packageJSON)
         } catch let error {
-            Log.error("Couldn't parse swift package: \(error)")
-            fatalError()
+            fatalError(
+                """
+                Couldn't parse the output of `swift package dump-package`: \(error)
+                Check Package.swift for manifest errors (run `swift package dump-package` directly to see them),
+                and that the toolchain's SwiftPM version matches what this package requires.
+                """
+            )
+        }
+
+        dependencyConfigs = [config.module: config]
+        for moduleName in config.requiredModules {
+            guard let dependencyPath = packageInfo.dependencyMap[moduleName]?.localPath else {
+                fatalError("Couldn't locate \(moduleName) in Package.swift, but it's required by fishyjoes.json")
+            }
+            dependencyConfigs[moduleName] = try ProjectConfig.readFromFile(basePath: dependencyPath)
         }
 
         if wasm {
@@ -171,6 +205,9 @@ extension CodeGen {
         if dart {
             platforms.append(.dart)
         }
+        if python {
+            platforms.append(.python)
+        }
 
         if !Set(buildStep).isDisjoint(with: [.build, .test, .pack]) && platforms.isEmpty {
             throw ValidationError("Must specify at least one platform when building, testing, or packing")
@@ -181,17 +218,14 @@ extension CodeGen {
         // Locate dependency bindings modules required by this bindings module
         var dependencyBindingsPaths: [String: String] = [config.module: "."]
         for moduleName in config.requiredModules {
-            guard let dependencyPath = packageInfo.dependencyMap[moduleName]?.localPath else {
+            guard let dependency = packageInfo.dependencyMap[moduleName] else {
                 fatalError("Couldn't locate \(moduleName) in Package.swift, but it's required by fishyjoes.json")
             }
-            let dependencySourcesPath = "\(dependencyPath)/bindings"
+            let dependencySourcesPath = "\(dependency.localPath)/bindings"
             dependencyBindingsPaths[moduleName] = dependencySourcesPath
         }
         // "bindings/swift-interfaces/generated/\(config.module)-bindings"
         let swiftBindingsRoot = buildConfig.packagePath
-
-        // Whenever any code generation takes place, generate for every language and platform
-        let generationPhases: [any Phases] = Platform.allCases.map(phases(for:))
 
         // MARK: - Generate Step
         if buildStep.contains(.generate) {
@@ -214,6 +248,7 @@ extension CodeGen {
 
             // Create / clean directories used by Sourcery to generate Swift and foreign language code files for the translated foreign languages
             let generatedSwiftTargets = ["WasmMainShim", "IotaInterface", "NodeInterface", "JavaInterface", "CommonInterface"]
+            let pythonImportPackageName = PythonNamingConventions.moduleImportName(swift: config.module)
             let sourceLocations = generatedSwiftTargets.map {
                 "\(swiftBindingsRoot)/Sources/\($0)"
             } + [
@@ -223,11 +258,15 @@ extension CodeGen {
                 "bindings/kotlin/generated/src/main/kotlin/com/cricut/\(config.module.lowercased())",
                 "bindings/c-sharp/generated/Cricut.\(config.module)",
                 "bindings/dart/generated/lib/src",
+                "bindings/python/generated/src/\(pythonImportPackageName)",
             ]
             try cmd("rm", "-rf", "bindings/swift-interfaces/generated").run()
+            try cmd("rm", "-rf", "bindings/ts/generated").run()
+            try cmd("rm", "-rf", "bindings/ts/tests/generated").run()
             try cmd("rm", "-rf", "bindings/kotlin/generated").run()
             try cmd("rm", "-rf", "bindings/c-sharp/generated").run()
             try cmd("rm", "-rf", "bindings/dart/generated").run()
+            try cmd("rm", "-rf", "bindings/python/generated").run()
             try cmd("mkdir", arguments: ["-p"] + sourceLocations).run()
             for target in generatedSwiftTargets {
                 try cmd("echo")
@@ -459,14 +498,20 @@ extension CodeGen {
                 extraDynamicLibraries: config.extraDynamicLibraries
             )
 
-            for (path, contents) in SourceFragment.combine(fragments: context.translateAll()) {
+            for (path, contents, createIntermediateDirectories) in SourceFragment.combine(fragments: context.translateAll()) {
                 guard let path = path else {
                     fatalError("generated source fragment with no output path. Contents: \(contents)")
                 }
-                let outputPath = "bindings/\(path)"
-                print("writing \(outputPath)")
+                let outputURL = URL(fileURLWithPath: "bindings/\(path)", isDirectory: false)
+                print("writing \(outputURL.path) \(createIntermediateDirectories)")
+                if createIntermediateDirectories {
+                    try FileManager.default.createDirectory(
+                        at: outputURL.deletingLastPathComponent(),
+                        withIntermediateDirectories: true
+                    )
+                }
                 try contents.write(
-                    to: URL(fileURLWithPath: outputPath),
+                    to: outputURL,
                     atomically: false,
                     encoding: .utf8
                 )
@@ -497,21 +542,29 @@ extension CodeGen {
         let allBuildPhases = platforms.map(phases(for:))
 
         if buildStep.contains(.build) {
+            markPhase("preBuildPhase")
             try allBuildPhases.forEach { try $0.preBuildPhase() }
+            markPhase("buildSwiftPhase")
             try allBuildPhases.forEach { try $0.buildSwiftPhase() }
+            markPhase("preInstallPhase")
             try allBuildPhases.forEach { try $0.preInstallPhase() }
+            markPhase("installPhase")
             try allBuildPhases.forEach { try $0.installPhase() }
+            markPhase("compileHostLanguagePhase")
             try allBuildPhases.forEach { try $0.compileHostLanguagePhase() }
         }
 
         // MARK: - Test Step
         if buildStep.contains(.test) {
+            markPhase("preTestPhase")
             try allBuildPhases.forEach { try $0.preTestPhase() }
+            markPhase("testPhase")
             try allBuildPhases.forEach { try $0.testPhase() }
         }
 
         // MARK: - Pack Step
         if buildStep.contains(.pack) {
+            markPhase("packPhase")
             try allBuildPhases.forEach { try $0.packPhase() }
         }
     }
@@ -537,6 +590,12 @@ extension CodeGen {
             return CSharpPhases(platform: platform, options: self)
         case .dart:
             return DartPhases(platform: platform, options: self)
+        case .python:
+            return PythonPhases(platform: platform, options: self)
         }
+    }
+
+    func markPhase(_ name: String) {
+        Log.info("Phase \(name)")
     }
 }

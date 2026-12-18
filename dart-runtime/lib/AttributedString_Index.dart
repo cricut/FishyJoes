@@ -12,7 +12,7 @@ class AttributedString_Index extends SwiftReference implements Comparable<dynami
   int get hashCode => GCRef.using(
     this,
     (_thisHandle) =>
-        check((exn) => f__iota_get_Foundation_AttributedString_Index_hash(Loader.shared.env, _thisHandle.ptr, exn)),
+        check((exn) => f__iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash(Loader.shared.env, _thisHandle.ptr, exn)),
   );
   @override
   bool operator ==(
@@ -23,7 +23,7 @@ class AttributedString_Index extends SwiftReference implements Comparable<dynami
       other as AttributedString_Index,
       (otherHandle) => check(
         (exn) =>
-            f__iota_Foundation_AttributedString_Index_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
+            f__iota_FishyJoesCommonRuntime_AttributedString_Index_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
       ),
     ),
   );
@@ -35,7 +35,7 @@ class AttributedString_Index extends SwiftReference implements Comparable<dynami
       (thisHandle) => GCRef.using(
         other,
         (otherHandle) => check(
-          (exn) => f__iota_Foundation_AttributedString_Index_compare(
+          (exn) => f__iota_FishyJoesCommonRuntime_AttributedString_Index_compare(
             Loader.shared.env,
             thisHandle.ptr,
             otherHandle.ptr,
@@ -47,9 +47,9 @@ class AttributedString_Index extends SwiftReference implements Comparable<dynami
   }
 
   static late bool Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Index_equals;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Index_equals;
   static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_Index_hash;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_Index_hash;
   static late int Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_Index_compare;
+  f__iota_FishyJoesCommonRuntime_AttributedString_Index_compare;
 }

@@ -1,0 +1,12 @@
+[project]
+name = "__PYTHON_DISTRIBUTION_NAME__-tests"
+version = "0.1.0"
+description = "Python tests for __MODULE_NAME__"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=9,<10",
+    "__PYTHON_DISTRIBUTION_NAME__",
+]
+
+[tool.uv.sources]
+__PYTHON_DISTRIBUTION_NAME__ = { path = "../generated", editable = true }

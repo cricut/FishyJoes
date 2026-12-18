@@ -5,8 +5,10 @@ struct ExternalTranslatedType: Codable {
     var kotlinPackage: String?
     var kotlinName: String
     var jniType: JNIType
+    var iotaCTypes: IotaCTypes
     var cSharpType: CSharpClass.CSType
     var dartType: DartClass.DartType
+    var pythonType: PythonType
     var isInhabited: Bool
     var definingModule: Module
 
@@ -17,8 +19,10 @@ struct ExternalTranslatedType: Codable {
         kotlinPackage: String?,
         kotlinName: String,
         jniType: JNIType,
+        iotaCTypes: IotaCTypes,
         cSharpType: CSharpClass.CSType,
         dartType: DartClass.DartType,
+        pythonType: PythonType,
         isInhabited: Bool,
         definingModule: Module
     ) {
@@ -28,8 +32,10 @@ struct ExternalTranslatedType: Codable {
         self.kotlinPackage = kotlinPackage
         self.kotlinName = kotlinName
         self.jniType = jniType
+        self.iotaCTypes = iotaCTypes
         self.cSharpType = cSharpType
         self.dartType = dartType
+        self.pythonType = pythonType
         self.isInhabited = isInhabited
         self.definingModule = definingModule
     }
@@ -51,8 +57,10 @@ extension TranslatedType {
             kotlinPackage: kotlinPackage,
             kotlinName: kotlinName,
             jniType: jniType,
+            iotaCTypes: iotaCTypes,
             cSharpType: cSharpType,
             dartType: dartType,
+            pythonType: pythonType,
             isInhabited: isInhabited,
             definingModule: definingModule
         )

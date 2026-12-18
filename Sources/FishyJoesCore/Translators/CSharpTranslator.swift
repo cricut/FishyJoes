@@ -21,9 +21,9 @@ final class CSharpTranslator: Translator {
                 for type in generatedTypes {
                     let resolved = context.resolve(type: type)
                     let setupParams = resolved.cSharpSetupParameters(in: context)
-                    let setupDelegates = resolved.cSharpSetupDelegates(in: context)
+                    let setupTypeAliases = resolved.cSharpSetupTypeAliases(in: context)
 
-                    setupDelegates.forEach { fragment.output($0) }
+                    setupTypeAliases.forEach { fragment.output($0) }
 
                     if resolved.definingModule == context.module {
                         precondition(!setupParams.contains(where: \.isTypeParameter), "unexpected type parameter in \(type.name)")
@@ -115,7 +115,7 @@ final class CSharpTranslator: Translator {
                 documentation: method.documentation,
                 isStatic: method.isStatic,
                 isOverride: method.exportAnnotation.isOverride,
-                name: upperCaseFirst(exportAnnotation.name),
+                name: upperCaseFirst(exportAnnotation.cSharpName ?? exportAnnotation.name),
                 mangledName: "\(type.mangledName)_\(exportAnnotation.name.mangled)",
                 parameters: parameters,
                 returnType: method.isAsync ? .task(returnType) : returnType,
@@ -143,7 +143,7 @@ final class CSharpTranslator: Translator {
                 return []
             }
             asMethod = exportAnnotation.kind == .asMethod || (field.isComputed && !isOverride)
-            csName = upperCaseFirst(exportAnnotation.cSharpName)
+            csName = upperCaseFirst(exportAnnotation.cSharpName ?? exportAnnotation.name)
             mangledName = exportAnnotation.name.mangled
         }
         let resolved = context.resolve(type: field.type)
@@ -245,63 +245,14 @@ final class CSharpTranslator: Translator {
         ]
     }
 
-    // Very hacky. But values are an entirely separate language to what we process
     func cSharp(value: String) -> String? {
-        if let int = Int(value) {
-            return "\(int)"
-        }
-        if let double = Double(value) {
-            return "\(double)"
-        }
-        switch value {
-        case "Double.ulpOfOne.squareRoot()":
-            return "1.4901161193847656E-8"
-        case "Int8.min":
-            return String(Int8.min)
-        case "Int8.max":
-            return String(Int8.max)
-        case "Int16.min":
-            return String(Int16.min)
-        case "Int16.max":
-            return String(Int16.max)
-        case "Int32.min":
-            return String(Int32.min)
-        case "Int32.max":
-            return String(Int32.max)
-        case "Int64.min":
-            return String(Int64.min)
-        case "Int64.max":
-            return String(Int64.max)
-        case "Int.min":
-            return String(Int.min)
-        case "Int.max":
-            return String(Int.max)
-        case "UInt8.min":
-            return String(UInt8.min)
-        case "UInt8.max":
-            return String(UInt8.max)
-        case "UInt16.min":
-            return String(UInt16.min)
-        case "UInt16.max":
-            return String(UInt16.max)
-        case "UInt32.min":
-            return String(UInt32.min)
-        case "UInt32.max":
-            return String(UInt32.max)
-        case "UInt64.min":
-            return String(UInt64.min)
-        case "UInt64.max":
-            return String(UInt64.max)
-        case "UInt.min":
-            return String(UInt.min)
-        case "UInt.max":
-            return String(UInt.max)
-        case "true", "false":
-            return value
-        case "nil":
+        switch SwiftDefaultExpression.parse(value) {
+        case .nilLiteral:
             return "null"
-        default:
-            return nil
+        case let .boolLiteral(value):
+            return value ? "true" : "false"
+        case let expression:
+            return expression.intLiteral ?? expression.floatLiteral
         }
     }
 }

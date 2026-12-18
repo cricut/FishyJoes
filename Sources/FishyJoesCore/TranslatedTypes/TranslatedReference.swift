@@ -7,8 +7,10 @@ struct TranslatedReference: TranslatedType {
     let kotlinName: String
     var containedNamedTypes: [TranslatedType] { [self] }
     let kotlinPackage: String?
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let methods: [Method]
     let computedVariables: [Field]
     let documentation: [String]
@@ -31,8 +33,9 @@ struct TranslatedReference: TranslatedType {
         self.definingTSNamespace = context.module.name
         self.kotlinName = typeName
         self.kotlinPackage = context.module.kotlinPackage
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(exportAnnotation.name))
+        self.pythonType = .class(module: context.module.pythonPackageName, qualifiedName: exportAnnotation.pythonName ?? exportAnnotation.name)
         self.methods = Method.methods(type: type, context: context)
         self.computedVariables = Field.fields(type: type, context: context)
         self.documentation = type.documentation
@@ -347,11 +350,20 @@ struct TranslatedReference: TranslatedType {
             additionalImports: ["FishyJoesIotaRuntime"]
         )
 
+        context.iotaTranslator.declareCInterface(
+            name: iotaSetupName,
+            args: [
+                (name: "envRef", type: "fishyjoes_env"),
+                (name: "constructor", type: "FishyJoes_ReferenceConstructorFn"),
+                (name: "outExn", type: "created_host_ref *"),
+            ],
+            returnType: "void"
+        )
         fragment.output("@_cdecl(\"\(iotaSetupName)\")")
         fragment.outputBlock("public func \(iotaSetupName)(", newLineTerminated: false) {
             fragment.output("envRef: EnvRef,")
-            fragment.output("constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,")
-            fragment.output("_ exn: foreignOutExn")
+            fragment.output("constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,")
+            fragment.output("_ exn: OutHostException")
         }
         fragment.outputBlock(" {") {
             fragment.output("let env = Env(envRef)")
@@ -361,15 +373,15 @@ struct TranslatedReference: TranslatedType {
         fragment.blankLine()
 
         fragment.outputBlock("extension \(converterType.name): FishyJoesIotaRuntime.IotaReferenceMutator {") {
-            fragment.output("fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()")
+            fragment.output("fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()")
             fragment.blankLine()
 
-            fragment.outputBlock("public static func peekIota(_ value: foreignObject, env: Env) throws -> \(sourceType.name) {") {
+            fragment.outputBlock("public static func peekIota(_ value: HostObject, env: Env) throws -> \(sourceType.name) {") {
                 fragment.output("try Box<\(sourceType.name)>.peekIota(value, env: env).value")
             }
             fragment.blankLine()
 
-            fragment.outputBlock("public static func toIota(_ value: \(sourceType.name), env: Env) throws -> foreignObject {") {
+            fragment.outputBlock("public static func toIota(_ value: \(sourceType.name), env: Env) throws -> HostObject {") {
                 if !isInhabited {
                     fragment.output("// Uninhabited type")
                 } else {
@@ -385,8 +397,19 @@ struct TranslatedReference: TranslatedType {
         }
 
         if equatable {
-            fragment.output("@_cdecl(\"__iota_\(sourceType.name.mangled)_equals\")")
-            fragment.outputBlock("public func \(sourceType.name.mangled)_iotaEquals(envRef: EnvRef, lhs: foreignObject, rhs: foreignObject, exn: foreignOutExn) -> Bool.CType {") {
+            let equalsName = "__iota_\(sourceType.name.mangled)_equals"
+            context.iotaTranslator.declareCInterface(
+                name: equalsName,
+                args: [
+                    (name: "envRef", type: "fishyjoes_env"),
+                    (name: "lhs", type: "unowned_host_ref"),
+                    (name: "rhs", type: "unowned_host_ref"),
+                    (name: "outExn", type: "created_host_ref *"),
+                ],
+                returnType: "uint8_t"
+            )
+            fragment.output("@_cdecl(\"\(equalsName)\")")
+            fragment.outputBlock("public func \(sourceType.name.mangled)_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {") {
                 fragment.output("let env = Env(envRef)")
                 fragment.outputBlock("return env.catching(to: exn) {") {
                     fragment.outputBlock("try Bool.toIota(") {
@@ -397,8 +420,18 @@ struct TranslatedReference: TranslatedType {
             }
         }
         if hashable {
-            fragment.output("@_cdecl(\"__iota_get_\(sourceType.name.mangled)_hash\")")
-            fragment.outputBlock("public func \(sourceType.name.mangled)_iotaHash(envRef: EnvRef, this: foreignObject, exn: foreignOutExn) -> Int32.CType {") {
+            let hashName = "__iota_get_\(sourceType.name.mangled)_hash"
+            context.iotaTranslator.declareCInterface(
+                name: hashName,
+                args: [
+                    (name: "envRef", type: "fishyjoes_env"),
+                    (name: "this", type: "unowned_host_ref"),
+                    (name: "outExn", type: "created_host_ref *"),
+                ],
+                returnType: "int32_t"
+            )
+            fragment.output("@_cdecl(\"\(hashName)\")")
+            fragment.outputBlock("public func \(sourceType.name.mangled)_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {") {
                 fragment.output("let env = Env(envRef)")
                 fragment.outputBlock("return env.catching(to: exn) {") {
                     fragment.outputBlock("try Int32.toIota(") {
@@ -411,6 +444,7 @@ struct TranslatedReference: TranslatedType {
 
         registerDartClass(in: context)
         registerCSharpClass(in: context)
+        registerPythonClass(in: context)
 
         return fragment
     }
@@ -517,10 +551,11 @@ struct TranslatedReference: TranslatedType {
                         returnType: .primitive("bool", ffiName: "Bool"),
                         deprecation: nil,
                         body: [
-                            "other is \(dartType.name()) &&",
-                            "GCRef.using(this, (thisHandle) =>",
-                            "    GCRef.using(other, (otherHandle) =>",
-                            "        check((exn) => f__iota_\(sourceType.name.mangled)_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn))))",
+                            "identical(other, this) ||",
+                            "(other is \(dartType.name()) &&",
+                            "    GCRef.using(this, (thisHandle) =>",
+                            "        GCRef.using(other, (otherHandle) =>",
+                            "            check((exn) => f__iota_\(sourceType.name.mangled)_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn)))))",
                         ],
                         isDefaultImplementation: false
                     )
@@ -599,6 +634,109 @@ struct TranslatedReference: TranslatedType {
                 )
             ) { fragment in
                 fragment.output("ffi.Pointer.fromFunction(\(dartType.name()).ffi_new),")
+            },
+        ]
+    }
+
+    func registerPythonClass(in context: FishyJoesContext) {
+        var fieldsAndMethods =
+        computedVariables.compactMap {
+            context.python(field: $0, of: self, useNativeName: false)
+        } +
+        methods.compactMap {
+            context.python(method: $0, of: self)
+        }
+
+        if equatable {
+            fieldsAndMethods.append(
+                .method(
+                    PythonClass.Method(
+                        documentation: [],
+                        isStatic: false,
+                        isOverride: false,
+                        name: "__eq__",
+                        mangledName: "",
+                        parameters: [
+                            .init(name: "other", type: .object),
+                        ],
+                        returnType: .bool,
+                        deprecation: nil,
+                        implementationKind: .explicitBody(
+                            lines: [
+                                "if self is other: return True",
+                                "if not isinstance(other, \(pythonType.dynamicsString)): return False",
+                                "with fishyjoes_runtime.local_handles(self, other) as (self_handle, other_handle):",
+                                "    return _impl.iota_\(sourceType.name.mangled)_equals(",
+                                "        fishyjoes_runtime.Runtime.shared.env_ref, self_handle, other_handle",
+                                "    )",
+                            ]
+                        )
+                    )
+                )
+            )
+            fieldsAndMethods.append(
+                .method(
+                    PythonClass.Method(
+                        documentation: [],
+                        isStatic: true,
+                        isOverride: false,
+                        name: "_equals",
+                        mangledName: "\(sourceType.name.mangled)_equals",
+                        parameters: [
+                            .init(name: "lhs", type: pythonType),
+                            .init(name: "rhs", type: .optional(pythonType)),
+                        ],
+                        returnType: .bool,
+                        deprecation: nil,
+                        implementationKind: .implementationInSwift(isDefault: false)
+                    )
+                )
+            )
+        }
+        if hashable {
+            fieldsAndMethods.append(
+                .method(
+                    PythonClass.Method(
+                        documentation: [],
+                        isStatic: false,
+                        isOverride: false,
+                        name: "__hash__",
+                        mangledName: "get_\(sourceType.name.mangled)_hash",
+                        parameters: [],
+                        returnType: .int,
+                        deprecation: nil,
+                        implementationKind: .implementationInSwift(isDefault: false)
+                    )
+                )
+            )
+        }
+
+        let (fields, methods) = PythonClass.separate(fieldsAndMethods: fieldsAndMethods)
+        let pythonProduct = PythonProductClass(
+            module: context.module,
+            documentation: documentation,
+            namespaces: pythonType.static.namespaces,
+            qualifiedName: pythonType.static.name(),
+            mangledName: sourceType.name.mangled,
+            constructor: .reference,
+            fields: fields,
+            methods: methods
+        ).conforming(to: exportedConformances(in: context), context: context)
+        context.add(pythonClass: pythonProduct)
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        let (importLine, implLocalName) = PythonNamingConventions.importImplemenationModule(for: pythonType)
+        return [
+            .value(
+                name: "constructorMethod",
+                type: .callable(
+                    args: [.consumedSwiftRef, .outCreatedHostRef],
+                    return: .createdHostRef
+                )
+            ) { fragment in
+                context.addHeader(to: fragment, importLine)
+                fragment.output("\(implLocalName).ffi_new,")
             },
         ]
     }

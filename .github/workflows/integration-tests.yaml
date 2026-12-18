@@ -21,6 +21,7 @@ env:
   DOTNET_VERSION: '8.0.x'
   GITHUB_USER: ${{ github.actor }}
   GITHUB_TOKEN: ${{ github.token }}
+  FISHYJOES: '1'
 
 jobs:
   integration-tests-mac:
@@ -52,6 +53,9 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
       - name: Install generation tools
         shell: zsh {0}
         run: |
@@ -66,11 +70,11 @@ jobs:
 
           cd integration-tests/TestAPI
 
-          FISHYJOES=1 swift run -- fishy-joes generate
+          swift run -- fishy-joes generate
 
-          if [ ! -z "$(cd integration-tests/TestAPI; git status --porcelain .)" ]; then
+          if [ -n "$(git status --porcelain .)" ]; then
             echo '::error:: generation modified sources'
-            echo '::error::   run `FISHYJOES=1 swift run fishy-joes generate` from integration-tests/TestAPI and re-commit'
+            echo '::error::   run `swift run -- fishy-joes generate` from integration-tests/TestAPI and re-commit'
             git diff
             git status
             exit 1
@@ -89,7 +93,7 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --nodejs build test
+          swift run -- fishy-joes --nodejs build test
 
       - name: Build FishyJoesIotaRuntime
         shell: zsh {0}
@@ -104,7 +108,7 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --c-sharp build test
+          swift run -- fishy-joes --c-sharp build test
 
       - name: Test Dart from dart via fishy-joes
         shell: zsh {0}
@@ -112,7 +116,15 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --dart build test
+          swift run -- fishy-joes --dart build test
+
+      - name: Test Python from python via fishy-joes
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          cd integration-tests/TestAPI
+          swift run -- fishy-joes --python build test
 
       - name: Build FishyJoesJavaRuntime
         shell: zsh {0}
@@ -131,7 +143,7 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --kotlin-fast build test
+          swift run -- fishy-joes --kotlin-fast build test
 
   integration-tests-ubuntu-and-android:
     name: "Ubuntu/Android: Integration tests"
@@ -166,6 +178,9 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
       - name: Configure build environment
         run: |
           set -euxo pipefail
@@ -173,7 +188,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zsh libcurl4-openssl-dev pkg-config python3-lldb-13
 
-          swift run fishy-joes install-system-dependencies for-wasm for-android
+          swift run fishy-joes install-system-dependencies for-wasm
 
       - name: Build FishyJoesNodeRuntime
         shell: zsh {0}
@@ -188,7 +203,15 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --nodejs --wasm build test
+          swift run -- fishy-joes --nodejs --wasm build test
+
+      - name: Copy swift runtime
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          mkdir -p python-runtime/src/fishyjoes_runtime/native/
+          FISHYJOES_UBUNTU_DEST=python-runtime/src/fishyjoes_runtime/native/ ./scripts/copy-linux-swift-stdlib.sh
 
       - name: Check wasm links only FoundationEssentials
         shell: zsh {0}
@@ -210,7 +233,9 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --c-sharp build test
+          swift run -- fishy-joes --c-sharp build test
+
+          dotnet nuget locals all --clear
 
       - name: Test Dart from dart via fishy-joes
         shell: zsh {0}
@@ -218,7 +243,22 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --dart build test
+          swift run -- fishy-joes --dart build test
+
+      - name: Test Python from python via fishy-joes
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          cd integration-tests/TestAPI
+          swift run -- fishy-joes --python build test
+
+      - name: Install Android build dependencies
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          swift run fishy-joes install-system-dependencies for-android
 
       - name: Build FishyJoesJavaRuntime
         shell: zsh {0}
@@ -245,7 +285,7 @@ jobs:
           set -euxo pipefail
 
           cd integration-tests/TestAPI
-          FISHYJOES=1 swift run -- fishy-joes --kotlin build test
+          swift run -- fishy-joes --kotlin build test
 
           # Publish test-api for the android tests to use later
           (cd bindings/kotlin/generated && ./gradlew publishToMavenLocal)
@@ -314,6 +354,9 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
       - name: Pre-resolve Required SwiftPM Packages
         continue-on-error: true
         shell: pwsh
@@ -355,6 +398,15 @@ jobs:
           cd integration-tests/TestAPI
           "$SWIFT" run -- fishy-joes --nodejs build test
 
+      - name: Copy swift runtime
+        shell: bash
+        run: |
+          set -euxo pipefail
+
+          mkdir -p python-runtime/src/fishyjoes_runtime/native/
+          SWIFT_RUNTIME_DIR="$(realpath "$SDKROOT/../../../.." | sed s#Platforms#Runtimes#g)"
+          cp -R "$SWIFT_RUNTIME_DIR/usr/bin/"*.dll python-runtime/src/fishyjoes_runtime/native/
+
       - name: Build FishyJoesIotaRuntime
         shell: bash
         run: |
@@ -382,6 +434,15 @@ jobs:
           PATH="$PWD/bindings/dart/generated/windows/native:$PATH"
 
           "$SWIFT" run -- fishy-joes --dart build test
+
+      - name: Test Python from python via fishy-joes
+        shell: bash
+        run: |
+          set -euxo pipefail
+
+          cd integration-tests/TestAPI
+          exit 1 # TODO: fix infinite hang
+          "$SWIFT" run -- fishy-joes --python build test
 
       - name: Build FishyJoesJavaRuntime
         shell: bash

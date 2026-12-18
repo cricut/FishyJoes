@@ -9,8 +9,10 @@ struct TranslatedRange: TranslatedType {
     let kotlinPackage: String?
     let kotlinName: String
     let jniType: JNIType
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingTSNamespace: String?
     let definingModule = Module.runtime
 
@@ -25,6 +27,7 @@ struct TranslatedRange: TranslatedType {
         self.jniType = .object("com/cricut/fishyjoes/runtime/Swift\(name)")
         self.cSharpType = .named(package: "Cricut.FishyJoesRuntime", name: "Swift\(name)<\(bound.cSharpType.name)>")
         self.dartType = .named(package: "FishyJoesRuntime", name: "Swift\(name)", genericArgs: [bound.dartType])
+        self.pythonType = .class(module: "fishyjoes_runtime", qualifiedName: "Swift\(name)", genericArgs: [bound.pythonType.static])
         self.definingTSNamespace = "Runtime"
     }
 
@@ -50,6 +53,17 @@ struct TranslatedRange: TranslatedType {
             .type(typeValue: bound.dartType),
             .value(name: "typeName", type: .string) { fragment in
                 fragment.output("\"\(converterType.name)\",")
+            },
+        ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+            .value(name: "bound_dyn_types", type: bound.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(bound.pythonType.dynamicsStringAsTuple),")
             },
         ]
     }

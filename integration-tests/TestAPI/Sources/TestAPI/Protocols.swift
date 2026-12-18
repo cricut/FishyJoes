@@ -69,6 +69,21 @@ public struct AProtocolImplementation: AProtocol {
     }
 }
 
+/// <!-- FishyJoes.export(ProtocolFixtures) -->
+public enum ProtocolFixtures {
+    /// <!-- FishyJoes.export(describeAProtocol) -->
+    public static func describeAProtocol(_ value: AProtocol, x: Int, y: Int) throws -> String {
+        let returned = try value.bar(x: x, y: y)
+        let defaulted = try value.hasADefaultImplementation(x: x, y: Double(y))
+        return "\(try value.foo)|\(try value.baz)|\(try returned.foo)|\(try returned.baz)|\(defaulted)"
+    }
+
+    /// <!-- FishyJoes.export(returnAProtocol) -->
+    public static func returnAProtocol(_ value: AProtocol) -> AProtocol {
+        value
+    }
+}
+
 /// <!-- FishyJoes.export(TestMethodsProtocol) -->
 public protocol TestMethodsProtocol {
     /// <!-- FishyJoes.export(foo) -->
@@ -398,7 +413,7 @@ extension TestAsyncFunctions {
     }
 }
 
-/// <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct) -->
+/// <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct, python: ExampleAsyncForeignSideFunctionsStruct) -->
 public struct TestAsyncForeignSideFunctionsStruct: TestAsyncFunctions {
     public let const42: AsyncFunctions.AFun0
     public let iabs: AsyncFunctions.AFun1

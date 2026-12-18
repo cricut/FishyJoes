@@ -119,7 +119,7 @@ final class KotlinTranslator: Translator {
                             callBlock = { body in
                                 if resolved is TranslatedProtocol,
                                    method.isDefaultImplementation {
-                                    fragment.outputBlock("let _swiftThis = \(betterType.nonNamespacedName)_sans_\(method.callName)(wrapped:", closeWith: ")") {
+                                    fragment.outputBlock("let _swiftThis = \(betterType.unqualifiedName)_sans_\(method.callName)(wrapped:", closeWith: ")") {
                                         fragment.output("try \(_selfExpression)")
                                     }
                                 } else {
@@ -133,11 +133,12 @@ final class KotlinTranslator: Translator {
                         }
 
                         callBlock {
-                            fragment.outputBlock("let value: \(returnType.converterType.name).SwiftType =", closeWith: "") {
+                            fragment.output("let value: \(returnType.converterType.name).SwiftType =")
+                            fragment.indent {
                                 fragment.outputBlock("try await _javaEnv.withRelinquishedJVMThread(jvm: _vm) {") {
                                     fragment.outputBlock("\(method.isThrowing ? "try " : "")\(method.isAsync ? "await " : "")\(selfExpression)\(callName)(", closeWith: ")") {
                                         fragment.outputMap(method.parameters, separator: ",") { formal in
-                                            (formal.label.map { "\($0): "} ?? "") + formal.name
+                                            formal.callLabel + formal.name
                                         }
                                     }
                                 }
@@ -160,13 +161,13 @@ final class KotlinTranslator: Translator {
                         let body = {
                             if resolved is TranslatedProtocol,
                                method.isDefaultImplementation {
-                                fragment.outputBlock("\(method.isThrowing ? "try " : "")\(betterType.nonNamespacedName)_sans_\(method.callName)(wrapped:", closeWith: ")", newLineTerminated: false) {
+                                fragment.outputBlock("\(method.isThrowing ? "try " : "")\(betterType.unqualifiedName)_sans_\(method.callName)(wrapped:", closeWith: ")", newLineTerminated: false) {
                                     fragment.output("try \(selfExpression)")
                                 }
                                 fragment.outputBlock("\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).fromJava(\(formal.name), env: _javaEnv)"
                                     }
                                 }
@@ -174,7 +175,7 @@ final class KotlinTranslator: Translator {
                                 fragment.outputBlock("\(method.isThrowing ? "try " : "")\(method.isAsync ? "await ": "")\(selfExpression)\(callName)(", newLineTerminated: false) {
                                     fragment.outputMap(method.parameters, separator: ",") { formal in
                                         let resolved = context.resolve(type: formal.type, generics: exportAnnotation.genericOverrides)
-                                        return (formal.label.map { "\($0): " } ?? "") +
+                                        return formal.callLabel +
                                         "try \(resolved.converterType.name).fromJava(\(formal.name), env: _javaEnv)"
                                     }
                                 }
@@ -223,7 +224,7 @@ final class KotlinTranslator: Translator {
         }
 
         if shouldWrap {
-            selfExpression = "try \(context.module.name)_CommonInterface.\(sourceResolved.sourceType.nonNamespacedName)_sans_\(field.name)(wrapped: \(selfExpression))"
+            selfExpression = "try \(context.module.name)_CommonInterface.\(sourceResolved.sourceType.unqualifiedName)_sans_\(field.name)(wrapped: \(selfExpression))"
         }
 
         let cGetName = "java_get_\(sourceTypeName)_\(exportAnnotation.name)".replacingOccurrences(of: ".", with: "_")
@@ -445,7 +446,7 @@ final class KotlinTranslator: Translator {
                     context.warnMissingDefault(parameter: parameter, in: method)
                 }
             }
-            parameters.append((label, parameter.name, resolved.kotlinType, defaultValue))
+            parameters.append((label, KotlinClass.deforbidify(parameter.name), resolved.kotlinType, defaultValue))
         }
 
         return .method(
@@ -455,9 +456,9 @@ final class KotlinTranslator: Translator {
                 isSuspend: method.isAsync,
                 isOverride: exportAnnotation.isOverride,
                 isDefaultImplementation: method.isDefaultImplementation,
-                name: exportAnnotation.name,
+                name: KotlinClass.deforbidify(exportAnnotation.name),
                 parameters: parameters,
-                compatibilityOrder: exportAnnotation.compatibilityOrder,
+                compatibilityOrder: exportAnnotation.compatibilityOrder.map(KotlinClass.deforbidify),
                 returnType: context.resolve(type: method.returnType, generics: exportAnnotation.genericOverrides).kotlinType,
                 deprecation: method.deprecation,
                 body: nil
@@ -473,13 +474,13 @@ final class KotlinTranslator: Translator {
             guard field.exportAnnotation == nil else {
                 fatalErr("field \(field.name) should not be annotated, as it's in a type being exported memberwise")
             }
-            ktName = field.name
+            ktName = KotlinClass.deforbidify(field.name)
         } else {
             guard let exportAnnotation = field.exportAnnotation else {
                 return nil
             }
             asMethod = exportAnnotation.kind == .asMethod
-            ktName = exportAnnotation.name
+            ktName = KotlinClass.deforbidify(exportAnnotation.name)
         }
         let resolved = context.resolve(type: field.type)
         if asMethod {
@@ -526,63 +527,14 @@ final class KotlinTranslator: Translator {
         }
     }
 
-    // Very hacky. But values are an entirely separate language to what we process
     func kotlin(value: String) -> String? {
-        if let int = Int(value) {
-            return "\(int)"
-        }
-        if let double = Double(value) {
-            return "\(double)"
-        }
-        switch value {
-        case "Double.ulpOfOne.squareRoot()":
-            return "1.4901161193847656E-8"
-        case "Int8.min":
-            return String(Int8.min)
-        case "Int8.max":
-            return String(Int8.max)
-        case "Int16.min":
-            return String(Int16.min)
-        case "Int16.max":
-            return String(Int16.max)
-        case "Int32.min":
-            return String(Int32.min)
-        case "Int32.max":
-            return String(Int32.max)
-        case "Int64.min":
-            return String(Int64.min)
-        case "Int64.max":
-            return String(Int64.max)
-        case "Int.min":
-            return String(Int.min)
-        case "Int.max":
-            return String(Int.max)
-        case "UInt8.min":
-            return String(UInt8.min)
-        case "UInt8.max":
-            return String(UInt8.max)
-        case "UInt16.min":
-            return String(UInt16.min)
-        case "UInt16.max":
-            return String(UInt16.max)
-        case "UInt32.min":
-            return String(UInt32.min)
-        case "UInt32.max":
-            return String(UInt32.max)
-        case "UInt64.min":
-            return String(UInt64.min)
-        case "UInt64.max":
-            return String(UInt64.max)
-        case "UInt.min":
-            return String(UInt.min)
-        case "UInt.max":
-            return String(UInt.max)
-        case "true", "false":
-            return value
-        case "nil":
+        switch SwiftDefaultExpression.parse(value) {
+        case .nilLiteral:
             return "null"
-        default:
-            return nil
+        case let .boolLiteral(value):
+            return value ? "true" : "false"
+        case let expression:
+            return expression.intLiteral ?? expression.floatLiteral
         }
     }
 

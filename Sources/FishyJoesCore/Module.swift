@@ -17,6 +17,13 @@ struct Module: Hashable, CustomStringConvertible, Codable {
 
     var kotlinPackage: String { "com.cricut.\(name.lowercased())" }
     var cSharpNamespace: String { "Cricut.\(name)" }
+    var pythonPackageName: String {
+        if name == "FishyJoesRuntime" {
+            "fishyjoes_runtime"
+        } else {
+            PythonNamingConventions.moduleImportName(swift: name)
+        }
+    }
     var dartNamespace: String { name }
     var description: String { name }
 
@@ -35,6 +42,12 @@ extension Module {
 
     var iotaLibName: String {
         name == "FishyJoesRuntime" ? "FishyJoesIotaRuntime" : "\(name)-iota"
+    }
+
+    var pythonDependencyNames: [String] {
+        dependencies.map { dependency in
+            PythonNamingConventions.moduleImportName(swift: dependency)
+        }
     }
 
     static var runtime: Module {

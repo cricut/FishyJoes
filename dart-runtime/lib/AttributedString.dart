@@ -28,7 +28,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<String>(
-        f__iota_get_Foundation_AttributedString_string(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_string(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -48,7 +48,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Runs>(
-        f__iota_get_Foundation_AttributedString_runs(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_runs(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -59,7 +59,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_CharacterView>(
-        f__iota_get_Foundation_AttributedString_characters(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_characters(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -70,7 +70,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_UnicodeScalarView>(
-        f__iota_get_Foundation_AttributedString_unicodeScalars(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_unicodeScalars(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -81,7 +81,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedSubstring>(
-        f__iota_get_Foundation_AttributedString_substring(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_substring(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -95,7 +95,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -109,7 +109,7 @@ class AttributedString extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedString_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedString_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -117,7 +117,7 @@ class AttributedString extends SwiftReference {
   int get hashCode => GCRef.using(
     this,
     (_thisHandle) =>
-        check((exn) => f__iota_get_Foundation_AttributedString_hash(Loader.shared.env, _thisHandle.ptr, exn)),
+        check((exn) => f__iota_get_FishyJoesCommonRuntime_AttributedString_hash(Loader.shared.env, _thisHandle.ptr, exn)),
   );
 
   /// Obtains an attributed substring representing part of the attributed string.
@@ -133,7 +133,7 @@ class AttributedString extends SwiftReference {
       range,
       (_rangeHandle) => consumeCreatedRef<AttributedSubstring>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_substringForRange(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_substringForRange(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -155,7 +155,7 @@ class AttributedString extends SwiftReference {
     (_thisHandle) => GCRef.using(
       attributedString,
       (_attributedStringHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_append(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_append(
           Loader.shared.env,
           _thisHandle.ptr,
           _attributedStringHandle.ptr,
@@ -176,7 +176,7 @@ class AttributedString extends SwiftReference {
     (_thisHandle) => GCRef.using(
       substring,
       (_substringHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_appendSubstring(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_appendSubstring(
           Loader.shared.env,
           _thisHandle.ptr,
           _substringHandle.ptr,
@@ -204,7 +204,7 @@ class AttributedString extends SwiftReference {
       (_attributedStringHandle) => GCRef.using(
         index,
         (_indexHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_insert(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_insert(
             Loader.shared.env,
             _thisHandle.ptr,
             _attributedStringHandle.ptr,
@@ -234,7 +234,7 @@ class AttributedString extends SwiftReference {
       (_substringHandle) => GCRef.using(
         index,
         (_indexHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_insertSubstring(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_insertSubstring(
             Loader.shared.env,
             _thisHandle.ptr,
             _substringHandle.ptr,
@@ -262,7 +262,7 @@ class AttributedString extends SwiftReference {
       (_rangeHandle) => GCRef.using(
         attributedString,
         (_attributedStringHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_replaceSubrange(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_replaceSubrange(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -290,7 +290,7 @@ class AttributedString extends SwiftReference {
       (_rangeHandle) => GCRef.using(
         substring,
         (_substringHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_replaceSubrangeWithSubstring(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_replaceSubrangeWithSubstring(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -314,7 +314,7 @@ class AttributedString extends SwiftReference {
     (_thisHandle) => GCRef.using(
       range,
       (_rangeHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_removeSubrange(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_removeSubrange(
           Loader.shared.env,
           _thisHandle.ptr,
           _rangeHandle.ptr,
@@ -336,7 +336,7 @@ class AttributedString extends SwiftReference {
     (_thisHandle) => GCRef.using(
       attributes,
       (_attributesHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_setAttributes(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_setAttributes(
           Loader.shared.env,
           _thisHandle.ptr,
           _attributesHandle.ptr,
@@ -362,7 +362,7 @@ class AttributedString extends SwiftReference {
       (_rangeHandle) => GCRef.using(
         attributes,
         (_attributesHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_setAttributesForRange(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_setAttributesForRange(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -390,7 +390,7 @@ class AttributedString extends SwiftReference {
     (_thisHandle) => GCRef.using(
       attributes,
       (_attributesHandle) => check(
-        (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_mergeAttributes(
+        (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_mergeAttributes(
           Loader.shared.env,
           _thisHandle.ptr,
           _attributesHandle.ptr,
@@ -421,7 +421,7 @@ class AttributedString extends SwiftReference {
       (_rangeHandle) => GCRef.using(
         attributes,
         (_attributesHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_mergeAttributesForRange(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_mergeAttributesForRange(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -450,7 +450,7 @@ class AttributedString extends SwiftReference {
       (_attributesHandle) => GCRef.using(
         others,
         (_othersHandle) => check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_replaceAttributes(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_replaceAttributes(
             Loader.shared.env,
             _thisHandle.ptr,
             _attributesHandle.ptr,
@@ -482,7 +482,7 @@ class AttributedString extends SwiftReference {
         (_attributesHandle) => GCRef.using(
           others,
           (_othersHandle) => check(
-            (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_replaceAttributesForRange(
+            (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_replaceAttributesForRange(
               Loader.shared.env,
               _thisHandle.ptr,
               _rangeHandle.ptr,
@@ -499,7 +499,7 @@ class AttributedString extends SwiftReference {
   /// Creates an attributed string containing the empty string as its text with no associated attributes.
   /// <!-- FishyJoes.export(createEmpty) -->
   static AttributedString createEmpty() => consumeCreatedRef<AttributedString>(
-    check((OutCreatedRef _exn) => f__iota_Foundation_AttributedString_createEmpty(Loader.shared.env, _exn)),
+    check((OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_createEmpty(Loader.shared.env, _exn)),
   );
 
   /// Creates an attributed string containing a string as its text, all associated with the specified attributes.
@@ -517,7 +517,7 @@ class AttributedString extends SwiftReference {
       attributes,
       (_attributesHandle) => consumeCreatedRef<AttributedString>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedString_create(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedString_create(
             Loader.shared.env,
             _stringHandle.ptr,
             _attributesHandle.ptr,
@@ -540,7 +540,7 @@ class AttributedString extends SwiftReference {
     (_substringHandle) => consumeCreatedRef<AttributedString>(
       check(
         (OutCreatedRef _exn) =>
-            f__iota_Foundation_AttributedString_createFromSubstring(Loader.shared.env, _substringHandle.ptr, _exn),
+            f__iota_FishyJoesCommonRuntime_AttributedString_createFromSubstring(Loader.shared.env, _substringHandle.ptr, _exn),
       ),
     ),
   );
@@ -555,7 +555,7 @@ class AttributedString extends SwiftReference {
     (thisHandle) => GCRef.using(
       other as AttributedString,
       (otherHandle) => check(
-        (exn) => f__iota_Foundation_AttributedString_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
+        (exn) => f__iota_FishyJoesCommonRuntime_AttributedString_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
       ),
     ),
   );
@@ -577,16 +577,16 @@ class AttributedString extends SwiftReference {
   }
 
   static late void Function(Env env, UnownedRef _this, UnownedRef attributedString, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_append;
+  f__iota_FishyJoesCommonRuntime_AttributedString_append;
   static late void Function(Env env, UnownedRef _this, UnownedRef substring, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_appendSubstring;
+  f__iota_FishyJoesCommonRuntime_AttributedString_appendSubstring;
   static late CreatedRef Function(Env env, UnownedRef string, UnownedRef attributes, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_create;
-  static late CreatedRef Function(Env env, OutCreatedRef _exn) f__iota_Foundation_AttributedString_createEmpty;
+  f__iota_FishyJoesCommonRuntime_AttributedString_create;
+  static late CreatedRef Function(Env env, OutCreatedRef _exn) f__iota_FishyJoesCommonRuntime_AttributedString_createEmpty;
   static late CreatedRef Function(Env env, UnownedRef substring, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_createFromSubstring;
+  f__iota_FishyJoesCommonRuntime_AttributedString_createFromSubstring;
   static late bool Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_equals;
+  f__iota_FishyJoesCommonRuntime_AttributedString_equals;
   static late void Function(
     Env env,
     UnownedRef _this,
@@ -594,11 +594,11 @@ class AttributedString extends SwiftReference {
     UnownedRef index,
     OutCreatedRef _exn,
   )
-  f__iota_Foundation_AttributedString_insert;
+  f__iota_FishyJoesCommonRuntime_AttributedString_insert;
   static late void Function(Env env, UnownedRef _this, UnownedRef substring, UnownedRef index, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_insertSubstring;
+  f__iota_FishyJoesCommonRuntime_AttributedString_insertSubstring;
   static late void Function(Env env, UnownedRef _this, UnownedRef attributes, bool keepCurrent, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_mergeAttributes;
+  f__iota_FishyJoesCommonRuntime_AttributedString_mergeAttributes;
   static late void Function(
     Env env,
     UnownedRef _this,
@@ -607,11 +607,11 @@ class AttributedString extends SwiftReference {
     bool keepCurrent,
     OutCreatedRef _exn,
   )
-  f__iota_Foundation_AttributedString_mergeAttributesForRange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_mergeAttributesForRange;
   static late void Function(Env env, UnownedRef _this, UnownedRef range, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_removeSubrange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_removeSubrange;
   static late void Function(Env env, UnownedRef _this, UnownedRef attributes, UnownedRef others, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_replaceAttributes;
+  f__iota_FishyJoesCommonRuntime_AttributedString_replaceAttributes;
   static late void Function(
     Env env,
     UnownedRef _this,
@@ -620,7 +620,7 @@ class AttributedString extends SwiftReference {
     UnownedRef others,
     OutCreatedRef _exn,
   )
-  f__iota_Foundation_AttributedString_replaceAttributesForRange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_replaceAttributesForRange;
   static late void Function(
     Env env,
     UnownedRef _this,
@@ -628,28 +628,28 @@ class AttributedString extends SwiftReference {
     UnownedRef attributedString,
     OutCreatedRef _exn,
   )
-  f__iota_Foundation_AttributedString_replaceSubrange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_replaceSubrange;
   static late void Function(Env env, UnownedRef _this, UnownedRef range, UnownedRef substring, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_replaceSubrangeWithSubstring;
+  f__iota_FishyJoesCommonRuntime_AttributedString_replaceSubrangeWithSubstring;
   static late void Function(Env env, UnownedRef _this, UnownedRef attributes, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_setAttributes;
+  f__iota_FishyJoesCommonRuntime_AttributedString_setAttributes;
   static late void Function(Env env, UnownedRef _this, UnownedRef range, UnownedRef attributes, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_setAttributesForRange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_setAttributesForRange;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef range, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedString_substringForRange;
+  f__iota_FishyJoesCommonRuntime_AttributedString_substringForRange;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_characters;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_characters;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_endIndex;
-  static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn) f__iota_get_Foundation_AttributedString_hash;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_endIndex;
+  static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn) f__iota_get_FishyJoesCommonRuntime_AttributedString_hash;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_runs;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_runs;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_startIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_startIndex;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_string;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_string;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_substring;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_substring;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedString_unicodeScalars;
+  f__iota_get_FishyJoesCommonRuntime_AttributedString_unicodeScalars;
 }

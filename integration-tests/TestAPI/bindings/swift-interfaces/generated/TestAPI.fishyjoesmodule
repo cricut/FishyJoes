@@ -33,6 +33,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -42,6 +47,26 @@
       "kotlinName" : "AProtocol",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AProtocol",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "AProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -87,6 +112,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -96,6 +126,26 @@
       "kotlinName" : "AProtocolImplementation",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AProtocolImplementation",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "AProtocolImplementation",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AProtocolImplementation",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -141,6 +191,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -150,6 +205,20 @@
       "kotlinName" : "Actors",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Actors",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Actors",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -195,6 +264,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -204,6 +278,26 @@
       "kotlinName" : "Actors.TemperatureLogger",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Actors.TemperatureLogger",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TemperatureLogger",
+            "namespaces" : [
+              "actors"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TemperatureLogger",
+            "namespaces" : [
+              "actors"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -249,6 +343,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -258,6 +357,61 @@
       "kotlinName" : "AssociatedDataEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AssociatedDataEnum",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Thing",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "Other",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "Bar",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "NoValue",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "None_",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "SimpleEnum",
+            "namespaces" : [
+              "associated_data_enum"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AssociatedDataEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -303,6 +457,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -312,6 +471,20 @@
       "kotlinName" : "AsyncFunctions",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AsyncFunctions",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AsyncFunctions",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -357,6 +530,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -366,6 +544,20 @@
       "kotlinName" : "AttributedStrings",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AttributedStrings",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AttributedStrings",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -411,6 +603,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -420,6 +617,20 @@
       "kotlinName" : "Bytes",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Bytes",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Bytes",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -465,6 +676,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -474,6 +690,20 @@
       "kotlinName" : "ClosedRanges",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.ClosedRanges",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ClosedRanges",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -519,6 +749,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -528,6 +763,20 @@
       "kotlinName" : "Collections",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Collections",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Collections",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -573,6 +822,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -582,6 +836,26 @@
       "kotlinName" : "Collections.CollectionHolder",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Collections.CollectionHolder",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "CollectionHolder",
+            "namespaces" : [
+              "collections"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "CollectionHolder",
+            "namespaces" : [
+              "collections"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -627,6 +901,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -636,6 +915,20 @@
       "kotlinName" : "DefaultArguments",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.DefaultArguments",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "DefaultArguments",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -681,6 +974,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -690,6 +988,20 @@
       "kotlinName" : "Deprecations",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Deprecations",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Deprecations",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -735,6 +1047,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -744,6 +1061,26 @@
       "kotlinName" : "EmptyClass1",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.EmptyClass1",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "EmptyClass1",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "EmptyClass1",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -789,6 +1126,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -798,6 +1140,26 @@
       "kotlinName" : "EmptyClass2",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.EmptyClass2",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "EmptyClass2",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "EmptyClass2",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -843,6 +1205,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -852,6 +1219,20 @@
       "kotlinName" : "EmptyEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.EmptyEnum",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "EmptyEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -897,6 +1278,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -906,6 +1292,26 @@
       "kotlinName" : "EmptyStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.EmptyStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "EmptyStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "EmptyStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -951,6 +1357,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -960,6 +1371,26 @@
       "kotlinName" : "EmptyStruct2",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.EmptyStruct2",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "EmptyStruct2",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "EmptyStruct2",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1005,6 +1436,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1014,6 +1450,26 @@
       "kotlinName" : "AttributedString_PuttingTypesIntoQuestionablePlaces",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.AttributedString_PuttingTypesIntoQuestionablePlaces",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "AttributedString_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "AttributedString_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1059,6 +1515,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1068,6 +1529,20 @@
       "kotlinName" : "Functions",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Functions",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Functions",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1113,6 +1588,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1122,6 +1602,26 @@
       "kotlinName" : "Methods",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Methods",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Methods",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Methods",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1167,6 +1667,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1176,6 +1681,26 @@
       "kotlinName" : "TheMethodError",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TheMethodError",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TheMethodError",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TheMethodError",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1183,6 +1708,238 @@
             "name" : "TheMethodError",
             "namespace" : [
               "Methods"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "NamingCornerCases",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : false,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases"
+        }
+      },
+      "kotlinName" : "NamingCornerCases",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "NamingCornerCases",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "NamingCornerCases",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Shade",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases.Shade",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases_Shade",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases$Shade"
+        }
+      },
+      "kotlinName" : "NamingCornerCases.Shade",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases.Shade",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Shade",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ShadowBox",
+            "namespace" : [
+              "NamingCornerCases"
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "NamingCornerCases.ShadowBox",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "NamingCornerCases_ShadowBox",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/NamingCornerCases$ShadowBox"
+        }
+      },
+      "kotlinName" : "NamingCornerCases.ShadowBox",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.NamingCornerCases.ShadowBox",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Shade",
+            "namespaces" : [
+              "naming_corner_cases",
+              "shadow_box"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ShadowBox",
+            "namespaces" : [
+              "naming_corner_cases"
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ShadowBox",
+            "namespace" : [
+              "NamingCornerCases"
             ]
           }
         }
@@ -1221,6 +1978,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1230,6 +1992,20 @@
       "kotlinName" : "Primitives",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Primitives",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Primitives",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1275,6 +2051,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1284,6 +2065,26 @@
       "kotlinName" : "Primitives.PrimitiveHolder",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Primitives.PrimitiveHolder",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "PrimitiveHolder",
+            "namespaces" : [
+              "primitives"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "PrimitiveHolder",
+            "namespaces" : [
+              "primitives"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1301,6 +2102,79 @@
         "named" : {
           "_0" : {
             "module" : "TestAPI",
+            "name" : "ProtocolFixtures",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ProtocolFixtures",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ProtocolFixtures",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : false,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ProtocolFixtures"
+        }
+      },
+      "kotlinName" : "ProtocolFixtures",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ProtocolFixtures",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ProtocolFixtures",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ProtocolFixtures",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
             "name" : "Ranges",
             "namespace" : [
 
@@ -1329,6 +2203,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1338,6 +2217,20 @@
       "kotlinName" : "Ranges",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Ranges",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Ranges",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1383,6 +2276,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1392,6 +2290,20 @@
       "kotlinName" : "ReferenceEmptyEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.ReferenceEmptyEnum",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ReferenceEmptyEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1399,6 +2311,158 @@
             "name" : "ReferenceEmptyEnum",
             "namespace" : [
 
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ReferenceOnlyTypes",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ReferenceOnlyTypes",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ReferenceOnlyTypes",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : false,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ReferenceOnlyTypes"
+        }
+      },
+      "kotlinName" : "ReferenceOnlyTypes",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ReferenceOnlyTypes",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ReferenceOnlyTypes",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "ReferenceOnlyTypes",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Marker",
+            "namespace" : [
+              "ReferenceOnlyTypes"
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "ReferenceOnlyTypes.Marker",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "ReferenceOnlyTypes_Marker",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/ReferenceOnlyTypes$Marker"
+        }
+      },
+      "kotlinName" : "ReferenceOnlyTypes.Marker",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.ReferenceOnlyTypes.Marker",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Marker",
+            "namespaces" : [
+              "reference_only_types"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Marker",
+            "namespaces" : [
+              "reference_only_types"
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Marker",
+            "namespace" : [
+              "ReferenceOnlyTypes"
             ]
           }
         }
@@ -1437,6 +2501,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1446,6 +2515,20 @@
       "kotlinName" : "Results",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Results",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Results",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1491,6 +2574,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1500,6 +2588,26 @@
       "kotlinName" : "Results.Error",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Results.Error",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Error",
+            "namespaces" : [
+              "results"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Error",
+            "namespaces" : [
+              "results"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1545,6 +2653,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1554,6 +2667,40 @@
       "kotlinName" : "SimpleEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.SimpleEnum",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Red",
+            "namespaces" : [
+              "simple_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "Green",
+            "namespaces" : [
+              "simple_enum"
+            ]
+          },
+          {
+            "module" : "testapi",
+            "name" : "Blue",
+            "namespaces" : [
+              "simple_enum"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "SimpleEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1599,6 +2746,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1608,6 +2760,20 @@
       "kotlinName" : "Strings",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Strings",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Strings",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1653,6 +2819,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -1662,6 +2833,20 @@
       "kotlinName" : "Structs",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Structs",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1707,6 +2892,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1716,6 +2906,26 @@
       "kotlinName" : "Structs.MemberwiseStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs.MemberwiseStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "MemberwiseStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "MemberwiseStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1761,6 +2971,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1770,6 +2985,26 @@
       "kotlinName" : "Structs.MutableStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs.MutableStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "MutableStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "MutableStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1815,6 +3050,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1824,6 +3064,26 @@
       "kotlinName" : "Structs_PuttingTypesIntoQuestionablePlaces",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs_PuttingTypesIntoQuestionablePlaces",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Structs_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Structs_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1869,6 +3129,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1878,6 +3143,26 @@
       "kotlinName" : "Structs.ReferenceStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs.ReferenceStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "ReferenceStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ReferenceStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1923,6 +3208,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1932,6 +3222,26 @@
       "kotlinName" : "Structs.TwentyOneItemStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Structs.TwentyOneItemStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TwentyOneItemStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TwentyOneItemStruct",
+            "namespaces" : [
+              "structs"
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -1977,6 +3287,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -1986,6 +3301,26 @@
       "kotlinName" : "String_PuttingTypesIntoQuestionablePlaces",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.String_PuttingTypesIntoQuestionablePlaces",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "String_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "String_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2031,6 +3366,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2040,6 +3380,26 @@
       "kotlinName" : "TestAsyncForeignSideFunctionsStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestAsyncForeignSideFunctionsStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "ExampleAsyncForeignSideFunctionsStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "ExampleAsyncForeignSideFunctionsStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2085,6 +3445,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2094,6 +3459,26 @@
       "kotlinName" : "TestAsyncFunctions",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestAsyncFunctions",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestAsyncFunctions",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestAsyncFunctions",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2139,6 +3524,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2148,6 +3538,26 @@
       "kotlinName" : "TestAsyncSwiftSideFunctionsClass",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestAsyncSwiftSideFunctionsClass",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestAsyncSwiftSideFunctionsClass",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestAsyncSwiftSideFunctionsClass",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2193,6 +3603,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2202,6 +3617,26 @@
       "kotlinName" : "TestDefaultComputedProperties",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDefaultComputedProperties",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedProperties",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedProperties",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2247,6 +3682,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2256,6 +3696,26 @@
       "kotlinName" : "TestDefaultComputedPropertiesReference",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDefaultComputedPropertiesReference",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedPropertiesReference",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedPropertiesReference",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2301,6 +3761,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2310,6 +3775,26 @@
       "kotlinName" : "TestDefaultComputedPropertiesEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDefaultComputedPropertiesEnum",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Qux",
+            "namespaces" : [
+              "test_default_computed_properties_enum"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedPropertiesEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2355,6 +3840,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2364,6 +3854,26 @@
       "kotlinName" : "TestDefaultComputedPropertiesStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDefaultComputedPropertiesStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedPropertiesStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDefaultComputedPropertiesStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2409,6 +3919,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2418,6 +3933,26 @@
       "kotlinName" : "TestDifferingExportNameProtocolDiffy",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDifferingExportNameProtocolDiffy",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestDifferingExportNameProtocolDiffy",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDifferingExportNameProtocolDiffy",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2463,6 +3998,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2472,6 +4012,26 @@
       "kotlinName" : "TestDifferingExportNameStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestDifferingExportNameStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestDifferingExportNameStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestDifferingExportNameStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2517,6 +4077,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2526,6 +4091,26 @@
       "kotlinName" : "TestLeadingUnderscoredProp",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestLeadingUnderscoredProp",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestLeadingUnderscoredProp",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestLeadingUnderscoredProp",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2571,6 +4156,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2580,6 +4170,26 @@
       "kotlinName" : "TestLeadingUnderscoredPropStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestLeadingUnderscoredPropStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestLeadingUnderscoredPropStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestLeadingUnderscoredPropStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2625,6 +4235,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2634,6 +4249,26 @@
       "kotlinName" : "TestMethodsProtocol",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestMethodsProtocol",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestMethodsProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestMethodsProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2679,6 +4314,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2688,6 +4328,26 @@
       "kotlinName" : "TestNonExportedProtocolEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestNonExportedProtocolEnum",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Hogehoge",
+            "namespaces" : [
+              "test_non_exported_protocol_enum"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestNonExportedProtocolEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2733,6 +4393,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2742,6 +4407,26 @@
       "kotlinName" : "TestOptionalsProtocol",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestOptionalsProtocol",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestOptionalsProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestOptionalsProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2787,6 +4472,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2796,6 +4486,26 @@
       "kotlinName" : "TestPropertiesProtocol",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestPropertiesProtocol",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestPropertiesProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestPropertiesProtocol",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2841,6 +4551,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2850,6 +4565,26 @@
       "kotlinName" : "TestProtocolClass",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestProtocolClass",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestProtocolClass",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestProtocolClass",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2895,6 +4630,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2904,6 +4644,26 @@
       "kotlinName" : "TestProtocolEnum",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestProtocolEnum",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Qux",
+            "namespaces" : [
+              "test_protocol_enum"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestProtocolEnum",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -2949,6 +4709,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -2958,11 +4723,110 @@
       "kotlinName" : "TestProtocolStruct",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.TestProtocolStruct",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "TestProtocolStruct",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "TestProtocolStruct",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
             "module" : "TestAPI",
             "name" : "TestProtocolStruct",
+            "namespace" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "converterType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Tree",
+            "namespace" : [
+
+            ]
+          }
+        }
+      },
+      "cSharpType" : {
+        "named" : {
+          "name" : "Tree",
+          "package" : "Cricut.TestAPI"
+        }
+      },
+      "dartType" : {
+        "named" : {
+          "name" : "Tree",
+          "package" : "TestAPI"
+        }
+      },
+      "definingModule" : {
+        "dependencies" : [
+
+        ],
+        "extraDynamicLibraries" : [
+
+        ],
+        "name" : "TestAPI"
+      },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
+      "isInhabited" : true,
+      "jniType" : {
+        "object" : {
+          "_0" : "com/cricut/testapi/Tree"
+        }
+      },
+      "kotlinName" : "Tree",
+      "kotlinPackage" : "com.cricut.testapi",
+      "nodeName" : "TestAPI.Tree",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Tree",
+            "namespaces" : [
+
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Tree",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
+      "sourceType" : {
+        "named" : {
+          "_0" : {
+            "module" : "TestAPI",
+            "name" : "Tree",
             "namespace" : [
 
             ]
@@ -3003,6 +4867,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -3012,6 +4881,20 @@
       "kotlinName" : "Tuples",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.Tuples",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Tuples",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -3057,6 +4940,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : false,
       "jniType" : {
         "object" : {
@@ -3066,6 +4954,20 @@
       "kotlinName" : "URLs",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.URLs",
+      "pythonType" : {
+        "dynamics" : [
+
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "Urls",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -3111,6 +5013,11 @@
         ],
         "name" : "TestAPI"
       },
+      "iotaCTypes" : {
+        "consumed" : "consumed_host_ref",
+        "created" : "created_host_ref",
+        "unowned" : "unowned_host_ref"
+      },
       "isInhabited" : true,
       "jniType" : {
         "object" : {
@@ -3120,6 +5027,26 @@
       "kotlinName" : "UnicodeScalar_PuttingTypesIntoQuestionablePlaces",
       "kotlinPackage" : "com.cricut.testapi",
       "nodeName" : "TestAPI.UnicodeScalar_PuttingTypesIntoQuestionablePlaces",
+      "pythonType" : {
+        "dynamics" : [
+          {
+            "module" : "testapi",
+            "name" : "Thing",
+            "namespaces" : [
+              "unicode_scalar__putting_types_into_questionable_places"
+            ]
+          }
+        ],
+        "static" : {
+          "named" : {
+            "module" : "testapi",
+            "name" : "UnicodeScalar_PuttingTypesIntoQuestionablePlaces",
+            "namespaces" : [
+
+            ]
+          }
+        }
+      },
       "sourceType" : {
         "named" : {
           "_0" : {
@@ -3679,6 +5606,7 @@
             "fields" : [
               {
                 "documentation" : [
+                  "A cheerful nonsense string.",
                   "<!-- FishyJoes.export(blarg) -->"
                 ],
                 "hasDefaultImplementation" : false,
@@ -3729,6 +5657,7 @@
               },
               {
                 "documentation" : [
+                  "Returns a short pirate greeting.",
                   "<!-- FishyJoes.export(shme) -->"
                 ],
                 "hasDefaultImplementation" : false,
@@ -4794,7 +6723,7 @@
               }
             },
             "documentation" : [
-              "<!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct) -->"
+              "<!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct, python: ExampleAsyncForeignSideFunctionsStruct) -->"
             ],
             "extends" : [
 
@@ -7341,6 +9270,71 @@
               }
             ],
             "name" : "TestProtocolStruct"
+          },
+          {
+            "constructor" : {
+              "visible" : {
+                "names" : [
+                  "value",
+                  "children"
+                ],
+                "types" : [
+                  {
+                    "named" : {
+                      "_0" : "number"
+                    }
+                  },
+                  {
+                    "named" : {
+                      "_0" : "Tree[]"
+                    }
+                  }
+                ]
+              }
+            },
+            "documentation" : [
+              "<!-- FishyJoes.export(Tree) -->"
+            ],
+            "extends" : [
+
+            ],
+            "fields" : [
+              {
+                "documentation" : [
+
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : false,
+                "name" : "value",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : false,
+                "name" : "children",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "Tree[]"
+                  }
+                }
+              }
+            ],
+            "implements" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "Tree"
           }
         ],
         "fields" : [
@@ -8732,6 +10726,34 @@
                 "constructor" : {
                   "visible" : {
                     "names" : [
+
+                    ],
+                    "types" : [
+
+                    ]
+                  }
+                },
+                "documentation" : [
+
+                ],
+                "extends" : [
+                  "AssociatedDataEnum_Common"
+                ],
+                "fields" : [
+
+                ],
+                "implements" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "None"
+              },
+              {
+                "constructor" : {
+                  "visible" : {
+                    "names" : [
                       "value"
                     ],
                     "types" : [
@@ -8926,6 +10948,34 @@
 
             ],
             "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(delayedConst) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : true,
+                "isStatic" : true,
+                "name" : "delayedConst",
+                "parameters" : [
+                  {
+                    "name" : "nanoseconds",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "promise" : {
+                    "_0" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                }
+              },
               {
                 "documentation" : [
                   "<!-- FishyJoes.export(exercise0) -->"
@@ -9688,7 +11738,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt16Range) -->"
+                  "<!-- FishyJoes.export(uInt16Range, python: uint16_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -9702,7 +11752,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt32Range) -->"
+                  "<!-- FishyJoes.export(uInt32Range, python: uint32_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -9716,7 +11766,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt64Range) -->"
+                  "<!-- FishyJoes.export(uInt64Range, python: uint64_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -9730,7 +11780,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt8Range) -->"
+                  "<!-- FishyJoes.export(uInt8Range, python: uint8_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -9744,7 +11794,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uIntRange) -->"
+                  "<!-- FishyJoes.export(uIntRange, python: uint_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -9763,7 +11813,7 @@
             "methods" : [
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt8Range) -->"
+                  "<!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -9787,7 +11837,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt16Range) -->"
+                  "<!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -9811,7 +11861,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt32Range) -->"
+                  "<!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -9835,7 +11885,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt64Range) -->"
+                  "<!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -9859,7 +11909,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUIntRange) -->"
+                  "<!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -10780,6 +12830,64 @@
                     "_0" : "string"
                   }
                 }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(describeEnumDefault) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "describeEnumDefault",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  },
+                  {
+                    "defaultValue" : ".blue",
+                    "name" : "color",
+                    "type" : {
+                      "named" : {
+                        "_0" : "TestAPI.SimpleEnum"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(echoDefaultTolerance) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "echoDefaultTolerance",
+                "parameters" : [
+                  {
+                    "defaultValue" : "Double.ulpOfOne.squareRoot()",
+                    "name" : "tolerance",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
               }
             ],
             "name" : "DefaultArguments",
@@ -11233,6 +13341,236 @@
             },
             "typealiases" : [
 
+            ]
+          },
+          "NamingCornerCases" : {
+            "classes" : [
+              {
+                "constructor" : {
+                  "visible" : {
+                    "names" : [
+
+                    ],
+                    "types" : [
+
+                    ]
+                  }
+                },
+                "documentation" : [
+                  "A type to test name shadowing",
+                  "<!-- FishyJoes.export(NamingCornerCases.Shade) -->"
+                ],
+                "extends" : [
+
+                ],
+                "fields" : [
+
+                ],
+                "implements" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "Shade"
+              }
+            ],
+            "fields" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(class) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "class",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(__dunder__) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "__dunder__",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(_leadingUnderscore) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isStatic" : true,
+                "name" : "_leadingUnderscore",
+                "readOnly" : true,
+                "type" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              }
+            ],
+            "interfaces" : [
+              {
+                "documentation" : [
+
+                ],
+                "fields" : [
+
+                ],
+                "forNamespace" : "NamingCornerCases.ShadowBox",
+                "methods" : [
+
+                ],
+                "name" : "ShadowBox_Common"
+              }
+            ],
+            "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(from) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "from",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(keywordArgs) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "keywordArgs",
+                "parameters" : [
+                  {
+                    "name" : "`class`",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "list",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "number"
+                  }
+                }
+              }
+            ],
+            "name" : "NamingCornerCases",
+            "namespaces" : {
+              "ShadowBox" : {
+                "classes" : [
+                  {
+                    "constructor" : {
+                      "visible" : {
+                        "names" : [
+                          "shadeValue"
+                        ],
+                        "types" : [
+                          {
+                            "named" : {
+                              "_0" : "NamingCornerCases.Shade"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "documentation" : [
+
+                    ],
+                    "extends" : [
+                      "NamingCornerCases.ShadowBox_Common"
+                    ],
+                    "fields" : [
+                      {
+                        "documentation" : [
+
+                        ],
+                        "hasDefaultImplementation" : false,
+                        "isStatic" : false,
+                        "name" : "shadeValue",
+                        "readOnly" : true,
+                        "type" : {
+                          "named" : {
+                            "_0" : "NamingCornerCases.Shade"
+                          }
+                        }
+                      }
+                    ],
+                    "implements" : [
+
+                    ],
+                    "methods" : [
+
+                    ],
+                    "name" : "Shade"
+                  }
+                ],
+                "fields" : [
+
+                ],
+                "interfaces" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "ShadowBox",
+                "namespaces" : {
+
+                },
+                "typealiases" : [
+
+                ]
+              }
+            },
+            "typealiases" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(NamingCornerCases.ShadowBox) -->"
+                ],
+                "name" : "ShadowBox",
+                "value" : {
+                  "union" : {
+                    "_0" : [
+                      {
+                        "named" : {
+                          "_0" : "NamingCornerCases.ShadowBox.Shade"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
             ]
           },
           "Primitives" : {
@@ -12198,7 +14536,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyMaybeUInt) -->"
+                  "<!-- FishyJoes.export(manyMaybeUInt, python: many_maybe_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12212,7 +14550,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyMaybeUInt16) -->"
+                  "<!-- FishyJoes.export(manyMaybeUInt16, python: many_maybe_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12226,7 +14564,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyMaybeUInt32) -->"
+                  "<!-- FishyJoes.export(manyMaybeUInt32, python: many_maybe_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12240,7 +14578,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyMaybeUInt64) -->"
+                  "<!-- FishyJoes.export(manyMaybeUInt64, python: many_maybe_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12254,7 +14592,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyMaybeUInt8) -->"
+                  "<!-- FishyJoes.export(manyMaybeUInt8, python: many_maybe_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12268,7 +14606,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyUInt) -->"
+                  "<!-- FishyJoes.export(manyUInt, python: many_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12282,7 +14620,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyUInt16) -->"
+                  "<!-- FishyJoes.export(manyUInt16, python: many_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12296,7 +14634,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyUInt32) -->"
+                  "<!-- FishyJoes.export(manyUInt32, python: many_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12310,7 +14648,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyUInt64) -->"
+                  "<!-- FishyJoes.export(manyUInt64, python: many_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12324,7 +14662,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(manyUInt8) -->"
+                  "<!-- FishyJoes.export(manyUInt8, python: many_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12436,7 +14774,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maxUInt) -->"
+                  "<!-- FishyJoes.export(maxUInt, python: max_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12450,7 +14788,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maxUInt16) -->"
+                  "<!-- FishyJoes.export(maxUInt16, python: max_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12464,7 +14802,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maxUInt32) -->"
+                  "<!-- FishyJoes.export(maxUInt32, python: max_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12478,7 +14816,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maxUInt64) -->"
+                  "<!-- FishyJoes.export(maxUInt64, python: max_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12492,7 +14830,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maxUInt8) -->"
+                  "<!-- FishyJoes.export(maxUInt8, python: max_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12604,7 +14942,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(minUInt) -->"
+                  "<!-- FishyJoes.export(minUInt, python: min_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12618,7 +14956,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(minUInt16) -->"
+                  "<!-- FishyJoes.export(minUInt16, python: min_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12632,7 +14970,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(minUInt32) -->"
+                  "<!-- FishyJoes.export(minUInt32, python: min_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12646,7 +14984,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(minUInt64) -->"
+                  "<!-- FishyJoes.export(minUInt64, python: min_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12660,7 +14998,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(minUInt8) -->"
+                  "<!-- FishyJoes.export(minUInt8, python: min_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12786,7 +15124,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(zeroUInt) -->"
+                  "<!-- FishyJoes.export(zeroUInt, python: zero_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12800,7 +15138,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(zeroUInt16) -->"
+                  "<!-- FishyJoes.export(zeroUInt16, python: zero_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12814,7 +15152,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(zeroUInt32) -->"
+                  "<!-- FishyJoes.export(zeroUInt32, python: zero_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12828,7 +15166,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(zeroUInt64) -->"
+                  "<!-- FishyJoes.export(zeroUInt64, python: zero_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12842,7 +15180,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(zeroUInt8) -->"
+                  "<!-- FishyJoes.export(zeroUInt8, python: zero_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -12885,7 +15223,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt8) -->"
+                  "<!-- FishyJoes.export(echoUInt8, python: echo_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -12909,7 +15247,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt16) -->"
+                  "<!-- FishyJoes.export(echoUInt16, python: echo_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -12933,7 +15271,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt32) -->"
+                  "<!-- FishyJoes.export(echoUInt32, python: echo_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -12957,7 +15295,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt64) -->"
+                  "<!-- FishyJoes.export(echoUInt64, python: echo_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -12981,7 +15319,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt) -->"
+                  "<!-- FishyJoes.export(echoUInt, python: echo_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13205,7 +15543,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maybeEchoUInt8) -->"
+                  "<!-- FishyJoes.export(maybeEchoUInt8, python: maybe_echo_uint8) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13237,7 +15575,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maybeEchoUInt16) -->"
+                  "<!-- FishyJoes.export(maybeEchoUInt16, python: maybe_echo_uint16) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13269,7 +15607,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maybeEchoUInt32) -->"
+                  "<!-- FishyJoes.export(maybeEchoUInt32, python: maybe_echo_uint32) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13301,7 +15639,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maybeEchoUInt64) -->"
+                  "<!-- FishyJoes.export(maybeEchoUInt64, python: maybe_echo_uint64) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13333,7 +15671,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(maybeEchoUInt) -->"
+                  "<!-- FishyJoes.export(maybeEchoUInt, python: maybe_echo_uint) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13780,6 +16118,90 @@
 
             ]
           },
+          "ProtocolFixtures" : {
+            "classes" : [
+
+            ],
+            "fields" : [
+
+            ],
+            "interfaces" : [
+
+            ],
+            "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(describeAProtocol) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "describeAProtocol",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "named" : {
+                        "_0" : "TestAPI.AProtocol"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "x",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "y",
+                    "type" : {
+                      "named" : {
+                        "_0" : "number"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "string"
+                  }
+                }
+              },
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(returnAProtocol) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "returnAProtocol",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "named" : {
+                        "_0" : "TestAPI.AProtocol"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "TestAPI.AProtocol"
+                  }
+                }
+              }
+            ],
+            "name" : "ProtocolFixtures",
+            "namespaces" : {
+
+            },
+            "typealiases" : [
+
+            ]
+          },
           "Ranges" : {
             "classes" : [
 
@@ -13857,7 +16279,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt16Range) -->"
+                  "<!-- FishyJoes.export(uInt16Range, python: uint16_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -13871,7 +16293,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt32Range) -->"
+                  "<!-- FishyJoes.export(uInt32Range, python: uint32_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -13885,7 +16307,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt64Range) -->"
+                  "<!-- FishyJoes.export(uInt64Range, python: uint64_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -13899,7 +16321,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uInt8Range) -->"
+                  "<!-- FishyJoes.export(uInt8Range, python: uint8_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -13913,7 +16335,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(uIntRange) -->"
+                  "<!-- FishyJoes.export(uIntRange, python: uint_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isStatic" : true,
@@ -13932,7 +16354,7 @@
             "methods" : [
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt8Range) -->"
+                  "<!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13956,7 +16378,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt16Range) -->"
+                  "<!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -13980,7 +16402,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt32Range) -->"
+                  "<!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -14004,7 +16426,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUInt64Range) -->"
+                  "<!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -14028,7 +16450,7 @@
               },
               {
                 "documentation" : [
-                  "<!-- FishyJoes.export(echoUIntRange) -->"
+                  "<!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->"
                 ],
                 "hasDefaultImplementation" : false,
                 "isAsync" : false,
@@ -14239,6 +16661,65 @@
               }
             ],
             "name" : "ReferenceEmptyEnum",
+            "namespaces" : {
+
+            },
+            "typealiases" : [
+
+            ]
+          },
+          "ReferenceOnlyTypes" : {
+            "classes" : [
+              {
+                "constructor" : {
+                  "hidden" : {
+
+                  }
+                },
+                "documentation" : [
+                  "<!-- FishyJoes.exportReference(ReferenceOnlyTypes.Marker) -->"
+                ],
+                "extends" : [
+
+                ],
+                "fields" : [
+
+                ],
+                "implements" : [
+
+                ],
+                "methods" : [
+
+                ],
+                "name" : "Marker"
+              }
+            ],
+            "fields" : [
+
+            ],
+            "interfaces" : [
+
+            ],
+            "methods" : [
+              {
+                "documentation" : [
+                  "<!-- FishyJoes.export(marker, cSharp: MakeMarker) -->"
+                ],
+                "hasDefaultImplementation" : false,
+                "isAsync" : false,
+                "isStatic" : true,
+                "name" : "marker",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "named" : {
+                    "_0" : "TestAPI.ReferenceOnlyTypes.Marker"
+                  }
+                }
+              }
+            ],
+            "name" : "ReferenceOnlyTypes",
             "namespaces" : {
 
             },
@@ -14592,6 +17073,7 @@
               },
               {
                 "documentation" : [
+                  "A simple ASCII greeting.",
                   "<!-- FishyJoes.export(simple) -->"
                 ],
                 "hasDefaultImplementation" : false,
@@ -14611,6 +17093,7 @@
             "methods" : [
               {
                 "documentation" : [
+                  "Returns the given string unchanged.",
                   "<!-- FishyJoes.export(echo) -->"
                 ],
                 "hasDefaultImplementation" : false,
@@ -14635,6 +17118,8 @@
               },
               {
                 "documentation" : [
+                  "Splits the string on each occurrence of the separator.",
+                  "Returns the pieces in order without the separator.",
                   "<!-- FishyJoes.export(split) -->"
                 ],
                 "hasDefaultImplementation" : false,
@@ -14698,6 +17183,7 @@
                   }
                 },
                 "documentation" : [
+                  "A plain value type with one immutable and one mutable field.",
                   "<!-- FishyJoes.export(Structs.MemberwiseStruct) -->"
                 ],
                 "extends" : [
@@ -16162,6 +18648,11 @@
                   },
                   {
                     "named" : {
+                      "_0" : "AssociatedDataEnum.None"
+                    }
+                  },
+                  {
+                    "named" : {
                       "_0" : "AssociatedDataEnum.SimpleEnum"
                     }
                   }
@@ -16288,9 +18779,35 @@
           },
           {
             "documentation" : [
+              "<!-- FishyJoes.export(NamingCornerCases) -->"
+            ],
+            "name" : "NamingCornerCases",
+            "value" : {
+              "union" : {
+                "_0" : [
+
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
               "<!-- FishyJoes.export(Primitives) -->"
             ],
             "name" : "Primitives",
+            "value" : {
+              "union" : {
+                "_0" : [
+
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
+              "<!-- FishyJoes.export(ProtocolFixtures) -->"
+            ],
+            "name" : "ProtocolFixtures",
             "value" : {
               "union" : {
                 "_0" : [
@@ -16317,6 +18834,19 @@
               "<!-- FishyJoes.export(ReferenceEmptyEnum) -->"
             ],
             "name" : "ReferenceEmptyEnum",
+            "value" : {
+              "union" : {
+                "_0" : [
+
+                ]
+              }
+            }
+          },
+          {
+            "documentation" : [
+              "<!-- FishyJoes.export(ReferenceOnlyTypes) -->"
+            ],
+            "name" : "ReferenceOnlyTypes",
             "value" : {
               "union" : {
                 "_0" : [
@@ -16372,6 +18902,7 @@
           },
           {
             "documentation" : [
+              "Sample strings and string operations for Unicode round-trips.",
               "<!-- FishyJoes.export(Strings) -->"
             ],
             "name" : "Strings",
@@ -16462,7 +18993,7 @@
           },
           {
             "documentation" : [
-              "<!-- FishyJoes.export(URLs) -->"
+              "<!-- FishyJoes.export(URLs, python: Urls) -->"
             ],
             "name" : "URLs",
             "value" : {

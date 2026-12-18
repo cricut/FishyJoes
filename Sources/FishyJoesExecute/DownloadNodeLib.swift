@@ -26,7 +26,8 @@ public struct DownloadNodeLib: ParsableCommand {
         destinations allDestinations: [String],
         force: Bool = false
     ) throws {
-        let url = url ?? "https://nodejs.org/dist/latest-v16.x/win-x64/node.lib"
+        // Version should be kept in sync with NODE_VERSION var in .github/workflows/node-runtime.yaml
+        let url = url ?? "https://nodejs.org/dist/latest-v18.x/win-x64/node.lib"
         let firstDestination = allDestinations.first ?? ".build/lib/node.lib"
         let remainingDestinations = allDestinations.dropFirst()
 

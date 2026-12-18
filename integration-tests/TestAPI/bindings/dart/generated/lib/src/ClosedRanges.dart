@@ -71,37 +71,37 @@ class ClosedRanges {
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<String>>(f__iota_get_TestAPI_ClosedRanges_stringRange(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(uInt16Range) -->
+    /// <!-- FishyJoes.export(uInt16Range, python: uint16_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> get uInt16Range =>
         check((exn) =>
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<int>>(f__iota_get_TestAPI_ClosedRanges_uInt16Range(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(uInt32Range) -->
+    /// <!-- FishyJoes.export(uInt32Range, python: uint32_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> get uInt32Range =>
         check((exn) =>
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<int>>(f__iota_get_TestAPI_ClosedRanges_uInt32Range(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(uInt64Range) -->
+    /// <!-- FishyJoes.export(uInt64Range, python: uint64_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> get uInt64Range =>
         check((exn) =>
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<int>>(f__iota_get_TestAPI_ClosedRanges_uInt64Range(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(uInt8Range) -->
+    /// <!-- FishyJoes.export(uInt8Range, python: uint8_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> get uInt8Range =>
         check((exn) =>
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<int>>(f__iota_get_TestAPI_ClosedRanges_uInt8Range(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(uIntRange) -->
+    /// <!-- FishyJoes.export(uIntRange, python: uint_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> get uIntRange =>
         check((exn) =>
             consumeCreatedRef<FishyJoesRuntime.SwiftClosedRange<int>>(f__iota_get_TestAPI_ClosedRanges_uIntRange(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(echoUInt8Range) -->
+    /// <!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> echoUInt8Range(
         FishyJoesRuntime.SwiftClosedRange<int> range,
     ) =>
@@ -110,7 +110,7 @@ class ClosedRanges {
         )
     ;
 
-    /// <!-- FishyJoes.export(echoUInt16Range) -->
+    /// <!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> echoUInt16Range(
         FishyJoesRuntime.SwiftClosedRange<int> range,
     ) =>
@@ -119,7 +119,7 @@ class ClosedRanges {
         )
     ;
 
-    /// <!-- FishyJoes.export(echoUInt32Range) -->
+    /// <!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> echoUInt32Range(
         FishyJoesRuntime.SwiftClosedRange<int> range,
     ) =>
@@ -128,7 +128,7 @@ class ClosedRanges {
         )
     ;
 
-    /// <!-- FishyJoes.export(echoUInt64Range) -->
+    /// <!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> echoUInt64Range(
         FishyJoesRuntime.SwiftClosedRange<int> range,
     ) =>
@@ -137,7 +137,7 @@ class ClosedRanges {
         )
     ;
 
-    /// <!-- FishyJoes.export(echoUIntRange) -->
+    /// <!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->
     static FishyJoesRuntime.SwiftClosedRange<int> echoUIntRange(
         FishyJoesRuntime.SwiftClosedRange<int> range,
     ) =>

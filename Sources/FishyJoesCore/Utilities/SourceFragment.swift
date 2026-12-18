@@ -3,12 +3,25 @@ import Foundation
 public class SourceFragment {
     private let spacesPerIndent = 4
     public var destinationPath: String?
-    private var stringBuilder: [String] = []
+    public var createIntermediateDirectories: Bool
+    public var stringBuilder: [String] = []
     private var isFreshLine = true
     private var currentIndent = 0
 
-    public init(destinationPath: String?) {
+    // Creating directories defaults to false to help avoid writing files into non-agreeing directories
+    public init(destinationPath: String?, createIntermediateDirectories: Bool = false) {
         self.destinationPath = destinationPath
+        self.createIntermediateDirectories = createIntermediateDirectories
+    }
+
+    // Copy fragment contents into a new fragment with a different path
+    public func duplicate(destinationPath: String?, createIntermediateDirectories: Bool = false) -> SourceFragment {
+        let result = SourceFragment(
+            destinationPath: destinationPath,
+            createIntermediateDirectories: createIntermediateDirectories
+        )
+        result.stringBuilder = self.stringBuilder
+        return result
     }
 
     private func append(fragments: [String]) {
@@ -54,7 +67,7 @@ public class SourceFragment {
 
     public func outputBlock<R>(_ openingLine: String, closeWith close: String? = nil, newLineTerminated: Bool = true, _ body: () throws -> R) rethrows -> R {
         output(openingLine)
-        let matchingClose: String
+        let matchingClose: String?
         if let close = close {
             matchingClose = close
         } else {
@@ -65,6 +78,8 @@ public class SourceFragment {
                 matchingClose = ")"
             case "[":
                 matchingClose = "]"
+            case ":":
+                matchingClose = nil
             default:
                 fatalErr("don't know how to close \"\(openingLine)\". Specify explicitly.")
             }
@@ -76,7 +91,9 @@ public class SourceFragment {
         if previousLines.count == 2, previousLines.last == "\n", previousLines.first?.hasSuffix("\n") == true {
             _ = stringBuilder.popLast()
         }
-        output(matchingClose, newLineTerminated: newLineTerminated)
+        if let matchingClose = matchingClose {
+            output(matchingClose, newLineTerminated: newLineTerminated)
+        }
         return result
     }
 
@@ -107,15 +124,26 @@ public class SourceFragment {
     }
 
     // Concatenate SourceFragments and group by destination
-    public static func combine(fragments: [SourceFragment]) -> [(path: String?, contents: String)] {
-        var collated: [String?: [String]] = [:]
+    public static func combine(fragments: [SourceFragment]) -> [(path: String?, contents: String, createIntermediateDirectories: Bool)] {
+        var collated: [String?: [SourceFragment]] = [:]
         for fragment in fragments {
-            collated[fragment.destinationPath, default: []].append(fragment.contents)
+            collated[fragment.destinationPath, default: []].append(fragment)
         }
         return collated.map {
-            let (destination, contentFragments) = $0
-            return (path: destination, contents: contentFragments.joined(separator: "\n"))
+            let (destination, fragments) = $0
+
+            let combinedContents = fragments.map(\.contents).joined(separator: "\n")
+            let createIntermediateDirectories = fragments.contains(where: \.createIntermediateDirectories)
+            return (path: destination, contents: combinedContents, createIntermediateDirectories: createIntermediateDirectories)
         }.sorted { $0.path ?? "" < $1.path ?? "" }
+    }
+
+    public func conditionalWrap(if condition: Bool, wrapper: (_ inner: () -> Void) -> Void, elseWrapper: (_ inner: () -> Void) -> Void = { $0() }, body: @escaping () -> Void) {
+        if condition {
+            wrapper(body)
+        } else {
+            elseWrapper(body)
+        }
     }
 }
 

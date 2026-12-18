@@ -15,7 +15,7 @@ import 'package:tuple/tuple.dart' as tuple;
 // ignore_for_file: file_names
 // ignore_for_file: annotate_overrides
 
-/// <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct) -->
+/// <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct, python: ExampleAsyncForeignSideFunctionsStruct) -->
 class TestAsyncForeignSideFunctionsStruct implements TestAPI.TestAsyncFunctions {
     final Future<int> Function() const42;
     final Future<int> Function(int) iabs;
@@ -284,21 +284,21 @@ class TestAsyncForeignSideFunctionsStruct implements TestAPI.TestAsyncFunctions 
     @override
     int get hashCode => Object.hash(
         runtimeType,
-        const DeepCollectionEquality().hash(const42), 
-        const DeepCollectionEquality().hash(iabs), 
-        const DeepCollectionEquality().hash(intCompose), 
-        const DeepCollectionEquality().hash(add3Things), 
-        const DeepCollectionEquality().hash(makeList), 
-        const DeepCollectionEquality().hash(fifthThing), 
-        const DeepCollectionEquality().hash(six), 
-        const DeepCollectionEquality().hash(willThrow), 
-        const DeepCollectionEquality().hash(exercise0Fun), 
-        const DeepCollectionEquality().hash(exercise1Fun), 
-        const DeepCollectionEquality().hash(exercise2Fun), 
-        const DeepCollectionEquality().hash(exercise3Fun), 
-        const DeepCollectionEquality().hash(exercise4Fun), 
-        const DeepCollectionEquality().hash(exercise5Fun), 
-        const DeepCollectionEquality().hash(exercise6Fun), 
+        const DeepCollectionEquality().hash(const42),
+        const DeepCollectionEquality().hash(iabs),
+        const DeepCollectionEquality().hash(intCompose),
+        const DeepCollectionEquality().hash(add3Things),
+        const DeepCollectionEquality().hash(makeList),
+        const DeepCollectionEquality().hash(fifthThing),
+        const DeepCollectionEquality().hash(six),
+        const DeepCollectionEquality().hash(willThrow),
+        const DeepCollectionEquality().hash(exercise0Fun),
+        const DeepCollectionEquality().hash(exercise1Fun),
+        const DeepCollectionEquality().hash(exercise2Fun),
+        const DeepCollectionEquality().hash(exercise3Fun),
+        const DeepCollectionEquality().hash(exercise4Fun),
+        const DeepCollectionEquality().hash(exercise5Fun),
+        const DeepCollectionEquality().hash(exercise6Fun),
         const DeepCollectionEquality().hash(thunkTwiceMakerFun)
     );
 

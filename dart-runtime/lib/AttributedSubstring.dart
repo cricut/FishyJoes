@@ -29,7 +29,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString>(
-        f__iota_get_Foundation_AttributedSubstring_base(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_base(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -43,7 +43,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<String>(
-        f__iota_get_Foundation_AttributedSubstring_string(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_string(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -63,7 +63,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Runs>(
-        f__iota_get_Foundation_AttributedSubstring_runs(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -74,7 +74,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_CharacterView>(
-        f__iota_get_Foundation_AttributedSubstring_characters(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -85,7 +85,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_UnicodeScalarView>(
-        f__iota_get_Foundation_AttributedSubstring_unicodeScalars(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -99,7 +99,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedSubstring_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -113,7 +113,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedString_Index>(
-        f__iota_get_Foundation_AttributedSubstring_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -124,7 +124,7 @@ class AttributedSubstring extends SwiftReference {
     this,
     (_thisHandle) => check(
       (exn) => consumeCreatedRef<AttributedSubstring>(
-        f__iota_get_Foundation_AttributedSubstring_substring(Loader.shared.env, _thisHandle.ptr, exn),
+        f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring(Loader.shared.env, _thisHandle.ptr, exn),
       ),
     ),
   );
@@ -132,7 +132,7 @@ class AttributedSubstring extends SwiftReference {
   int get hashCode => GCRef.using(
     this,
     (_thisHandle) =>
-        check((exn) => f__iota_get_Foundation_AttributedSubstring_hash(Loader.shared.env, _thisHandle.ptr, exn)),
+        check((exn) => f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash(Loader.shared.env, _thisHandle.ptr, exn)),
   );
 
   /// Obtains an attributed substring representing part of the attributed substring.
@@ -149,7 +149,7 @@ class AttributedSubstring extends SwiftReference {
       range,
       (_rangeHandle) => consumeCreatedRef<AttributedSubstring>(
         check(
-          (OutCreatedRef _exn) => f__iota_Foundation_AttributedSubstring_substringForRange(
+          (OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange(
             Loader.shared.env,
             _thisHandle.ptr,
             _rangeHandle.ptr,
@@ -163,7 +163,7 @@ class AttributedSubstring extends SwiftReference {
   /// Creates an attributed substring with an empty base attributed string.
   /// <!-- FishyJoes.export(createEmpty) -->
   static AttributedSubstring createEmpty() => consumeCreatedRef<AttributedSubstring>(
-    check((OutCreatedRef _exn) => f__iota_Foundation_AttributedSubstring_createEmpty(Loader.shared.env, _exn)),
+    check((OutCreatedRef _exn) => f__iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty(Loader.shared.env, _exn)),
   );
 
   @override
@@ -174,34 +174,34 @@ class AttributedSubstring extends SwiftReference {
     (thisHandle) => GCRef.using(
       other as AttributedSubstring,
       (otherHandle) => check(
-        (exn) => f__iota_Foundation_AttributedSubstring_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
+        (exn) => f__iota_FishyJoesCommonRuntime_AttributedSubstring_equals(Loader.shared.env, thisHandle.ptr, otherHandle.ptr, exn),
       ),
     ),
   );
 
   AttributedSubstring operator [](SwiftRange<AttributedString_Index> range) => substringForRange(range);
 
-  static late CreatedRef Function(Env env, OutCreatedRef _exn) f__iota_Foundation_AttributedSubstring_createEmpty;
+  static late CreatedRef Function(Env env, OutCreatedRef _exn) f__iota_FishyJoesCommonRuntime_AttributedSubstring_createEmpty;
   static late bool Function(Env env, UnownedRef lhs, UnownedRef rhs, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedSubstring_equals;
+  f__iota_FishyJoesCommonRuntime_AttributedSubstring_equals;
   static late CreatedRef Function(Env env, UnownedRef _this, UnownedRef range, OutCreatedRef _exn)
-  f__iota_Foundation_AttributedSubstring_substringForRange;
+  f__iota_FishyJoesCommonRuntime_AttributedSubstring_substringForRange;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_base;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_base;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_characters;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_characters;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_endIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_endIndex;
   static late int Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_hash;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_hash;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_runs;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_runs;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_startIndex;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_startIndex;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_string;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_string;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_substring;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_substring;
   static late CreatedRef Function(Env env, UnownedRef _this, OutCreatedRef _exn)
-  f__iota_get_Foundation_AttributedSubstring_unicodeScalars;
+  f__iota_get_FishyJoesCommonRuntime_AttributedSubstring_unicodeScalars;
 }

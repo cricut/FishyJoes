@@ -19,13 +19,64 @@ env:
   DOTNET_VERSION: '8.0.x'
 
 jobs:
+  iota-version:
+    name: "Determine version"
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Determine version
+        id: version
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euxo pipefail
+
+          SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+
+          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+              VERSION="$RELEASE_TAG"
+          else
+              VERSION=${GITHUB_REF#refs/*/}
+          fi
+
+          if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
+              if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+                  echo "Unsupported release tag '$VERSION'" >&2
+                  exit 1
+              fi
+              VERSION="0.0.1-$(git rev-parse --short HEAD)"
+          fi
+
+          echo "Detected Version is '$VERSION'"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
   build-iota-mac:
     name: "macOS: Build Iota Runtime"
     runs-on: macos-26
+    needs:
+      - iota-version
+    env:
+      VERSION: ${{ needs.iota-version.outputs.version }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
+      - name: Python stamp version
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd python-runtime
+          uv version "$VERSION"
 
       - name: Build FishyJoesIotaRuntime
         shell: zsh {0}
@@ -38,13 +89,18 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: mac_generated
-          path: .build/apple/release/libFishyJoesIotaRuntime.dylib
+          path: |
+            .build/apple/release/libFishyJoesIotaRuntime.dylib
+            python-runtime/dist/fishyjoes_runtime-*.whl
           if-no-files-found: error
 
   build-iota-ubuntu:
     name: "Ubuntu: Build Iota Runtime"
     runs-on: ubuntu-22.04
+    needs:
+      - iota-version
     env:
+      VERSION: ${{ needs.iota-version.outputs.version }}
       LIB_DIR: .build/linux-iota-libs
     steps:
       - name: Checkout
@@ -53,12 +109,33 @@ jobs:
       - name: Set up Swift
         uses: ./.github/actions/setup-swift
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
       - name: Configure build environment
         run: |
           set -eux
 
           sudo apt-get update
           sudo apt-get install -y zsh
+
+      - name: Python stamp version
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd python-runtime
+          uv version "$VERSION"
+
+      - name: Copy swift runtime
+        shell: zsh {0}
+        run: |
+          set -euxo pipefail
+
+          mkdir -p $LIB_DIR python-runtime/src/fishyjoes_runtime/native/
+
+          FISHYJOES_UBUNTU_DEST=$LIB_DIR ./scripts/copy-linux-swift-stdlib.sh
+          FISHYJOES_UBUNTU_DEST=python-runtime/src/fishyjoes_runtime/native/ ./scripts/copy-linux-swift-stdlib.sh
 
       - name: Build FishyJoesIotaRuntime
         shell: zsh {0}
@@ -67,35 +144,40 @@ jobs:
 
           ./scripts/compile-iota-runtime.sh
 
-      - name: Collect libFishyJoesIotaRuntime and its dependencies
+      - name: Copy libFishyJoesIotaRuntime
         shell: zsh {0}
         run: |
           set -euxo pipefail
 
-          mkdir -p $LIB_DIR
-
           binPath="$(swift build --configuration release --show-bin-path)"
           cp -dv $binPath/libFishyJoesIotaRuntime.so $LIB_DIR
-          FISHYJOES_UBUNTU_DEST=$LIB_DIR ./scripts/copy-linux-swift-stdlib.sh
 
       - name: Upload library
         uses: actions/upload-artifact@v7
         with:
           name: ubuntu_generated
-          path: .build/linux-iota-libs
+          path: |
+            .build/linux-iota-libs
+            python-runtime/dist/fishyjoes_runtime-*.whl
           if-no-files-found: error
 
   build-iota-windows:
     name: "Windows: Build Iota Runtime"
     runs-on: windows-2025
+    needs:
+      - iota-version
     env:
       LIB_DIR: .build/windows-iota-libs
+      VERSION: ${{ needs.iota-version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
       - name: Set up Swift
         uses: ./.github/actions/setup-swift
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
 
       - name: Pre-resolve Required SwiftPM Packages
         continue-on-error: true
@@ -106,6 +188,24 @@ jobs:
           swift package resolve
           swift package resolve
 
+      - name: Python stamp version
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd python-runtime
+          uv version "$VERSION"
+
+      - name: Copy swift runtime
+        shell: bash
+        run: |
+          set -euxo pipefail
+
+          mkdir -p "$LIB_DIR" python-runtime/src/fishyjoes_runtime/native/
+          SWIFT_RUNTIME_DIR="$(realpath "$SDKROOT/../../../.." | sed s#Platforms#Runtimes#g)"
+          cp -R "$SWIFT_RUNTIME_DIR/usr/bin/"*.dll "$LIB_DIR"
+          cp -R "$SWIFT_RUNTIME_DIR/usr/bin/"*.dll python-runtime/src/fishyjoes_runtime/native/
+
       - name: Build FishyJoesIotaRuntime
         shell: bash
         run: |
@@ -113,14 +213,10 @@ jobs:
 
           ./scripts/compile-iota-runtime.sh
 
-      - name: Collect libFishyJoesIotaRuntime and its dependencies
+      - name: Copy libFishyJoesIotaRuntime
         shell: bash
         run: |
           set -euxo pipefail
-
-          mkdir -p "$LIB_DIR"
-          SWIFT_RUNTIME_DIR="$(realpath "$SDKROOT/../../../.." | sed s#Platforms#Runtimes#g)"
-          cp -R "$SWIFT_RUNTIME_DIR/usr/bin/"*.dll "$LIB_DIR"
 
           binPath="$(swift build --configuration release --show-bin-path)"
           cp -R "$binPath/FishyJoesIotaRuntime.dll" "$LIB_DIR"
@@ -129,19 +225,26 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows_generated
-          path: .build/windows-iota-libs
+          path: |
+            .build/windows-iota-libs
+            python-runtime/dist/fishyjoes_runtime-*.whl
           if-no-files-found: error
 
   iota-publish:
-    name: "Publish C# Package and Dart Binaries"
+    name: "Publish C# Package, Dart Binaries, and Python Wheels"
     runs-on: ubuntu-22.04
     needs:
+      - iota-version
       - build-iota-mac
       - build-iota-ubuntu
       - build-iota-windows
     permissions:
       contents: write
       packages: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.iota-version.outputs.version }}
+      DART_PUBLISH_TAG: ${{ needs.iota-version.outputs.version }}-dart-publish
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -157,11 +260,22 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
+
       - name: Configure build environment
         run: |
           set -euxo pipefail
           sudo apt-get update
           sudo apt-get install -y zsh
+
+      - name: Python stamp version
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd python-runtime
+          uv version "$VERSION"
 
       - name: Retrieve artifacts
         uses: actions/download-artifact@v4
@@ -175,47 +289,25 @@ jobs:
 
           rm -rf c-sharp-runtime/runtimes
           mkdir -p c-sharp-runtime/runtimes/{osx,linux,win}/native
-          cp -dv mac_generated/* c-sharp-runtime/runtimes/osx/native/
-          cp -dv ubuntu_generated/* c-sharp-runtime/runtimes/linux/native/
-          cp -dv windows_generated/* c-sharp-runtime/runtimes/win/native/
+          cp -dv mac_generated/.build/apple/release/* c-sharp-runtime/runtimes/osx/native/
+          cp -dv ubuntu_generated/.build/linux-iota-libs/* c-sharp-runtime/runtimes/linux/native/
+          cp -dv windows_generated/.build/windows-iota-libs/* c-sharp-runtime/runtimes/win/native/
 
           ls -R c-sharp-runtime/
 
           rm -rf dart-runtime/{macos,linux,windows}/native
           mkdir -p dart-runtime/{macos,linux,windows}/native
-          cp -dv mac_generated/* dart-runtime/macos/native/
-          cp -dv ubuntu_generated/* dart-runtime/linux/native/
-          cp -dv windows_generated/* dart-runtime/windows/native/
+          cp -dv mac_generated/.build/apple/release/* dart-runtime/macos/native/
+          cp -dv ubuntu_generated/.build/linux-iota-libs/* dart-runtime/linux/native/
+          cp -dv windows_generated/.build/windows-iota-libs/* dart-runtime/windows/native/
 
-          ls -R dart-runtime
+          ls -R dart-runtime/
 
-      - name: Determine version
-        shell: zsh {0}
-        env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          set -euxo pipefail
+          rm -rf python-runtime/dist
+          mkdir -p python-runtime/dist
+          cp -dv {mac,ubuntu,windows}_generated/python-runtime/dist/*.whl python-runtime/dist/
 
-          SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
-
-          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
-              VERSION="$RELEASE_TAG"
-          else
-              VERSION=${GITHUB_REF#refs/*/}
-          fi
-
-          if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
-            if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
-              echo "Unsupported release tag '$VERSION'" >&2
-              exit 1
-            fi
-
-              VERSION="0.0.1-$(git rev-parse --short HEAD)"
-          fi
-
-          echo "Detected Version is '$VERSION'"
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "PUBLISH_TAG=$VERSION-dart-publish" >> $GITHUB_ENV
+          ls -R python-runtime/dist/
 
       - name: Pack
         shell: zsh {0}
@@ -265,11 +357,11 @@ jobs:
               git commit -m "chore: prepare Dart publish tag for $VERSION"
           fi
 
-          git tag "$PUBLISH_TAG"
+          git tag "$DART_PUBLISH_TAG"
           git show --stat --oneline --decorate HEAD
-          git rev-parse "$PUBLISH_TAG"
+          git rev-parse "$DART_PUBLISH_TAG"
 
-          echo "Publish tag '$PUBLISH_TAG' prepared locally"
+          echo "Publish tag '$DART_PUBLISH_TAG' prepared locally"
 
       - name: Push Dart publish tag
         if: github.event_name == 'release'
@@ -277,12 +369,12 @@ jobs:
         run: |
           set -euxo pipefail
 
-          if git ls-remote --exit-code --tags origin "refs/tags/$PUBLISH_TAG" >/dev/null 2>&1; then
-              echo "Publish tag '$PUBLISH_TAG' already exists"
+          if git ls-remote --exit-code --tags origin "refs/tags/$DART_PUBLISH_TAG" >/dev/null 2>&1; then
+              echo "Publish tag '$DART_PUBLISH_TAG' already exists"
               exit 0
           fi
 
-          git push origin "refs/tags/$PUBLISH_TAG"
+          git push origin "refs/tags/$DART_PUBLISH_TAG"
 
       - name: Upload nuget package
         uses: actions/upload-artifact@v7
@@ -339,3 +431,9 @@ jobs:
 
           # publish flutter NPM package
           npm publish cricut-flutter-fishyjoes-runtime-*.tgz
+
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # release/v1
+        if: github.event_name == 'release'
+        with:
+          packages-dir: python-runtime/dist

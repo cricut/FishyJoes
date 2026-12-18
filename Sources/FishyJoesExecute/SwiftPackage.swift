@@ -281,6 +281,43 @@ extension SwiftPackage.Dependency {
         }
     }
 
+    func versionInPythonRequirementFormat(relativeTo: String?, addIfLocalPath: String = "", flexibleVersions: Bool) -> String? {
+        switch self {
+        case .sourceControl(_, _, .branch):
+            return nil
+        case .sourceControl(_, _, .revision):
+            return nil
+        case .sourceControl(_, _, .upToNextMajor(let baseVersion)):
+            if flexibleVersions {
+                return ">=\(baseVersion),<\(baseVersion.nextMajor)"
+            } else {
+                return "==\(baseVersion)"
+            }
+        case .sourceControl(_, _, .upToNextMinor(let baseVersion)):
+            if flexibleVersions {
+                return ">=\(baseVersion),<\(baseVersion.nextMinor)"
+            } else {
+                return "==\(baseVersion)"
+            }
+        case .sourceControl(_, _, .range(let lowerBound, let upperBound)):
+            if flexibleVersions {
+                return ">=\(lowerBound),<\(upperBound)"
+            } else {
+                return "==\(lowerBound)"
+            }
+        case .sourceControl(_, _, .exact(let version)):
+            return "==\(version)"
+        case .fileSystem:
+            return nil
+        }
+    }
+
+    func pythonUVSource(relativeTo: String?, addIfLocalPath: String = "", flexibleVersions: Bool) -> String? {
+        guard case .fileSystem(_, let absolutePath) = self else { return nil }
+        let localPath = relativeTo.map { relativePath(of: absolutePath, relativeTo: $0) } ?? absolutePath
+        return #"{ path = "\#(localPath)/\#(addIfLocalPath)" }"#
+    }
+
     /// Returns the Dart 3.9+ `tag_pattern` + `version:` pair for a git dependency,
     /// or nil when the requirement can't be expressed as a semver constraint
     /// (branch/revision refs and local filesystem paths).

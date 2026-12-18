@@ -143,61 +143,61 @@ class Primitives {
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeInt8(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyMaybeUInt) -->
+    /// <!-- FishyJoes.export(manyMaybeUInt, python: many_maybe_uint) -->
     static List<int?> get manyMaybeUInt =>
         check((exn) =>
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeUInt(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyMaybeUInt16) -->
+    /// <!-- FishyJoes.export(manyMaybeUInt16, python: many_maybe_uint16) -->
     static List<int?> get manyMaybeUInt16 =>
         check((exn) =>
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeUInt16(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyMaybeUInt32) -->
+    /// <!-- FishyJoes.export(manyMaybeUInt32, python: many_maybe_uint32) -->
     static List<int?> get manyMaybeUInt32 =>
         check((exn) =>
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeUInt32(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyMaybeUInt64) -->
+    /// <!-- FishyJoes.export(manyMaybeUInt64, python: many_maybe_uint64) -->
     static List<int?> get manyMaybeUInt64 =>
         check((exn) =>
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeUInt64(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyMaybeUInt8) -->
+    /// <!-- FishyJoes.export(manyMaybeUInt8, python: many_maybe_uint8) -->
     static List<int?> get manyMaybeUInt8 =>
         check((exn) =>
             consumeCreatedRef<List<int?>>(f__iota_get_TestAPI_Primitives_manyMaybeUInt8(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyUInt) -->
+    /// <!-- FishyJoes.export(manyUInt, python: many_uint) -->
     static List<int> get manyUInt =>
         check((exn) =>
             consumeCreatedRef<List<int>>(f__iota_get_TestAPI_Primitives_manyUInt(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyUInt16) -->
+    /// <!-- FishyJoes.export(manyUInt16, python: many_uint16) -->
     static List<int> get manyUInt16 =>
         check((exn) =>
             consumeCreatedRef<List<int>>(f__iota_get_TestAPI_Primitives_manyUInt16(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyUInt32) -->
+    /// <!-- FishyJoes.export(manyUInt32, python: many_uint32) -->
     static List<int> get manyUInt32 =>
         check((exn) =>
             consumeCreatedRef<List<int>>(f__iota_get_TestAPI_Primitives_manyUInt32(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyUInt64) -->
+    /// <!-- FishyJoes.export(manyUInt64, python: many_uint64) -->
     static List<int> get manyUInt64 =>
         check((exn) =>
             consumeCreatedRef<List<int>>(f__iota_get_TestAPI_Primitives_manyUInt64(Loader.shared.env, exn))
         )
     ;
-    /// <!-- FishyJoes.export(manyUInt8) -->
+    /// <!-- FishyJoes.export(manyUInt8, python: many_uint8) -->
     static List<int> get manyUInt8 =>
         check((exn) =>
             consumeCreatedRef<List<int>>(f__iota_get_TestAPI_Primitives_manyUInt8(Loader.shared.env, exn))
@@ -245,31 +245,31 @@ class Primitives {
             f__iota_get_TestAPI_Primitives_maxInt8(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(maxUInt) -->
+    /// <!-- FishyJoes.export(maxUInt, python: max_uint) -->
     static int get maxUInt =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_maxUInt(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(maxUInt16) -->
+    /// <!-- FishyJoes.export(maxUInt16, python: max_uint16) -->
     static int get maxUInt16 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_maxUInt16(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(maxUInt32) -->
+    /// <!-- FishyJoes.export(maxUInt32, python: max_uint32) -->
     static int get maxUInt32 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_maxUInt32(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(maxUInt64) -->
+    /// <!-- FishyJoes.export(maxUInt64, python: max_uint64) -->
     static int get maxUInt64 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_maxUInt64(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(maxUInt8) -->
+    /// <!-- FishyJoes.export(maxUInt8, python: max_uint8) -->
     static int get maxUInt8 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_maxUInt8(Loader.shared.env, exn)
@@ -317,31 +317,31 @@ class Primitives {
             f__iota_get_TestAPI_Primitives_minInt8(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(minUInt) -->
+    /// <!-- FishyJoes.export(minUInt, python: min_uint) -->
     static int get minUInt =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_minUInt(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(minUInt16) -->
+    /// <!-- FishyJoes.export(minUInt16, python: min_uint16) -->
     static int get minUInt16 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_minUInt16(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(minUInt32) -->
+    /// <!-- FishyJoes.export(minUInt32, python: min_uint32) -->
     static int get minUInt32 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_minUInt32(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(minUInt64) -->
+    /// <!-- FishyJoes.export(minUInt64, python: min_uint64) -->
     static int get minUInt64 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_minUInt64(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(minUInt8) -->
+    /// <!-- FishyJoes.export(minUInt8, python: min_uint8) -->
     static int get minUInt8 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_minUInt8(Loader.shared.env, exn)
@@ -395,31 +395,31 @@ class Primitives {
             f__iota_get_TestAPI_Primitives_zeroInt8(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(zeroUInt) -->
+    /// <!-- FishyJoes.export(zeroUInt, python: zero_uint) -->
     static int get zeroUInt =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_zeroUInt(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(zeroUInt16) -->
+    /// <!-- FishyJoes.export(zeroUInt16, python: zero_uint16) -->
     static int get zeroUInt16 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_zeroUInt16(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(zeroUInt32) -->
+    /// <!-- FishyJoes.export(zeroUInt32, python: zero_uint32) -->
     static int get zeroUInt32 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_zeroUInt32(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(zeroUInt64) -->
+    /// <!-- FishyJoes.export(zeroUInt64, python: zero_uint64) -->
     static int get zeroUInt64 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_zeroUInt64(Loader.shared.env, exn)
         )
     ;
-    /// <!-- FishyJoes.export(zeroUInt8) -->
+    /// <!-- FishyJoes.export(zeroUInt8, python: zero_uint8) -->
     static int get zeroUInt8 =>
         check((exn) =>
             f__iota_get_TestAPI_Primitives_zeroUInt8(Loader.shared.env, exn)
@@ -432,35 +432,35 @@ class Primitives {
         check((OutCreatedRef _exn) => f__iota_TestAPI_Primitives_echoBool(Loader.shared.env, value, _exn))
     ;
 
-    /// <!-- FishyJoes.export(echoUInt8) -->
+    /// <!-- FishyJoes.export(echoUInt8, python: echo_uint8) -->
     static int echoUInt8(
         int value,
     ) =>
         check((OutCreatedRef _exn) => f__iota_TestAPI_Primitives_echoUInt8(Loader.shared.env, value, _exn))
     ;
 
-    /// <!-- FishyJoes.export(echoUInt16) -->
+    /// <!-- FishyJoes.export(echoUInt16, python: echo_uint16) -->
     static int echoUInt16(
         int value,
     ) =>
         check((OutCreatedRef _exn) => f__iota_TestAPI_Primitives_echoUInt16(Loader.shared.env, value, _exn))
     ;
 
-    /// <!-- FishyJoes.export(echoUInt32) -->
+    /// <!-- FishyJoes.export(echoUInt32, python: echo_uint32) -->
     static int echoUInt32(
         int value,
     ) =>
         check((OutCreatedRef _exn) => f__iota_TestAPI_Primitives_echoUInt32(Loader.shared.env, value, _exn))
     ;
 
-    /// <!-- FishyJoes.export(echoUInt64) -->
+    /// <!-- FishyJoes.export(echoUInt64, python: echo_uint64) -->
     static int echoUInt64(
         int value,
     ) =>
         check((OutCreatedRef _exn) => f__iota_TestAPI_Primitives_echoUInt64(Loader.shared.env, value, _exn))
     ;
 
-    /// <!-- FishyJoes.export(echoUInt) -->
+    /// <!-- FishyJoes.export(echoUInt, python: echo_uint) -->
     static int echoUInt(
         int value,
     ) =>
@@ -525,7 +525,7 @@ class Primitives {
         )
     ;
 
-    /// <!-- FishyJoes.export(maybeEchoUInt8) -->
+    /// <!-- FishyJoes.export(maybeEchoUInt8, python: maybe_echo_uint8) -->
     static int? maybeEchoUInt8(
         int? value,
     ) =>
@@ -534,7 +534,7 @@ class Primitives {
         )
     ;
 
-    /// <!-- FishyJoes.export(maybeEchoUInt16) -->
+    /// <!-- FishyJoes.export(maybeEchoUInt16, python: maybe_echo_uint16) -->
     static int? maybeEchoUInt16(
         int? value,
     ) =>
@@ -543,7 +543,7 @@ class Primitives {
         )
     ;
 
-    /// <!-- FishyJoes.export(maybeEchoUInt32) -->
+    /// <!-- FishyJoes.export(maybeEchoUInt32, python: maybe_echo_uint32) -->
     static int? maybeEchoUInt32(
         int? value,
     ) =>
@@ -552,7 +552,7 @@ class Primitives {
         )
     ;
 
-    /// <!-- FishyJoes.export(maybeEchoUInt64) -->
+    /// <!-- FishyJoes.export(maybeEchoUInt64, python: maybe_echo_uint64) -->
     static int? maybeEchoUInt64(
         int? value,
     ) =>
@@ -561,7 +561,7 @@ class Primitives {
         )
     ;
 
-    /// <!-- FishyJoes.export(maybeEchoUInt) -->
+    /// <!-- FishyJoes.export(maybeEchoUInt, python: maybe_echo_uint) -->
     static int? maybeEchoUInt(
         int? value,
     ) =>

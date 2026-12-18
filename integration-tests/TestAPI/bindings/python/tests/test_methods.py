@@ -1,0 +1,44 @@
+import unittest
+
+import testapi
+
+
+class MethodTests(unittest.TestCase):
+    def test_reference_instance_members(self) -> None:
+        methods = testapi.Methods.create()
+
+        self.assertEqual(methods.instance_get, 1234)
+        self.assertEqual(methods.garply, 42901)
+        self.assertEqual(methods.get_instance_get_method(), 2345)
+        self.assertEqual(methods.instance_modifiable, 3456)
+        self.assertEqual(methods.instance_stored, 5678)
+        self.assertEqual(methods.double_plus_good(21, 20.6), 84)
+
+    def test_reference_static_export_as_method_is_callable(self) -> None:
+        self.assertEqual(testapi.Methods.get_static_get_method(), 234)
+
+    def test_reference_instance_property_setters(self) -> None:
+        methods = testapi.Methods.create()
+
+        methods.instance_modifiable = 9001
+        self.assertEqual(methods.instance_modifiable, 9001)
+
+        methods.instance_stored = 6002
+        self.assertEqual(methods.instance_stored, 6002)
+
+    def test_reference_static_property_setters_reach_native(self) -> None:
+        methods = testapi.Methods
+        original_modifiable = methods.get_static_modifiable()
+        original_stored = methods.get_static_stored()
+        try:
+            methods.set_static_modifiable(9001)
+            self.assertEqual(methods.get_static_modifiable(), 9001)
+            methods.set_static_stored(6002)
+            self.assertEqual(methods.get_static_stored(), 6002)
+        finally:
+            methods.set_static_modifiable(original_modifiable)
+            methods.set_static_stored(original_stored)
+
+
+if __name__ == "__main__":
+    unittest.main()

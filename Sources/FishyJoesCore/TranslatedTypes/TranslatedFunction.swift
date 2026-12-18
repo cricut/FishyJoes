@@ -11,7 +11,9 @@ struct TranslatedFunction: TranslatedType {
     let containedNamedTypes: [TranslatedType]
     let kotlinPackage: String? = nil
     let jniType: JNIType
+    let iotaCTypes = IotaCTypes.hostRef
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingModule = Module.runtime
 
     init(parameters: [TranslatedType], returnType: TranslatedType, isAsync: Bool, isThrowing: Bool) {
@@ -33,6 +35,10 @@ struct TranslatedFunction: TranslatedType {
         self.dartType = .function(
             args: parameters.map(\.dartType),
             return: isAsync ? .future(returnType.dartType) : returnType.dartType
+        )
+        self.pythonType = .callable(
+            args: parameters.map(\.pythonType.static),
+            return: isAsync ? .awaitable(returnType.pythonType.static) : returnType.pythonType.static
         )
     }
 
@@ -114,6 +120,26 @@ struct TranslatedFunction: TranslatedType {
             .value(name: "typeName", type: .string) { fragment in
                 fragment.output("\"\(converterType.name)\",")
             },
+        ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        if isAsync {
+            // All of the async setup is done in the translatedFutureFunction's setup
+            return []
+        }
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+        ] + parameters.enumerated().map { (index, param) in
+            .value(name: "arg\(index)_dyn_types", type: param.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(param.pythonType.dynamicsStringAsTuple),")
+            }
+        } + [
+            .value(name: "ret_dyn_types", type: returnType.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(returnType.pythonType.dynamicsStringAsTuple),")
+            }
         ]
     }
 }

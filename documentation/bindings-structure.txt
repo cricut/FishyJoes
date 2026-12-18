@@ -80,8 +80,28 @@ MyGreatLibrary/bindings/
 │   │   └── packages/    // Not committed
 │   └── test/
 │       └── example_test.dart
+├── python/
+│   ├── pyproject.toml    // Workspace project, includes the 2 nested projects
+│   ├── dist/    // Not committed
+│   │   └── mygreatlibrary-0.0.1-py3-none-{platform}.whl
+│   ├── generated/
+│   │   ├── pyproject.toml
+│   │   └── src/
+│   │       └── mygreatlibrary/
+│   │           ├── __init__.py
+│   │           ├── _native.py
+│   │           ├── _declarations.h
+│   │           ├── py.typed
+│   │           ├── Path.py
+│   │           └── native/    // Not committed
+│   │               ├── libMyGreatLibrary.dylib
+│   │               └── libMyGreatLibrary-iota.dylib
+│   └── tests/
+│       ├── pyproject.toml
+│       └── test_example.py
 └── workflows/
     ├── GENERATED-c-sharp.yaml
     ├── GENERATED-dart.yaml
     ├── GENERATED-kotlin.yaml
+    ├── GENERATED-python.yaml
     └── GENERATED-typescript.yaml

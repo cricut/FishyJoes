@@ -28,8 +28,7 @@ class NodePhases: BasePhases, Phases {
                         relativeTo: "bindings/ts/generated/packages/node-native\(platform)",
                         addIfLocalPath: dependency.subPath,
                         flexibleVersions: options.config.flexibleVersions
-                    )
-                    ?? "0.0.1-unknown"
+                    ) ?? "0.0.1-unknown"
                 return #""@cricut/\#(dependency.npm)": "\#(version)""#
             }
             replacements["__NPM_DEPENDENCIES_\(platform)__"] = npmDependencyLines.joined(separator: ",\n    ")
@@ -371,13 +370,12 @@ class NodePhases: BasePhases, Phases {
 
     func testPhase() throws {
         try withDirectory("bindings/ts/tests") {
-            let addEnv = options.codeCoveragePath.map {
-                [
-                    "LLVM_PROFILE_FILE": "\($0)/fishy-joes-test-\(platform)-\(UUID()).profraw",
-                    "NODE_V8_COVERAGE": "\($0)/node",
-                ]
-            } ?? [:]
-            try npm("run", "test-\(platform.nodeExecutionEnvironment)", addEnv: addEnv).run()
+            var env = [String: String]()
+            if let codeCoveragePath = options.codeCoveragePath {
+                env["LLVM_PROFILE_FILE"] = "\(codeCoveragePath)/fishy-joes-test-\(platform)-\(UUID()).profraw"
+                env["NODE_V8_COVERAGE"] = "\(codeCoveragePath)/node"
+            }
+            try npm("run", "test-\(platform.nodeExecutionEnvironment)", addEnv: env).run()
         }
     }
 

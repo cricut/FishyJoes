@@ -124,7 +124,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_stringRange(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(uInt16Range) -->
+        /// <!-- FishyJoes.export(uInt16Range, python: uint16_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<ushort> UInt16Range {
             get {
@@ -138,7 +138,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_uInt16Range(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(uInt32Range) -->
+        /// <!-- FishyJoes.export(uInt32Range, python: uint32_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<uint> UInt32Range {
             get {
@@ -152,7 +152,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_uInt32Range(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(uInt64Range) -->
+        /// <!-- FishyJoes.export(uInt64Range, python: uint64_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<ulong> UInt64Range {
             get {
@@ -166,7 +166,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_uInt64Range(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(uInt8Range) -->
+        /// <!-- FishyJoes.export(uInt8Range, python: uint8_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<byte> UInt8Range {
             get {
@@ -180,7 +180,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_uInt8Range(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(uIntRange) -->
+        /// <!-- FishyJoes.export(uIntRange, python: uint_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<nuint> UIntRange {
             get {
@@ -194,7 +194,7 @@ namespace Cricut.TestAPI {
         private static extern CreatedRef __iota_get_TestAPI_ClosedRanges_uIntRange(IntPtr envRef, out CreatedRef exn);
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt8Range) -->
+        /// <!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<byte> EchoUInt8Range(
             Cricut.FishyJoesRuntime.SwiftClosedRange<byte> range
@@ -211,7 +211,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt16Range) -->
+        /// <!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<ushort> EchoUInt16Range(
             Cricut.FishyJoesRuntime.SwiftClosedRange<ushort> range
@@ -228,7 +228,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt32Range) -->
+        /// <!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<uint> EchoUInt32Range(
             Cricut.FishyJoesRuntime.SwiftClosedRange<uint> range
@@ -245,7 +245,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUInt64Range) -->
+        /// <!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<ulong> EchoUInt64Range(
             Cricut.FishyJoesRuntime.SwiftClosedRange<ulong> range
@@ -262,7 +262,7 @@ namespace Cricut.TestAPI {
         );
 
         /// <summary>
-        /// <!-- FishyJoes.export(echoUIntRange) -->
+        /// <!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->
         /// </summary>
         public static Cricut.FishyJoesRuntime.SwiftClosedRange<nuint> EchoUIntRange(
             Cricut.FishyJoesRuntime.SwiftClosedRange<nuint> range

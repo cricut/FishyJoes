@@ -305,6 +305,9 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up ArrayConverter<Swift.String>...")
     try ArrayConverter<Swift.String>.javaSetup(env: env)
 
+    // print("setting up ArrayConverter<TestAPI.Tree>...")
+    try ArrayConverter<TestAPI.Tree>.javaSetup(env: env)
+
     // print("setting up ArrayConverter<Swift.UInt>...")
     try ArrayConverter<Swift.UInt>.javaSetup(env: env)
 
@@ -589,6 +592,12 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up TestAPI.Methods.TheMethodError...")
     try TestAPI.Methods.TheMethodError.javaSetup(env: env)
 
+    // print("setting up TestAPI.NamingCornerCases.Shade...")
+    try TestAPI.NamingCornerCases.Shade.javaSetup(env: env)
+
+    // print("setting up TestAPI.NamingCornerCases.ShadowBox...")
+    try TestAPI.NamingCornerCases.ShadowBox.javaSetup(env: env)
+
     // print("setting up TestAPI.Primitives.PrimitiveHolder...")
     try TestAPI.Primitives.PrimitiveHolder.javaSetup(env: env)
     nativeMethods = []
@@ -608,6 +617,21 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         fnPtr: unsafeBitCast(java_set_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty, to: UnsafeMutableRawPointer.self)
     ))
     try env.RegisterNatives(TestAPI.Primitives.PrimitiveHolder.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.ReferenceOnlyTypes.Marker...")
+    try TestAPI.ReferenceOnlyTypes.Marker.javaSetup(env: env)
+    nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_hashCode"),
+        signature: bag.add("()I"),
+        fnPtr: unsafeBitCast(TestAPI.ReferenceOnlyTypes.Marker._javaHash, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_swiftEquals"),
+        signature: bag.add("(Lcom/cricut/testapi/ReferenceOnlyTypes$Marker;Lcom/cricut/testapi/ReferenceOnlyTypes$Marker;)Z"),
+        fnPtr: unsafeBitCast(TestAPI.ReferenceOnlyTypes.Marker._javaEquals, to: UnsafeMutableRawPointer.self)
+    ))
+    try env.RegisterNatives(TestAPI.ReferenceOnlyTypes.Marker.javaClass, methods: nativeMethods)
 
     // print("setting up TestAPI.Results.Error...")
     try TestAPI.Results.Error.javaSetup(env: env)
@@ -788,6 +812,11 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up TestAPI.AsyncFunctions...")
     try TestAPI.AsyncFunctions.javaSetup(env: env)
     nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_delayedConst"),
+        signature: bag.add("(J)Lkotlinx/coroutines/Deferred;"),
+        fnPtr: unsafeBitCast(java_TestAPI_AsyncFunctions_delayedConst, to: UnsafeMutableRawPointer.self)
+    ))
     nativeMethods.append(JNINativeMethod(
         name: bag.add("__jni_exercise0"),
         signature: bag.add("(Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Deferred;"),
@@ -1213,6 +1242,16 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     // print("setting up TestAPI.DefaultArguments...")
     try TestAPI.DefaultArguments.javaSetup(env: env)
     nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_describeEnumDefault"),
+        signature: bag.add("(JLcom/cricut/testapi/SimpleEnum;)Ljava/lang/String;"),
+        fnPtr: unsafeBitCast(java_TestAPI_DefaultArguments_describeEnumDefault, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_echoDefaultTolerance"),
+        signature: bag.add("(D)D"),
+        fnPtr: unsafeBitCast(java_TestAPI_DefaultArguments_echoDefaultTolerance, to: UnsafeMutableRawPointer.self)
+    ))
     nativeMethods.append(JNINativeMethod(
         name: bag.add("__jni_echoDefaults"),
         signature: bag.add("(Ljava/lang/Long;Ljava/lang/Long;D)Ljava/lang/String;"),
@@ -1644,6 +1683,36 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         fnPtr: unsafeBitCast(java_get_TestAPI_Methods_staticGetMethod, to: UnsafeMutableRawPointer.self)
     ))
     try env.RegisterNatives(TestAPI.Methods.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.NamingCornerCases...")
+    try TestAPI.NamingCornerCases.javaSetup(env: env)
+    nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_from"),
+        signature: bag.add("()Ljava/lang/String;"),
+        fnPtr: unsafeBitCast(java_TestAPI_NamingCornerCases_from, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_get___dunder__"),
+        signature: bag.add("()J"),
+        fnPtr: unsafeBitCast(java_get_TestAPI_NamingCornerCases___dunder__, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_get__leadingUnderscore"),
+        signature: bag.add("()J"),
+        fnPtr: unsafeBitCast(java_get_TestAPI_NamingCornerCases__leadingUnderscore, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_get_class"),
+        signature: bag.add("()J"),
+        fnPtr: unsafeBitCast(java_get_TestAPI_NamingCornerCases_class, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_keywordArgs"),
+        signature: bag.add("(JJ)J"),
+        fnPtr: unsafeBitCast(java_TestAPI_NamingCornerCases_keywordArgs, to: UnsafeMutableRawPointer.self)
+    ))
+    try env.RegisterNatives(TestAPI.NamingCornerCases.javaClass, methods: nativeMethods)
 
     // print("setting up TestAPI.Primitives...")
     try TestAPI.Primitives.javaSetup(env: env)
@@ -2125,6 +2194,21 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
     ))
     try env.RegisterNatives(TestAPI.Primitives.javaClass, methods: nativeMethods)
 
+    // print("setting up TestAPI.ProtocolFixtures...")
+    try TestAPI.ProtocolFixtures.javaSetup(env: env)
+    nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_describeAProtocol"),
+        signature: bag.add("(Lcom/cricut/testapi/AProtocol;JJ)Ljava/lang/String;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ProtocolFixtures_describeAProtocol, to: UnsafeMutableRawPointer.self)
+    ))
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_returnAProtocol"),
+        signature: bag.add("(Lcom/cricut/testapi/AProtocol;)Lcom/cricut/testapi/AProtocol;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ProtocolFixtures_returnAProtocol, to: UnsafeMutableRawPointer.self)
+    ))
+    try env.RegisterNatives(TestAPI.ProtocolFixtures.javaClass, methods: nativeMethods)
+
     // print("setting up TestAPI.Ranges...")
     try TestAPI.Ranges.javaSetup(env: env)
     nativeMethods = []
@@ -2249,6 +2333,16 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         fnPtr: unsafeBitCast(java_TestAPI_ReferenceEmptyEnum_notGoingToHappen, to: UnsafeMutableRawPointer.self)
     ))
     try env.RegisterNatives(TestAPI.ReferenceEmptyEnum.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.ReferenceOnlyTypes...")
+    try TestAPI.ReferenceOnlyTypes.javaSetup(env: env)
+    nativeMethods = []
+    nativeMethods.append(JNINativeMethod(
+        name: bag.add("__jni_marker"),
+        signature: bag.add("()Lcom/cricut/testapi/ReferenceOnlyTypes$Marker;"),
+        fnPtr: unsafeBitCast(java_TestAPI_ReferenceOnlyTypes_marker, to: UnsafeMutableRawPointer.self)
+    ))
+    try env.RegisterNatives(TestAPI.ReferenceOnlyTypes.javaClass, methods: nativeMethods)
 
     // print("setting up TestAPI.Results...")
     try TestAPI.Results.javaSetup(env: env)
@@ -2967,6 +3061,9 @@ private func jniTypeSetup(env: FishyJoesJavaRuntime.Env) throws {
         fnPtr: unsafeBitCast(java_TestAPI_TestProtocolStruct_xyzzy, to: UnsafeMutableRawPointer.self)
     ))
     try env.RegisterNatives(TestAPI.TestProtocolStruct.javaClass, methods: nativeMethods)
+
+    // print("setting up TestAPI.Tree...")
+    try TestAPI.Tree.javaSetup(env: env)
 
     // print("setting up TestAPI.Tuples...")
     try TestAPI.Tuples.javaSetup(env: env)

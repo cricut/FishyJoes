@@ -7,8 +7,10 @@ struct TranslatedProtocol: TranslatedType {
     let kotlinPackage: String?
     let kotlinName: String
     let jniType: JNIType
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingModule: Module
     let definingTSNamespace: String?
     let isInhabited: Bool
@@ -31,14 +33,15 @@ struct TranslatedProtocol: TranslatedType {
 
         self.sourceType = BetterType(named: type, context: context)
         let module = "\(context.module)_CommonInterface"
-        self.converterType = .named(.init(name: "_\(sourceType.nonNamespacedName)Converter", module: module))
+        self.converterType = .named(.init(name: "_\(sourceType.unqualifiedName)Converter", module: module))
         self.nodeName = typeName
         self.kotlinPackage = context.module.kotlinPackage
         self.kotlinName = typeName
 
         self.jniType = .object(context.kotlinTranslator.javaClassName(nodeName, in: context))
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(exportAnnotation.name))
+        self.pythonType = .class(module: context.module.pythonPackageName, qualifiedName: exportAnnotation.pythonName ?? exportAnnotation.name)
 
         self.definingModule = context.module
         self.definingTSNamespace = context.module.name
@@ -63,210 +66,33 @@ struct TranslatedProtocol: TranslatedType {
 
     func enforceProtocolThrows() {
         if let method = methods.first(where: { !$0.isThrowing }) {
-            fatalErr("☠️ Error on \(sourceType.name).\(method.name): All Protocol methods exported through FishyJoes must be throwing, it's the law 👮!")
+            fatalErr("Error on \(sourceType.name).\(method.name): All Protocol methods exported through FishyJoes must be throwing.")
         }
 
         if let field = fields.first(where: { !$0.isThrowing }) {
-            fatalErr("☠️ Error on \(sourceType.name).\(field.name): All Protocol properties exported through FishyJoes must be throwing, it's the law 👮!")
+            fatalErr("Error on \(sourceType.name).\(field.name): All Protocol properties exported through FishyJoes must be throwing.")
         }
     }
 
     func enforceNoProtocolSetters() {
         if let field = fields.first(where: { $0.isMutable }) {
-            fatalErr("☠️ Error on \(sourceType.name).\(field.name): No setters allowed in protocols because the Swift language does not allow them to throw, it's the law 👮! Use a function instead.")
+            fatalErr("Error on \(sourceType.name).\(field.name): No setters allowed in protocols because the Swift language does not allow them to throw. Use a function instead.")
         }
     }
 
     func enforceNoProtocolStatics() {
         if let field = fields.first(where: { $0.isStatic }) {
-            fatalErr("☠️ Error on \(sourceType.name).\(field.name): No static properties allowed in protocols because other languages do not generally support them, it's the law 👮!")
+            fatalErr("Error on \(sourceType.name).\(field.name): No static properties allowed in protocols because other languages do not generally support them.")
         }
         if let method = methods.first(where: { $0.isStatic }) {
-            fatalErr("☠️ Error on \(sourceType.name).\(method.name): No static methods allowed in protocols because other languages do not generally support them, it's the law 👮!")
+            fatalErr("Error on \(sourceType.name).\(method.name): No static methods allowed in protocols because other languages do not generally support them.")
         }
     }
 
     func enforceNoProtocolMutatingFunctions() {
         if let method = methods.first(where: { $0.isMutating }) {
-            fatalErr("☠️ Error on \(sourceType).\(method.name): No mutating functions on protocols because there are some edge cases that we don't want to support, it's the law 👮!")
+            fatalErr("Error on \(sourceType).\(method.name): No mutating functions on protocols because there are some edge cases that we don't want to support.")
         }
-    }
-
-    func dartSetupDelegates(in context: FishyJoesContext) -> [String] {
-        var lines: [String] = []
-        lines.append("typedef _\(sourceType.genericBaseName.mangledName)Constructor = \(dartType.ffiCreatedName) Function(")
-        lines.append("    ffi.Pointer ref,")
-        lines.append("    OutCreatedRef exn")
-        lines.append(");")
-        for field in fields {
-            let resolved = context.resolve(type: field.type)
-            let commonName = "_\(sourceType.genericBaseName.mangledName)_\(field.name)"
-            lines.append("typedef \(commonName)Getter = \(resolved.dartType.ffiCreatedTag) Function(\(dartType.ffiUnownedTag) obj, OutCreatedRef exn);")
-            if field.isMutable {
-                lines.append("typedef \(commonName)Setter = ffi.Void Function(\(dartType.ffiUnownedTag) obj, \(resolved.dartType.ffiConsumedTag) newValue, OutCreatedRef exn);")
-            }
-        }
-        for method in methods {
-            let returnType = context.resolve(type: method.returnType)
-            let commonName = "_\(sourceType.genericBaseName.mangledName)_\(method.callName)"
-            let params = method.parameters.map {
-                let resolved = context.resolve(type: $0.type)
-                return "\(resolved.dartType.ffiUnownedTag) \($0.name)"
-            }
-            let paramsStr = params.isEmpty ? "" : "\(params.joined(separator: ", ")),"
-            lines.append("typedef \(commonName) = \(returnType.dartType.ffiCreatedTag) Function(\(dartType.ffiUnownedTag) obj, \(paramsStr) OutCreatedRef exn);")
-        }
-        return lines
-    }
-
-    func dartSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<DartClass.DartType>] {
-        var setupParams = [ForeignSetupParameter<DartClass.DartType>]()
-
-        let constructorType = "_\(sourceType.genericBaseName.mangledName)Constructor"
-
-        setupParams.append(
-            .value(
-                name: "constructor",
-                type: .named(package: nil, name: "ffi.Pointer<ffi.NativeFunction<\(constructorType)>>")
-            ) { fragment in
-                // only the ffi_new is in the ExternalWitness. The rest of the ffis are in the AProtocol_FfiHooks extension to AProtocol
-                fragment.output("ffi.Pointer.fromFunction(\(context.module.name).\(iotaExternalWitnessClassName).ffi_new),")
-            }
-        )
-
-        for field in fields {
-            let resolved = context.resolve(type: field.type)
-            let commonName = "_\(sourceType.genericBaseName.mangledName)_\(field.name)"
-            let getType = "\(commonName)Getter"
-
-            setupParams.append(
-                .value(
-                    name: "get_\(field.name)",
-                    type: .named(package: nil, name: "ffi.Pointer<ffi.NativeFunction<\(getType)>>")
-                ) { fragment in
-                    let defaultValue = resolved.dartType.defaultReturnValue.map { ", \($0)" } ?? ""
-                    fragment.output("ffi.Pointer.fromFunction(\(dartType.name())_FfiHooks.ffi_get_\(field.exportAnnotation?.name ?? field.name)\(defaultValue)),")
-                }
-            )
-        }
-
-        for method in methods {
-            let resolvedReturn = context.resolve(type: method.returnType)
-            let commonName = "_\(sourceType.genericBaseName.mangledName)_\(method.callName)"
-
-            setupParams.append(
-                .value(
-                    name: method.callName,
-                    type: .named(package: nil, name: "ffi.Pointer<ffi.NativeFunction<\(commonName)>>")
-                ) { fragment in
-                    let defaultValue = resolvedReturn.dartType.defaultReturnValue.map { ", \($0)" } ?? ""
-                    if method.isDefaultImplementation {
-                        fragment.output("ffi.Pointer.fromFunction(\(dartType.name())_DefaultImplementations.ffi_\(method.callName)\(resolvedReturn.dartType.defaultReturnValue.map { ", \($0)" } ?? "")),")
-                    } else {
-                        fragment.output("ffi.Pointer.fromFunction(\(dartType.name())_FfiHooks.ffi_\(method.callName)\(defaultValue)),")
-                    }
-                }
-            )
-        }
-
-        return setupParams
-    }
-
-    func cSharpSetupDelegates(in context: FishyJoesContext) -> [String] {
-        var lines: [String] = []
-        let created = cSharpType.pInvokeCreatedName
-        lines += created.returnMark
-        lines.append("delegate \(created.name) _\(converterType.genericBaseName.mangledName)Constructor(")
-        lines.append("    ConsumedRef ptr,")
-        lines.append("    out CreatedRef exn")
-        lines.append(");")
-        // All fields in protocols treated as methods with "Get" prefix because of C# tradition; and we can only do `get throws` for computed properties in Swift because there's no `set throws`.
-        for field in fields {
-            let resolved = context.resolve(type: field.type)
-            let commonName = "_\(converterType.genericBaseName.mangledName)_Get\(field.name)"
-            let created = resolved.cSharpType.pInvokeCreatedName
-            lines += created.returnMark
-            lines.append("delegate \(created.name) \(commonName)(\(cSharpType.pInvokeUnownedName) obj, out CreatedRef exn);")
-        }
-        for method in methods {
-            let resolvedReturnType = context.resolve(type: method.returnType)
-            let commonName = "_\(converterType.genericBaseName.mangledName)_\(method.callName)"
-            let created = resolvedReturnType.cSharpType.pInvokeCreatedName
-            lines += created.returnMark
-            var line = "delegate \(created.name) \(commonName)(\(cSharpType.pInvokeUnownedName) obj, "
-            for parameter in method.parameters {
-                let resolved = context.resolve(type: parameter.type)
-                line.append("\(resolved.cSharpType.name) \(parameter.name), ")
-            }
-            line.append("out CreatedRef exn);")
-            lines.append(line)
-        }
-        return lines
-    }
-
-    func cSharpSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<String>] {
-        let constructorType = "_\(converterType.genericBaseName.mangledName)Constructor"
-        var foreignSetupParameters = [ForeignSetupParameter<String>]()
-
-        foreignSetupParameters.append(
-            .value(
-                name: "constructor",
-                type: constructorType
-            ) { fragment in
-                fragment.outputBlock("bag<\(constructorType)>((ConsumedRef ptr, out CreatedRef exn) => Catching(out exn, () => {", closeWith: "})),") {
-                    fragment.output("return new CreatedRef(new \(cSharpType.package ?? context.module.name).ExternalWitness_\(cSharpType.unqualifiedName)(ptr));")
-                }
-            }
-        )
-
-        let fieldsParameters = fields.map { field -> ForeignSetupParameter in
-            let resolved = context.resolve(type: field.type)
-            let commonName = "_\(converterType.genericBaseName.mangledName)_Get\(field.name)"
-            return
-                .value(
-                    name: "Get\(field.name)",
-                    type: commonName
-                ) { fragment in
-                    // All fields in protocols are asMethod Get only
-                    fragment.outputBlock("bag<\(commonName)>((\(cSharpType.pInvokeUnownedName) obj, out CreatedRef exn) => Catching(out exn, () =>", closeWith: ")),") {
-                        let grab = "obj.Peek<\(cSharpType.name)>().Get\(CSharpClass.deforbidify(upperCaseFirst(field.exportAnnotation?.name ?? field.name)))()"
-                        if resolved.cSharpType.isObject {
-                            fragment.output("new CreatedRef(\(grab))")
-                        } else {
-                            fragment.output("\(grab)")
-                        }
-                    }
-                }
-        }
-        foreignSetupParameters.append(contentsOf: fieldsParameters)
-
-        let methodsParameters = methods.map { method -> ForeignSetupParameter in
-            let commonName = "_\(converterType.genericBaseName.mangledName)_\(method.callName)"
-            return .value(
-                name: method.callName,
-                type: commonName
-            ) { fragment in
-                let resolvedReturnType = context.resolve(type: method.returnType)
-                var line = "bag<\(commonName)>((\(cSharpType.pInvokeUnownedName) obj, "
-                for parameter in method.parameters {
-                    let resolved = context.resolve(type: parameter.type)
-                    line.append("\(resolved.cSharpType.name) \(parameter.name), ")
-                }
-                line.append("out CreatedRef exn) => Catching(out exn, () => ")
-                fragment.outputBlock(line, closeWith: ")),") {
-                    let grab = "obj.Peek<\(cSharpType.name)>().\(CSharpClass.deforbidify(upperCaseFirst(method.callName)))(\(method.parameters.map { $0.name }.joined(separator: ", ")))"
-                    if resolvedReturnType.cSharpType.isObject {
-                        fragment.output("new CreatedRef(\(grab))")
-                    } else {
-                        fragment.output("\(grab)")
-                    }
-                    fragment.blankLine()
-                }
-            }
-        }
-        foreignSetupParameters.append(contentsOf: methodsParameters)
-
-        return foreignSetupParameters
     }
 
     func definitionFragments(in context: FishyJoesContext) -> [SourceFragment] {
@@ -280,7 +106,7 @@ struct TranslatedProtocol: TranslatedType {
     func commonDefinitionFragment(in context: FishyJoesContext) -> SourceFragment {
         let fragment = context.swiftFragment("CommonInterface/\(converterType.name).swift")
 
-        fragment.outputBlock("public enum \(converterType.nonNamespacedName) {") {
+        fragment.outputBlock("public enum \(converterType.unqualifiedName) {") {
             fragment.output("public typealias SwiftType = \(sourceType.name)")
         }
 
@@ -302,7 +128,7 @@ struct TranslatedProtocol: TranslatedType {
             guard let name = (defaultField?.name ?? defaultMethod?.callName) else {
                 fatalErr("Need a name")
             }
-            fragment.outputBlock("public struct \(sourceType.nonNamespacedName)_sans_\(name): \(sourceType.name) {", closeWith: "}") {
+            fragment.outputBlock("public struct \(sourceType.unqualifiedName)_sans_\(name): \(sourceType.name) {", closeWith: "}") {
                 fragment.output("public let wrapped: \(sourceType.name)")
 
                 fragment.blankLine()
@@ -370,7 +196,7 @@ struct TranslatedProtocol: TranslatedType {
             ]
         )
 
-        fragment.outputBlock("struct _Node\(sourceType.nonNamespacedName): \(sourceType.name) {") {
+        fragment.outputBlock("struct _Node\(sourceType.unqualifiedName): \(sourceType.name) {") {
             fragment.output("let _nodeWitness: NodeReference")
             fragment.blankLine()
 
@@ -431,7 +257,7 @@ struct TranslatedProtocol: TranslatedType {
                         fragment.output("return try Box<\(sourceType.name)>.takeUnretainedOpaque(nonNilPointer).value")
                     }
                     fragment.outputBlock(" else {") {
-                        fragment.outputBlock("return _Node\(sourceType.nonNamespacedName)(") {
+                        fragment.outputBlock("return _Node\(sourceType.unqualifiedName)(") {
                             fragment.output("_nodeWitness: try NodeReference(env: env, value: value)")
                         }
                     }
@@ -519,7 +345,7 @@ struct TranslatedProtocol: TranslatedType {
                 fragment.outputBlock("try mergeDefinitionInto(") {
                     fragment.output("env: env,")
                     fragment.output("module: module,")
-                    fragment.output("path: \"\(sourceType.nonNamespacedName)\",")
+                    fragment.output("path: \"\(sourceType.unqualifiedName)\",")
                     fragment.output("nodeClass: coreObject")
                 }
                 fragment.blankLine()
@@ -579,7 +405,7 @@ struct TranslatedProtocol: TranslatedType {
             additionalImports: ["FishyJoesIotaRuntime", "\(context.module.name)_CommonInterface"]
         )
 
-        let foreignProtocolType = "_Iota\(sourceType.nonNamespacedName)"
+        let foreignProtocolType = "_Iota\(sourceType.unqualifiedName)"
 
         fragment.outputBlock("struct \(foreignProtocolType): \(sourceType.name) {") {
             fragment.output("let _iotaWitness: IotaReference")
@@ -633,29 +459,80 @@ struct TranslatedProtocol: TranslatedType {
 
         fragment.blankLine()
 
+        let constructorTypedefName = "\(sourceType.name)_ConstructorFn".mangled
+        var typedefs = [
+            "typedef created_host_ref (*\(constructorTypedefName))(consumed_swift_ref ref, created_host_ref* out_exn);"
+        ]
+        var setupArgs = [
+            (name: "envRef", swiftType: "EnvRef", cType: "fishyjoes_env"),
+            (
+                name: "constructorMethod",
+                swiftType: "\(converterType.name)._ConstructorMethod",
+                cType: constructorTypedefName
+            ),
+        ]
+        for field in fields {
+            let resolved = context.resolve(type: field.type)
+            let getterTypedefName = "\(sourceType.name)_\(field.exportAnnotation?.name ?? field.name)_getFn".mangled
+            let setterTypedefName = "\(sourceType.name)_\(field.exportAnnotation?.name ?? field.name)_setFn".mangled
+            typedefs.append(
+                "typedef \(resolved.iotaCTypes.created) (*\(getterTypedefName))(unowned_host_ref obj, created_host_ref *out_exn);"
+            )
+            setupArgs.append(
+                (
+                    name: "\(field.name)Getter",
+                    swiftType: "@escaping @convention(c) (HostObject, _ exn: OutHostException) -> \(resolved.converterType.name).CType",
+                    cType: getterTypedefName
+                )
+            )
+            if field.isMutable {
+                typedefs.append(
+                    "typedef void (*\(setterTypedefName))(unowned_host_ref obj, \(resolved.iotaCTypes.unowned) new_value, created_host_ref *out_exn);"
+                )
+                setupArgs.append(
+                    (
+                        name: "\(field.name)Setter",
+                        swiftType: "@escaping @convention(c) (HostObject, \(resolved.converterType.name).CType, _ exn: OutHostException) -> Void",
+                        cType: setterTypedefName
+                    )
+                )
+            }
+        }
+        for method in methods {
+            let resolvedReturnType = context.resolve(type: method.returnType)
+            let paramParts = [
+                (swift: "HostObject", c: "unowned_host_ref")
+            ] + method.parameters.map { param in
+                    let resolvedParam = context.resolve(type: param.type)
+                    return (swift: "\(resolvedParam.converterType.name).CType", c: resolvedParam.iotaCTypes.consumed)
+            } + [
+                (swift: "OutHostException", c: "created_host_ref *")
+            ]
+            let methodTypedefName = "\(sourceType.name)_\(method.exportAnnotation.name)_methodFn".mangled
+            typedefs.append(
+                "typedef \(resolvedReturnType.iotaCTypes.created) (*\(methodTypedefName))" +
+                    "(\(paramParts.map(\.c).joined(separator: ", ")));"
+            )
+            setupArgs.append(
+                (
+                    name: method.callName,
+                    swiftType: "@escaping @convention(c) (\(paramParts.map(\.swift).joined(separator: ", "))) -> \(resolvedReturnType.converterType.name).CType",
+                    cType: methodTypedefName
+                )
+            )
+        }
+        setupArgs.append((name: "exn", swiftType: "OutHostException", cType: "created_host_ref *"))
+
+        context.iotaTranslator.declareCInterface(
+            preludeLines: typedefs,
+            name: iotaSetupName,
+            args: setupArgs.map { ($0.name, $0.cType) },
+            returnType: "void"
+        )
+
         fragment.output("@_cdecl(\"\(iotaSetupName)\")")
         fragment.outputBlock("public func \(iotaSetupName)(", newLineTerminated: false) {
-            fragment.output("envRef: EnvRef,")
-            fragment.output("constructorMethod: @escaping \(converterType.name)._ConstructorMethod,")
-            for field in fields {
-                let resolved = context.resolve(type: field.type)
-                fragment.output("_ \(field.name)Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> \(resolved.converterType.name).CType,")
-                if field.isMutable {
-                    fragment.output("_ \(field.name)Setter: @escaping @convention(c) (foreignObject, \(resolved.converterType.name).CType, _ exn: foreignOutExn) -> Void,")
-                }
-            }
-            for method in methods {
-                let resolvedReturnType = context.resolve(type: method.returnType)
-                fragment.outputBlock("_ \(method.callName): @escaping @convention(c) (", closeWith: ") -> \(resolvedReturnType.converterType.name).CType,") {
-                    fragment.output("foreignObject,")
-                    for param in method.parameters {
-                        let resolvedParam = context.resolve(type: param.type)
-                        fragment.output("\(resolvedParam.converterType.name).CType,")
-                    }
-                    fragment.output("_ exn: foreignOutExn")
-                }
-            }
-            fragment.output("_ exn: foreignOutExn")
+            fragment.outputMap(setupArgs, separator: ",") { "\($0.name): \($0.swiftType)" }
         }
         fragment.outputBlock(" {") {
             fragment.output("let env = Env(envRef)")
@@ -674,46 +551,46 @@ struct TranslatedProtocol: TranslatedType {
         fragment.blankLine()
 
         fragment.outputBlock("extension \(converterType.name): FishyJoesIotaRuntime.IotaConverter {") {
-            fragment.output("public typealias CType = foreignObject")
+            fragment.output("public typealias CType = HostObject")
 
-            fragment.outputBlock("public typealias _ConstructorMethod = @convention(c) (", closeWith: ") -> foreignObject") {
+            fragment.outputBlock("public typealias _ConstructorMethod = @convention(c) (", closeWith: ") -> HostObject") {
                 fragment.output("_ ref: UnsafeMutableRawPointer,")
-                fragment.output("_ exn: foreignOutExn")
+                fragment.output("_ exn: OutHostException")
             }
             fragment.output("fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()")
             for field in fields {
                 let resolved = context.resolve(type: field.type)
-                fragment.output("fileprivate static let _\(field.name)Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> \(resolved.converterType.name).CType>()")
+                fragment.output("fileprivate static let _\(field.name)Getter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> \(resolved.converterType.name).CType>()")
                 if field.isMutable {
-                    fragment.output("fileprivate static let _\(field.name)Setter = Env.CallbackMap<@convention(c) (foreignObject, \(resolved.converterType.name).CType, _ exn: foreignOutExn) -> Void>()")
+                    fragment.output("fileprivate static let _\(field.name)Setter = Env.CallbackMap<@convention(c) (HostObject, \(resolved.converterType.name).CType, _ exn: OutHostException) -> Void>()")
                 }
             }
             for method in methods {
                 let resolvedReturnType = context.resolve(type: method.returnType)
                 fragment.outputBlock("fileprivate static let _\(method.callName) = Env.CallbackMap<@convention(c) (", closeWith: ") -> \(resolvedReturnType.converterType.name).CType>()") {
-                    fragment.output("foreignObject,")
+                    fragment.output("HostObject,")
                     for param in method.parameters {
                         let resolvedParam = context.resolve(type: param.type)
                         fragment.output("\(resolvedParam.converterType.name).CType,")
                     }
-                    fragment.output("_ exn: foreignOutExn")
+                    fragment.output("_ exn: OutHostException")
                 }
             }
             fragment.blankLine()
 
-            fragment.outputBlock("public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {") {
+            fragment.outputBlock("public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {") {
                 fragment.outputBlock("do {", newLineTerminated: false) {
                     fragment.output("let box = try Box<SwiftType>.peekIota(value, env: env)")
                     fragment.output("return box.value")
                 }
                 fragment.outputBlock(" catch {") {
                     fragment.output("let iotaWitness = try IotaReference(value, env: env)")
-                    fragment.output("return _Iota\(sourceType.nonNamespacedName)(_iotaWitness: iotaWitness)")
+                    fragment.output("return _Iota\(sourceType.unqualifiedName)(_iotaWitness: iotaWitness)")
                 }
             }
             fragment.blankLine()
 
-            fragment.outputBlock("public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {") {
+            fragment.outputBlock("public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {") {
                 fragment.outputBlock("try env.check { exn in", closeWith: "}") {
                     fragment.outputBlock("_constructorMethod[env](") {
                         fragment.output("Box(value).retainedOpaque(),")
@@ -725,6 +602,7 @@ struct TranslatedProtocol: TranslatedType {
 
         registerDartClass(context: context)
         registerCSharpClass(context: context)
+        registerPythonClass(context: context)
 
         return fragment
     }
@@ -735,7 +613,7 @@ struct TranslatedProtocol: TranslatedType {
             additionalImports: ["FishyJoesJavaRuntime", "\(context.module.name)_CommonInterface"]
         )
 
-        let foreignProtocolType = "_Java\(sourceType.nonNamespacedName)"
+        let foreignProtocolType = "_Java\(sourceType.unqualifiedName)"
 
         var methodIDs: [(idHandle: String, name: String, signature: String)] = []
         let defaultMethods = methods.filter { !$0.isAsync && $0.isDefaultImplementation }
@@ -923,8 +801,7 @@ struct TranslatedProtocol: TranslatedType {
                 documentation: documentation,
                 name: kotlinName,
                 fields: interfaceFields,
-                methods: interfaceMethods,
-                conformances: Set(exportedConformances(in: context).map { $0.kotlinType})
+                methods: interfaceMethods
             ).conforming(to: exportedConformances(in: context), context: context)
         )
 
@@ -951,91 +828,5 @@ struct TranslatedProtocol: TranslatedType {
         )
 
         return [fragment]
-    }
-
-    func registerCSharpClass(context: FishyJoesContext) {
-        let (protocolFields, protocolMethods) = CSharpClass.separate(
-            fieldsAndMethods:
-                fields.flatMap {
-                    context.cSharp(field: $0, of: self, useNativeName: false)
-                } + methods.compactMap {
-                    context.cSharp(method: $0, of: self)
-                }
-        )
-
-        context.add(
-            cSharpClass: CSharpProtocolClass(
-                module: context.module,
-                documentation: documentation,
-                name: cSharpType.name,
-                fields: protocolFields,
-                methods: protocolMethods,
-                conformances: Set(exportedConformances(in: context).map { $0.cSharpType})
-            )
-        )
-
-        let (externalWitnessFields, externalWitnessMethods) = CSharpClass.separate(
-            fieldsAndMethods:
-                fields.flatMap {
-                    context.cSharp(field: $0, of: self, useNativeName: false)
-                } + methods.filter { !$0.isDefaultImplementation }.compactMap {
-                    context.cSharp(method: $0, of: self)
-                }
-        )
-
-        context.add(
-            cSharpClass: CSharpProductClass(
-                module: context.module,
-                documentation: documentation,
-                name: "\(cSharpType.package ?? "Cricut.\(context.module.name)").\(iotaExternalWitnessClassName)",
-                constructor: .reference,
-                fields: externalWitnessFields,
-                methods: externalWitnessMethods,
-                conformances: [context.resolve(type: sourceType).cSharpType]
-                // [CSharpClass.CSType.named(package: sourceType.module, name: sourceType.nonNamespacedName)]
-            )
-        )
-    }
-
-    func registerDartClass(context: FishyJoesContext) {
-        let (protocolFields, protocolMethods) = DartClass.separate(
-            fieldsAndMethods:
-                fields.compactMap {
-                    context.dart(field: $0, of: self, useNativeName: false)
-                } + methods.compactMap {
-                    context.dart(method: $0, of: self)
-                }
-        )
-
-        context.add(
-            dartClass: DartProtocolClass(
-                module: context.module,
-                documentation: documentation,
-                name: dartType.name(),
-                fields: protocolFields,
-                methods: protocolMethods,
-                conformances: Set(exportedConformances(in: context).map { $0.dartType})
-            )
-        )
-
-        let (externalWitnessFields, externalWitnessMethods) = DartClass.separate(
-            fieldsAndMethods:
-                fields.compactMap {
-                    context.dart(field: $0, of: self, useNativeName: false)
-                } + methods.filter { !$0.isDefaultImplementation }.compactMap {
-                    context.dart(method: $0, of: self)
-                }
-        )
-        context.add(
-            dartClass: DartProductClass(
-                module: context.module,
-                documentation: documentation,
-                name: "\(context.module.name).\(iotaExternalWitnessClassName)",
-                constructor: .reference,
-                fields: externalWitnessFields,
-                methods: externalWitnessMethods,
-                conformances: [dartType]
-            )
-        )
     }
 }

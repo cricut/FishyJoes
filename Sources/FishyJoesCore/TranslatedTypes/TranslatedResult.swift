@@ -5,8 +5,10 @@ struct TranslatedResult: TranslatedType {
     let kotlinName: String
     let kotlinPackage: String? = "com.cricut.fishyjoes.runtime"
     let containedNamedTypes: [TranslatedType]
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let jniType = JNIType.object("com/cricut/fishyjoes/runtime/TypedResult")
     let definingModule = Module.runtime
 
@@ -21,6 +23,13 @@ struct TranslatedResult: TranslatedType {
             name: "Result<\(success.cSharpType.name), \(failure.cSharpType.name)>"
         )
         self.dartType = .result(success.dartType, failure.dartType)
+        self.pythonType = .init(
+            static: .named(module: "fishyjoes_runtime", namespaces: [], name: "Result", genericArgs: [success.pythonType.static, failure.pythonType.static]),
+            dynamics: [
+                .init(module: "fishyjoes_runtime", namespaces: [], name: "ResultSuccess"),
+                .init(module: "fishyjoes_runtime", namespaces: [], name: "ResultFailure"),
+            ]
+        )
     }
 
     var sourceType: BetterType {
@@ -47,6 +56,20 @@ struct TranslatedResult: TranslatedType {
             .type(typeValue: failure.dartType),
             .value(name: "typeName", type: .string) { fragment in
                 fragment.output("\"\(converterType.name)\",")
+            },
+        ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+            .value(name: "success_dyn_types", type: success.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(success.pythonType.dynamicsStringAsTuple),")
+            },
+            .value(name: "failure_dyn_types", type: failure.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(failure.pythonType.dynamicsStringAsTuple),")
             },
         ]
     }

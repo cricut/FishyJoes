@@ -5,7 +5,7 @@ import java.lang.Exception
 import kotlinx.coroutines.*
 
 /**
- * <!-- FishyJoes.export(URLs) -->
+ * <!-- FishyJoes.export(URLs, python: Urls) -->
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 sealed class URLs {

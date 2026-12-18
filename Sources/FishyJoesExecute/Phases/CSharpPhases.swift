@@ -7,23 +7,25 @@ class CSharpPhases: IotaPhases, Phases {
         replacements["__LIBRARY_CSPROJ_UUID__"] = UUID(deterministicFrom: "Cricut.\(options.config.module).csproj").uuidString
         replacements["__TESTS_CSPROJ_UUID__"] = UUID(deterministicFrom: "Cricut.\(options.config.module).Tests.csproj").uuidString
 
-        let csProjDependencies = [
-            (swift: "FishyJoes", nupkgsPath: "c-sharp-runtime/nupkgs", nuget: "Cricut.FishyJoesRuntime")
-        ] + options.config.requiredModules.map {
-            (swift: $0, nupkgsPath: "bindings/c-sharp/nupkgs", nuget: "Cricut.\($0)")
+        let csProjDependencies = [CSharpNuGetDependency(
+            swift: "FishyJoes",
+            nupkgsPath: "c-sharp-runtime/nupkgs",
+            nuget: "Cricut.FishyJoesRuntime"
+        )] + options.config.requiredModules.map {
+            CSharpNuGetDependency(swift: $0, nupkgsPath: "bindings/c-sharp/nupkgs", nuget: "Cricut.\($0)")
         }
         let csProjDependencyLines = {
             var dependencyPaths: [String] = []
-            let deps = csProjDependencies.map {
-                guard let dependency = options.packageInfo?.dependencyMap[$0.swift] else {
-                    return #"<ItemGroup><PackageReference Include="\#($0.nuget)" Version="[0.0.1-unknown]" /></ItemGroup>"#
+            let deps = csProjDependencies.map { cSharpDependency in
+                guard let swiftDependency = options.packageInfo?.dependencyMap[cSharpDependency.swift] else {
+                    return #"<ItemGroup><PackageReference Include="\#(cSharpDependency.nuget)" Version="[0.0.1-unknown]" /></ItemGroup>"#
                 }
-                if let version = dependency.versionInNugetFormat(flexibleVersions: options.config.flexibleVersions) {
-                    return #"<ItemGroup><PackageReference Include="\#($0.nuget)" Version="\#(version)" /></ItemGroup>"#
+                if let version = swiftDependency.versionInNugetFormat(flexibleVersions: options.config.flexibleVersions) {
+                    return #"<ItemGroup><PackageReference Include="\#(cSharpDependency.nuget)" Version="\#(version)" /></ItemGroup>"#
                 } else {
-                    let path = relativePath(of: dependency.localPath, relativeTo: "bindings/c-sharp/generated/Cricut.\(options.config.module)/")
-                    dependencyPaths.append("$(MSBuildThisFileDirectory)\(path)/\($0.nupkgsPath)")
-                    return #"<ItemGroup><PackageReference Include="\#($0.nuget)" Version="[0.0.1-unknown]" /></ItemGroup>"#
+                    let path = relativePath(of: swiftDependency.localPath, relativeTo: "bindings/c-sharp/generated/Cricut.\(options.config.module)/")
+                    dependencyPaths.append("$(MSBuildThisFileDirectory)\(path)/\(cSharpDependency.nupkgsPath)")
+                    return #"<ItemGroup><PackageReference Include="\#(cSharpDependency.nuget)" Version="[0.0.1-unknown]" /></ItemGroup>"#
                 }
             }
 
@@ -54,15 +56,26 @@ class CSharpPhases: IotaPhases, Phases {
             // dotnet caches "package doesn't exist" for an annoyingly long time. This still caches the large downloads.
             // This seems consistently flaky on clean checkouts, so try multiple times
             var restoreSucceeded = false
-            for _ in 0..<2 {
+            for attempt in 0..<3 {
+                if attempt > 0 {
+                    Log.info("retrying...")
+                }
                 if cmd("dotnet", "restore", "--no-cache", solution).runBool() {
                     restoreSucceeded = true
                     break
                 }
+                Log.error("dotnet restore attempt failed")
             }
             guard restoreSucceeded else {
-                Log.error("dotnet restore failed after multiple attempts")
-                fatalError()
+                fatalError(
+                    """
+                        `dotnet restore --no-cache \(solution)` failed repeatedly.
+                        See earlier error messages reported by nuget.
+                        Deterministic NU1608 version conflicts may mean conflicting FishyJoes versions.
+                        Intermittent failures on clean checkouts are NuGet being flaky.
+                        Check package-feed availability and NUGET_AUTH_TOKEN/GITHUB_TOKEN, then retry.
+                        """
+                )
             }
 
             var args = ["build", solution]
@@ -102,10 +115,10 @@ class CSharpPhases: IotaPhases, Phases {
         // TODO: fix this to use dotnet's package exclusion instead of using rm
         var dependencyBindingsPaths: [String: String] = [options.config.module: "."]
         for moduleName in options.config.requiredModules {
-            guard let dependencyPath = options.packageInfo.dependencyMap[moduleName]?.localPath else {
+            guard let dependency = options.packageInfo.dependencyMap[moduleName] else {
                 fatalError("Couldn't locate \(moduleName) in Package.swift, but it's required by fishyjoes.json")
             }
-            dependencyBindingsPaths[moduleName] = dependencyPath
+            dependencyBindingsPaths[moduleName] = dependency.localPath
         }
         var dependencyXDLs = Set<String>()
         // Locate dependencies yaml files
@@ -133,4 +146,10 @@ class CSharpPhases: IotaPhases, Phases {
             "--output", "bindings/c-sharp/nupkgs"
         ).run()
     }
+}
+
+private struct CSharpNuGetDependency {
+    let swift: String
+    let nupkgsPath: String
+    let nuget: String
 }

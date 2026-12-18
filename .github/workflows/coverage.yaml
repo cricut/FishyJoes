@@ -21,6 +21,7 @@ env:
   DOTNET_VERSION: '8.0.x'
   GITHUB_USER: ${{ github.actor }}
   GITHUB_TOKEN: ${{ github.token }}
+  FISHYJOES: '1'
 
 jobs:
   coverage:
@@ -51,6 +52,9 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9  # v9.0.0
 
       - name: Install tools
         shell: zsh {0}
@@ -91,13 +95,16 @@ jobs:
           reports: "\
             coverage-data/lcov.info;\
             coverage-data/jacoco-*/test/jacocoTestReport.xml;\
-            coverage-data/integration-tests-c-sharp.xml"
+            coverage-data/integration-tests-c-sharp.xml;\
+            coverage-data/integration-tests-python.xml"
           filefilters: "+*;-.build/*"
           sourcedirs: "\
             kotlin-runtime/src/main/kotlin/com/cricut/fishyjoes/runtime;\
             kotlin-runtime/src/test/kotlin/com/cricut/fishyjoes/runtime;\
             integration-tests/TestAPI/bindings/kotlin/generated/src/main/kotlin/com/cricut/testapi;\
-            integration-tests/TestAPI/bindings/kotlin/src/test/kotlin/com/cricut/testapi"
+            integration-tests/TestAPI/bindings/kotlin/src/test/kotlin/com/cricut/testapi;\
+            integration-tests/TestAPI/bindings/python;\
+            python-runtime/src"
           targetdir: "CoverageReport"
 
           reporttypes: "MarkdownSummaryGithub;MarkdownDeltaSummary;Cobertura;Badges;Html_Dark"
@@ -164,6 +171,12 @@ jobs:
               body += '### Code Coverage Report\n⚠️ No coverage data found — check that test results were cached correctly.\n\n';
             }
             body += `[Download full report]( ${process.env.COVERAGE_DOWNLOAD_URL} )\n`;
+
+            const maxCommentLength = 65536;
+            if (body.length > maxCommentLength) {
+              const footer = `\n\n---\n\nCoverage comment truncated because GitHub comments are limited to ${maxCommentLength} characters. [Download full report]( ${process.env.COVERAGE_DOWNLOAD_URL} )\n`;
+              body = body.slice(0, maxCommentLength - footer.length) + footer;
+            }
 
             const { data: comments } = await github.rest.issues.listComments({
               issue_number: context.issue.number,

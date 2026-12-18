@@ -6,8 +6,10 @@ struct TranslatedURL: TranslatedType {
     let kotlinPackage: String? = "java.net"
     let kotlinName = "URI"
     let jniType = JNIType.object("java/net/URI")
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType = .named(package: "System", name: "Uri")
     let dartType: DartClass.DartType = .named(package: nil, name: "Uri")
+    let pythonType: PythonType = .str
     let containedNamedTypes: [TranslatedType] = []
     let definingModule = Module.runtime
 }

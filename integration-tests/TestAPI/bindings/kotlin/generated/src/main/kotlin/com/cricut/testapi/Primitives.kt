@@ -192,7 +192,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeInt8(): kotlin.collections.List<Byte?>
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt) -->
+         * <!-- FishyJoes.export(manyMaybeUInt, python: many_maybe_uint) -->
          */
         val manyMaybeUInt: kotlin.collections.List<ULong?>
           get() = __jni_get_manyMaybeUInt()
@@ -201,7 +201,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeUInt(): kotlin.collections.List<ULong?>
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt16) -->
+         * <!-- FishyJoes.export(manyMaybeUInt16, python: many_maybe_uint16) -->
          */
         val manyMaybeUInt16: kotlin.collections.List<UShort?>
           get() = __jni_get_manyMaybeUInt16()
@@ -210,7 +210,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeUInt16(): kotlin.collections.List<UShort?>
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt32) -->
+         * <!-- FishyJoes.export(manyMaybeUInt32, python: many_maybe_uint32) -->
          */
         val manyMaybeUInt32: kotlin.collections.List<UInt?>
           get() = __jni_get_manyMaybeUInt32()
@@ -219,7 +219,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeUInt32(): kotlin.collections.List<UInt?>
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt64) -->
+         * <!-- FishyJoes.export(manyMaybeUInt64, python: many_maybe_uint64) -->
          */
         val manyMaybeUInt64: kotlin.collections.List<ULong?>
           get() = __jni_get_manyMaybeUInt64()
@@ -228,7 +228,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeUInt64(): kotlin.collections.List<ULong?>
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt8) -->
+         * <!-- FishyJoes.export(manyMaybeUInt8, python: many_maybe_uint8) -->
          */
         val manyMaybeUInt8: kotlin.collections.List<UByte?>
           get() = __jni_get_manyMaybeUInt8()
@@ -237,7 +237,7 @@ sealed class Primitives {
         private external fun __jni_get_manyMaybeUInt8(): kotlin.collections.List<UByte?>
 
         /**
-         * <!-- FishyJoes.export(manyUInt) -->
+         * <!-- FishyJoes.export(manyUInt, python: many_uint) -->
          */
         val manyUInt: kotlin.collections.List<ULong>
           get() = __jni_get_manyUInt()
@@ -246,7 +246,7 @@ sealed class Primitives {
         private external fun __jni_get_manyUInt(): kotlin.collections.List<ULong>
 
         /**
-         * <!-- FishyJoes.export(manyUInt16) -->
+         * <!-- FishyJoes.export(manyUInt16, python: many_uint16) -->
          */
         val manyUInt16: kotlin.collections.List<UShort>
           get() = __jni_get_manyUInt16()
@@ -255,7 +255,7 @@ sealed class Primitives {
         private external fun __jni_get_manyUInt16(): kotlin.collections.List<UShort>
 
         /**
-         * <!-- FishyJoes.export(manyUInt32) -->
+         * <!-- FishyJoes.export(manyUInt32, python: many_uint32) -->
          */
         val manyUInt32: kotlin.collections.List<UInt>
           get() = __jni_get_manyUInt32()
@@ -264,7 +264,7 @@ sealed class Primitives {
         private external fun __jni_get_manyUInt32(): kotlin.collections.List<UInt>
 
         /**
-         * <!-- FishyJoes.export(manyUInt64) -->
+         * <!-- FishyJoes.export(manyUInt64, python: many_uint64) -->
          */
         val manyUInt64: kotlin.collections.List<ULong>
           get() = __jni_get_manyUInt64()
@@ -273,7 +273,7 @@ sealed class Primitives {
         private external fun __jni_get_manyUInt64(): kotlin.collections.List<ULong>
 
         /**
-         * <!-- FishyJoes.export(manyUInt8) -->
+         * <!-- FishyJoes.export(manyUInt8, python: many_uint8) -->
          */
         val manyUInt8: kotlin.collections.List<UByte>
           get() = __jni_get_manyUInt8()
@@ -345,7 +345,7 @@ sealed class Primitives {
         private external fun __jni_get_maxInt8(): Byte
 
         /**
-         * <!-- FishyJoes.export(maxUInt) -->
+         * <!-- FishyJoes.export(maxUInt, python: max_uint) -->
          */
         val maxUInt: ULong
           get() = __jni_get_maxUInt().toULong()
@@ -354,7 +354,7 @@ sealed class Primitives {
         private external fun __jni_get_maxUInt(): Long
 
         /**
-         * <!-- FishyJoes.export(maxUInt16) -->
+         * <!-- FishyJoes.export(maxUInt16, python: max_uint16) -->
          */
         val maxUInt16: UShort
           get() = __jni_get_maxUInt16().toUShort()
@@ -363,7 +363,7 @@ sealed class Primitives {
         private external fun __jni_get_maxUInt16(): Short
 
         /**
-         * <!-- FishyJoes.export(maxUInt32) -->
+         * <!-- FishyJoes.export(maxUInt32, python: max_uint32) -->
          */
         val maxUInt32: UInt
           get() = __jni_get_maxUInt32().toUInt()
@@ -372,7 +372,7 @@ sealed class Primitives {
         private external fun __jni_get_maxUInt32(): Int
 
         /**
-         * <!-- FishyJoes.export(maxUInt64) -->
+         * <!-- FishyJoes.export(maxUInt64, python: max_uint64) -->
          */
         val maxUInt64: ULong
           get() = __jni_get_maxUInt64().toULong()
@@ -381,7 +381,7 @@ sealed class Primitives {
         private external fun __jni_get_maxUInt64(): Long
 
         /**
-         * <!-- FishyJoes.export(maxUInt8) -->
+         * <!-- FishyJoes.export(maxUInt8, python: max_uint8) -->
          */
         val maxUInt8: UByte
           get() = __jni_get_maxUInt8().toUByte()
@@ -453,7 +453,7 @@ sealed class Primitives {
         private external fun __jni_get_minInt8(): Byte
 
         /**
-         * <!-- FishyJoes.export(minUInt) -->
+         * <!-- FishyJoes.export(minUInt, python: min_uint) -->
          */
         val minUInt: ULong
           get() = __jni_get_minUInt().toULong()
@@ -462,7 +462,7 @@ sealed class Primitives {
         private external fun __jni_get_minUInt(): Long
 
         /**
-         * <!-- FishyJoes.export(minUInt16) -->
+         * <!-- FishyJoes.export(minUInt16, python: min_uint16) -->
          */
         val minUInt16: UShort
           get() = __jni_get_minUInt16().toUShort()
@@ -471,7 +471,7 @@ sealed class Primitives {
         private external fun __jni_get_minUInt16(): Short
 
         /**
-         * <!-- FishyJoes.export(minUInt32) -->
+         * <!-- FishyJoes.export(minUInt32, python: min_uint32) -->
          */
         val minUInt32: UInt
           get() = __jni_get_minUInt32().toUInt()
@@ -480,7 +480,7 @@ sealed class Primitives {
         private external fun __jni_get_minUInt32(): Int
 
         /**
-         * <!-- FishyJoes.export(minUInt64) -->
+         * <!-- FishyJoes.export(minUInt64, python: min_uint64) -->
          */
         val minUInt64: ULong
           get() = __jni_get_minUInt64().toULong()
@@ -489,7 +489,7 @@ sealed class Primitives {
         private external fun __jni_get_minUInt64(): Long
 
         /**
-         * <!-- FishyJoes.export(minUInt8) -->
+         * <!-- FishyJoes.export(minUInt8, python: min_uint8) -->
          */
         val minUInt8: UByte
           get() = __jni_get_minUInt8().toUByte()
@@ -570,7 +570,7 @@ sealed class Primitives {
         private external fun __jni_get_zeroInt8(): Byte
 
         /**
-         * <!-- FishyJoes.export(zeroUInt) -->
+         * <!-- FishyJoes.export(zeroUInt, python: zero_uint) -->
          */
         val zeroUInt: ULong
           get() = __jni_get_zeroUInt().toULong()
@@ -579,7 +579,7 @@ sealed class Primitives {
         private external fun __jni_get_zeroUInt(): Long
 
         /**
-         * <!-- FishyJoes.export(zeroUInt16) -->
+         * <!-- FishyJoes.export(zeroUInt16, python: zero_uint16) -->
          */
         val zeroUInt16: UShort
           get() = __jni_get_zeroUInt16().toUShort()
@@ -588,7 +588,7 @@ sealed class Primitives {
         private external fun __jni_get_zeroUInt16(): Short
 
         /**
-         * <!-- FishyJoes.export(zeroUInt32) -->
+         * <!-- FishyJoes.export(zeroUInt32, python: zero_uint32) -->
          */
         val zeroUInt32: UInt
           get() = __jni_get_zeroUInt32().toUInt()
@@ -597,7 +597,7 @@ sealed class Primitives {
         private external fun __jni_get_zeroUInt32(): Int
 
         /**
-         * <!-- FishyJoes.export(zeroUInt64) -->
+         * <!-- FishyJoes.export(zeroUInt64, python: zero_uint64) -->
          */
         val zeroUInt64: ULong
           get() = __jni_get_zeroUInt64().toULong()
@@ -606,7 +606,7 @@ sealed class Primitives {
         private external fun __jni_get_zeroUInt64(): Long
 
         /**
-         * <!-- FishyJoes.export(zeroUInt8) -->
+         * <!-- FishyJoes.export(zeroUInt8, python: zero_uint8) -->
          */
         val zeroUInt8: UByte
           get() = __jni_get_zeroUInt8().toUByte()
@@ -627,7 +627,7 @@ sealed class Primitives {
         ): Boolean
 
         /**
-         * <!-- FishyJoes.export(echoUInt8) -->
+         * <!-- FishyJoes.export(echoUInt8, python: echo_uint8) -->
          */
         fun echoUInt8(
             value: UByte
@@ -639,7 +639,7 @@ sealed class Primitives {
         ): Byte
 
         /**
-         * <!-- FishyJoes.export(echoUInt16) -->
+         * <!-- FishyJoes.export(echoUInt16, python: echo_uint16) -->
          */
         fun echoUInt16(
             value: UShort
@@ -651,7 +651,7 @@ sealed class Primitives {
         ): Short
 
         /**
-         * <!-- FishyJoes.export(echoUInt32) -->
+         * <!-- FishyJoes.export(echoUInt32, python: echo_uint32) -->
          */
         fun echoUInt32(
             value: UInt
@@ -663,7 +663,7 @@ sealed class Primitives {
         ): Int
 
         /**
-         * <!-- FishyJoes.export(echoUInt64) -->
+         * <!-- FishyJoes.export(echoUInt64, python: echo_uint64) -->
          */
         fun echoUInt64(
             value: ULong
@@ -675,7 +675,7 @@ sealed class Primitives {
         ): Long
 
         /**
-         * <!-- FishyJoes.export(echoUInt) -->
+         * <!-- FishyJoes.export(echoUInt, python: echo_uint) -->
          */
         fun echoUInt(
             value: ULong
@@ -783,7 +783,7 @@ sealed class Primitives {
         ): Boolean?
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt8) -->
+         * <!-- FishyJoes.export(maybeEchoUInt8, python: maybe_echo_uint8) -->
          */
         fun maybeEchoUInt8(
             value: UByte?
@@ -795,7 +795,7 @@ sealed class Primitives {
         ): UByte?
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt16) -->
+         * <!-- FishyJoes.export(maybeEchoUInt16, python: maybe_echo_uint16) -->
          */
         fun maybeEchoUInt16(
             value: UShort?
@@ -807,7 +807,7 @@ sealed class Primitives {
         ): UShort?
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt32) -->
+         * <!-- FishyJoes.export(maybeEchoUInt32, python: maybe_echo_uint32) -->
          */
         fun maybeEchoUInt32(
             value: UInt?
@@ -819,7 +819,7 @@ sealed class Primitives {
         ): UInt?
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt64) -->
+         * <!-- FishyJoes.export(maybeEchoUInt64, python: maybe_echo_uint64) -->
          */
         fun maybeEchoUInt64(
             value: ULong?
@@ -831,7 +831,7 @@ sealed class Primitives {
         ): ULong?
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt) -->
+         * <!-- FishyJoes.export(maybeEchoUInt, python: maybe_echo_uint) -->
          */
         fun maybeEchoUInt(
             value: ULong?
@@ -1023,7 +1023,7 @@ sealed class Primitives {
              */
             var staticMutableProperty: kotlin.collections.List<UByte?>
               get() = __jni_get_staticMutableProperty()
-              set(value) { __jni_set_staticMutableProperty(value) } 
+              set(value) { __jni_set_staticMutableProperty(value) }
             @JvmStatic
             @JvmName("__jni_get_staticMutableProperty")
             private external fun __jni_get_staticMutableProperty(): kotlin.collections.List<UByte?>

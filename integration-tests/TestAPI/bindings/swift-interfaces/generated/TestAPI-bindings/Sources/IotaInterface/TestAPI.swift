@@ -15,8 +15,8 @@ import TestAPI_CommonInterface
 @_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_testCall")
 public func __iota_FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_testCall(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -33,25 +33,29 @@ public func __iota_FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuest
 @_cdecl("FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_setup")
 public func FishyJoesCommonRuntime_AttributedString_PuttingTypesIntoQuestionablePlaces_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._ConstructorMethod,
-    _ xGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructor: @escaping FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._ConstructorFn,
+    xGetter: @escaping FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._XGetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._constructorMethod.isInitialized(env) { return }
-    FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._constructorMethod[env] = constructorMethod
+    if FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._constructor.isInitialized(env) { return }
+    FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._constructor[env] = constructor
     FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces._xGetter[env] = xGetter
 }
 
 extension FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _xGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _XGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _xGetter = Env.CallbackMap<_XGetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             x: try Swift.String.consumeIota(
                 try env.check { exn in _xGetter[env](value, exn) },
@@ -60,16 +64,16 @@ extension FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePl
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.x, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -79,8 +83,8 @@ extension FishyJoesCommonRuntime.AttributedString.PuttingTypesIntoQuestionablePl
 @_cdecl("__iota_Swift_String_PuttingTypesIntoQuestionablePlaces_testCall")
 public func __iota_Swift_String_PuttingTypesIntoQuestionablePlaces_testCall(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -97,25 +101,29 @@ public func __iota_Swift_String_PuttingTypesIntoQuestionablePlaces_testCall(
 @_cdecl("Swift_String_PuttingTypesIntoQuestionablePlaces_setup")
 public func Swift_String_PuttingTypesIntoQuestionablePlaces_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping Swift.String.PuttingTypesIntoQuestionablePlaces._ConstructorMethod,
-    _ xGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructor: @escaping Swift.String.PuttingTypesIntoQuestionablePlaces._ConstructorFn,
+    xGetter: @escaping Swift.String.PuttingTypesIntoQuestionablePlaces._XGetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if Swift.String.PuttingTypesIntoQuestionablePlaces._constructorMethod.isInitialized(env) { return }
-    Swift.String.PuttingTypesIntoQuestionablePlaces._constructorMethod[env] = constructorMethod
+    if Swift.String.PuttingTypesIntoQuestionablePlaces._constructor.isInitialized(env) { return }
+    Swift.String.PuttingTypesIntoQuestionablePlaces._constructor[env] = constructor
     Swift.String.PuttingTypesIntoQuestionablePlaces._xGetter[env] = xGetter
 }
 
 extension Swift.String.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _xGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _XGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _xGetter = Env.CallbackMap<_XGetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             x: try Swift.String.consumeIota(
                 try env.check { exn in _xGetter[env](value, exn) },
@@ -124,16 +132,16 @@ extension Swift.String.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.x, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -143,8 +151,8 @@ extension Swift.String.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.
 @_cdecl("__iota_Swift_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_testCall")
 public func __iota_Swift_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_testCall(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -162,46 +170,48 @@ public func __iota_Swift_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_testCa
 public func Swift_UnicodeScalar_PuttingTypesIntoQuestionablePlaces_setup(
     envRef: EnvRef,
     discriminator: @escaping Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.Discriminator,
-    thing_constructor: @escaping Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.Thing_constructor,
-    thing_extractor: @escaping Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.Thing_extractor
+    thingConstructor: @escaping Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.ThingConstructor,
+    thingExtractor: @escaping Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.ThingExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.discriminator[env] = discriminator
-    Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.thing_constructor[env] = thing_constructor
-    Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.thing_extractor[env] = thing_extractor
+    Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.thingConstructor[env] = thingConstructor
+    Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces.thingExtractor[env] = thingExtractor
+    outExn.pointee = nil
 }
 
 extension Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Thing_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let thing_constructor = Env.CallbackMap<Thing_constructor>()
-    public typealias Thing_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    public typealias ThingConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let thingConstructor = Env.CallbackMap<ThingConstructor>()
+    public typealias ThingExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let thing_extractor = Env.CallbackMap<Thing_extractor>()
+    fileprivate static let thingExtractor = Env.CallbackMap<ThingExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
-            try env.check { exn in thing_extractor[env](value, exn) }
+            try env.check { exn in thingExtractor[env](value, exn) }
             return Self.thing
         case let disc:
             fatalError("bad discriminator value \(disc) encountered for type \(self)")
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case thing:
             return try env.check { exn in
-                return thing_constructor[env](
+                return thingConstructor[env](
                     exn
                 )
             }
@@ -215,10 +225,10 @@ extension Swift.UnicodeScalar.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaR
 @_cdecl("__iota_TestAPI_AProtocol_bar")
 public func __iota_TestAPI_AProtocol_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     x: Swift.Int.CType,
     y: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI_CommonInterface._AProtocolConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -238,8 +248,8 @@ public func __iota_TestAPI_AProtocol_bar(
 @_cdecl("__iota_get_TestAPI_AProtocol_baz")
 public func __iota_get_TestAPI_AProtocol_baz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -253,8 +263,8 @@ public func __iota_get_TestAPI_AProtocol_baz(
 @_cdecl("__iota_get_TestAPI_AProtocol_foo")
 public func __iota_get_TestAPI_AProtocol_foo(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -268,10 +278,10 @@ public func __iota_get_TestAPI_AProtocol_foo(
 @_cdecl("__iota_TestAPI_AProtocol_hasADefaultImplementation")
 public func __iota_TestAPI_AProtocol_hasADefaultImplementation(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     x: Swift.Int.CType,
     y: Swift.Double.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -294,11 +304,11 @@ public func __iota_TestAPI_AProtocol_hasADefaultImplementation(
 @_cdecl("__iota_TestAPI_AProtocol_hasADefaultImplementation2")
 public func __iota_TestAPI_AProtocol_hasADefaultImplementation2(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     a: Swift.String.CType,
     b: Swift.Bool.CType,
     c: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -390,29 +400,13 @@ struct _IotaAProtocol: TestAPI.AProtocol {
 @_cdecl("TestAPI_CommonInterface__AProtocolConverter_setup")
 public func TestAPI_CommonInterface__AProtocolConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._AProtocolConverter._ConstructorMethod,
-    _ bazGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType,
-    _ fooGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ bar: @escaping @convention(c) (
-        foreignObject,
-        Swift.Int.CType,
-        Swift.Int.CType,
-        _ exn: foreignOutExn
-    ) -> TestAPI_CommonInterface._AProtocolConverter.CType,
-    _ hasADefaultImplementation: @escaping @convention(c) (
-        foreignObject,
-        Swift.Int.CType,
-        Swift.Double.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ hasADefaultImplementation2: @escaping @convention(c) (
-        foreignObject,
-        Swift.String.CType,
-        Swift.Bool.CType,
-        Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._AProtocolConverter._ConstructorMethod,
+    bazGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.Bool.CType,
+    fooGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType,
+    bar: @escaping @convention(c) (HostObject, Swift.Int.CType, Swift.Int.CType, OutHostException) -> TestAPI_CommonInterface._AProtocolConverter.CType,
+    hasADefaultImplementation: @escaping @convention(c) (HostObject, Swift.Int.CType, Swift.Double.CType, OutHostException) -> Swift.String.CType,
+    hasADefaultImplementation2: @escaping @convention(c) (HostObject, Swift.String.CType, Swift.Bool.CType, Swift.String.CType, OutHostException) -> Swift.String.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._AProtocolConverter._constructorMethod.isInitialized(env) { return }
@@ -425,35 +419,35 @@ public func TestAPI_CommonInterface__AProtocolConverter_setup(
 }
 
 extension TestAPI_CommonInterface._AProtocolConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _bazGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType>()
-    fileprivate static let _fooGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
+    fileprivate static let _bazGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.Bool.CType>()
+    fileprivate static let _fooGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType>()
     fileprivate static let _bar = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.Int.CType,
         Swift.Int.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> TestAPI_CommonInterface._AProtocolConverter.CType>()
     fileprivate static let _hasADefaultImplementation = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.Int.CType,
         Swift.Double.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _hasADefaultImplementation2 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.String.CType,
         Swift.Bool.CType,
         Swift.String.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -463,7 +457,7 @@ extension TestAPI_CommonInterface._AProtocolConverter: FishyJoesIotaRuntime.Iota
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -479,10 +473,10 @@ extension TestAPI_CommonInterface._AProtocolConverter: FishyJoesIotaRuntime.Iota
 @_cdecl("__iota_TestAPI_AProtocolImplementation_bar")
 public func __iota_TestAPI_AProtocolImplementation_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     x: Swift.Int.CType,
     y: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI_CommonInterface._AProtocolConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -502,10 +496,10 @@ public func __iota_TestAPI_AProtocolImplementation_bar(
 @_cdecl("__iota_TestAPI_AProtocolImplementation_hasADefaultImplementation")
 public func __iota_TestAPI_AProtocolImplementation_hasADefaultImplementation(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     x: Swift.Int.CType,
     y: Swift.Double.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -525,11 +519,11 @@ public func __iota_TestAPI_AProtocolImplementation_hasADefaultImplementation(
 @_cdecl("__iota_TestAPI_AProtocolImplementation_hasADefaultImplementation2")
 public func __iota_TestAPI_AProtocolImplementation_hasADefaultImplementation2(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     a: Swift.String.CType,
     b: Swift.Bool.CType,
     c: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -549,16 +543,16 @@ public func __iota_TestAPI_AProtocolImplementation_hasADefaultImplementation2(
 @_cdecl("TestAPI_AProtocolImplementation_setup")
 public func TestAPI_AProtocolImplementation_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.AProtocolImplementation._ConstructorMethod,
-    _ fooGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ fooSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ bazGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType,
-    _ bazSetter: @escaping @convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.AProtocolImplementation._ConstructorFn,
+    fooGetter: @escaping TestAPI.AProtocolImplementation._FooGetterFn,
+    fooSetter: @escaping TestAPI.AProtocolImplementation._FooSetterFn,
+    bazGetter: @escaping TestAPI.AProtocolImplementation._BazGetterFn,
+    bazSetter: @escaping TestAPI.AProtocolImplementation._BazSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.AProtocolImplementation._constructorMethod.isInitialized(env) { return }
-    TestAPI.AProtocolImplementation._constructorMethod[env] = constructorMethod
+    if TestAPI.AProtocolImplementation._constructor.isInitialized(env) { return }
+    TestAPI.AProtocolImplementation._constructor[env] = constructor
     TestAPI.AProtocolImplementation._fooGetter[env] = fooGetter
     TestAPI.AProtocolImplementation._fooSetter[env] = fooSetter
     TestAPI.AProtocolImplementation._bazGetter[env] = bazGetter
@@ -566,18 +560,36 @@ public func TestAPI_AProtocolImplementation_setup(
 }
 
 extension TestAPI.AProtocolImplementation: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _fooGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _fooSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _bazGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType>()
-    fileprivate static let _bazSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
         Swift.Bool.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _FooGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _fooGetter = Env.CallbackMap<_FooGetterFn>()
+    public typealias _FooSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _fooSetter = Env.CallbackMap<_FooSetterFn>()
+    public typealias _BazGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Bool.CType
+    fileprivate static let _bazGetter = Env.CallbackMap<_BazGetterFn>()
+    public typealias _BazSetterFn = @convention(c) (
+        HostObject,
+        Swift.Bool.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _bazSetter = Env.CallbackMap<_BazSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             foo: try Swift.String.consumeIota(
                 try env.check { exn in _fooGetter[env](value, exn) },
@@ -590,9 +602,9 @@ extension TestAPI.AProtocolImplementation: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.foo, env: env),
                 try Swift.Bool.toIota(value.baz, env: env),
                 exn
@@ -600,7 +612,7 @@ extension TestAPI.AProtocolImplementation: FishyJoesIotaRuntime.IotaMutator {
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _fooSetter[env](
             this,
             try Swift.String.toIota(value.foo, env: env),
@@ -618,16 +630,18 @@ extension TestAPI.AProtocolImplementation: FishyJoesIotaRuntime.IotaMutator {
 
 @_cdecl("TestAPI_Actors_setup")
 public func TestAPI_Actors_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Actors: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -637,8 +651,8 @@ extension TestAPI.Actors: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Actors_TemperatureLogger_backwardsLabel")
 public func __iota_get_TestAPI_Actors_TemperatureLogger_backwardsLabel(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -652,9 +666,9 @@ public func __iota_get_TestAPI_Actors_TemperatureLogger_backwardsLabel(
 @_cdecl("__iota_TestAPI_Actors_TemperatureLogger_extensionIsolatedGetLabel")
 public func __iota_TestAPI_Actors_TemperatureLogger_extensionIsolatedGetLabel(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Actors.TemperatureLogger.peekIota(_iotaThis, env: env))
@@ -672,8 +686,8 @@ public func __iota_TestAPI_Actors_TemperatureLogger_extensionIsolatedGetLabel(
 @_cdecl("__iota_TestAPI_Actors_TemperatureLogger_extensionNonisolatedGetLabel")
 public func __iota_TestAPI_Actors_TemperatureLogger_extensionNonisolatedGetLabel(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -691,8 +705,8 @@ public func __iota_TestAPI_Actors_TemperatureLogger_extensionNonisolatedGetLabel
 @_cdecl("__iota_get_TestAPI_Actors_TemperatureLogger_extensionNonisolatedVarLabel")
 public func __iota_get_TestAPI_Actors_TemperatureLogger_extensionNonisolatedVarLabel(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -708,7 +722,7 @@ public func __iota_TestAPI_Actors_TemperatureLogger_create(
     envRef: EnvRef,
     label: Swift.String.CType,
     measurement: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Actors.TemperatureLogger.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -728,8 +742,8 @@ public func __iota_TestAPI_Actors_TemperatureLogger_create(
 @_cdecl("__iota_get_TestAPI_Actors_TemperatureLogger_label")
 public func __iota_get_TestAPI_Actors_TemperatureLogger_label(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -743,9 +757,9 @@ public func __iota_get_TestAPI_Actors_TemperatureLogger_label(
 @_cdecl("__iota_TestAPI_Actors_TemperatureLogger_min")
 public func __iota_TestAPI_Actors_TemperatureLogger_min(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Actors.TemperatureLogger.peekIota(_iotaThis, env: env))
@@ -763,10 +777,10 @@ public func __iota_TestAPI_Actors_TemperatureLogger_min(
 @_cdecl("__iota_TestAPI_Actors_TemperatureLogger_update")
 public func __iota_TestAPI_Actors_TemperatureLogger_update(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     measurement: Swift.Int.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let measurement = try Swift.Int.peekIota(measurement, env: env)
@@ -785,8 +799,8 @@ public func __iota_TestAPI_Actors_TemperatureLogger_update(
 @_cdecl("TestAPI_Actors_TemperatureLogger_setup")
 public func TestAPI_Actors_TemperatureLogger_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.Actors.TemperatureLogger._constructorMethod.isInitialized(env) { return }
@@ -794,13 +808,13 @@ public func TestAPI_Actors_TemperatureLogger_setup(
 }
 
 extension TestAPI.Actors.TemperatureLogger: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.Actors.TemperatureLogger {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.Actors.TemperatureLogger {
         try Box<TestAPI.Actors.TemperatureLogger>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.Actors.TemperatureLogger, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.Actors.TemperatureLogger, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
@@ -812,8 +826,8 @@ extension TestAPI.Actors.TemperatureLogger: FishyJoesIotaRuntime.IotaReferenceMu
 @_cdecl("__iota_get_TestAPI_AssociatedDataEnum_intValue")
 public func __iota_get_TestAPI_AssociatedDataEnum_intValue(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -827,9 +841,9 @@ public func __iota_get_TestAPI_AssociatedDataEnum_intValue(
 @_cdecl("__iota_TestAPI_AssociatedDataEnum_plus")
 public func __iota_TestAPI_AssociatedDataEnum_plus(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     other: TestAPI.AssociatedDataEnum.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.AssociatedDataEnum.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -848,7 +862,7 @@ public func __iota_TestAPI_AssociatedDataEnum_plus(
 @_cdecl("__iota_get_TestAPI_AssociatedDataEnum_staticThing")
 public func __iota_get_TestAPI_AssociatedDataEnum_staticThing(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.AssociatedDataEnum.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -862,109 +876,124 @@ public func __iota_get_TestAPI_AssociatedDataEnum_staticThing(
 public func TestAPI_AssociatedDataEnum_setup(
     envRef: EnvRef,
     discriminator: @escaping TestAPI.AssociatedDataEnum.Discriminator,
-    thing_constructor: @escaping TestAPI.AssociatedDataEnum.Thing_constructor,
-    thing_extractor: @escaping TestAPI.AssociatedDataEnum.Thing_extractor,
-    other_constructor: @escaping TestAPI.AssociatedDataEnum.Other_constructor,
-    other_extractor: @escaping TestAPI.AssociatedDataEnum.Other_extractor,
-    bar_constructor: @escaping TestAPI.AssociatedDataEnum.Bar_constructor,
-    bar_extractor: @escaping TestAPI.AssociatedDataEnum.Bar_extractor,
-    noValue_constructor: @escaping TestAPI.AssociatedDataEnum.NoValue_constructor,
-    noValue_extractor: @escaping TestAPI.AssociatedDataEnum.NoValue_extractor,
-    simpleEnum_constructor: @escaping TestAPI.AssociatedDataEnum.SimpleEnum_constructor,
-    simpleEnum_extractor: @escaping TestAPI.AssociatedDataEnum.SimpleEnum_extractor
+    thingConstructor: @escaping TestAPI.AssociatedDataEnum.ThingConstructor,
+    thingExtractor: @escaping TestAPI.AssociatedDataEnum.ThingExtractor,
+    otherConstructor: @escaping TestAPI.AssociatedDataEnum.OtherConstructor,
+    otherExtractor: @escaping TestAPI.AssociatedDataEnum.OtherExtractor,
+    barConstructor: @escaping TestAPI.AssociatedDataEnum.BarConstructor,
+    barExtractor: @escaping TestAPI.AssociatedDataEnum.BarExtractor,
+    noValueConstructor: @escaping TestAPI.AssociatedDataEnum.NoValueConstructor,
+    noValueExtractor: @escaping TestAPI.AssociatedDataEnum.NoValueExtractor,
+    noneConstructor: @escaping TestAPI.AssociatedDataEnum.NoneConstructor,
+    noneExtractor: @escaping TestAPI.AssociatedDataEnum.NoneExtractor,
+    simpleEnumConstructor: @escaping TestAPI.AssociatedDataEnum.SimpleEnumConstructor,
+    simpleEnumExtractor: @escaping TestAPI.AssociatedDataEnum.SimpleEnumExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     TestAPI.AssociatedDataEnum.discriminator[env] = discriminator
-    TestAPI.AssociatedDataEnum.thing_constructor[env] = thing_constructor
-    TestAPI.AssociatedDataEnum.thing_extractor[env] = thing_extractor
-    TestAPI.AssociatedDataEnum.other_constructor[env] = other_constructor
-    TestAPI.AssociatedDataEnum.other_extractor[env] = other_extractor
-    TestAPI.AssociatedDataEnum.bar_constructor[env] = bar_constructor
-    TestAPI.AssociatedDataEnum.bar_extractor[env] = bar_extractor
-    TestAPI.AssociatedDataEnum.noValue_constructor[env] = noValue_constructor
-    TestAPI.AssociatedDataEnum.noValue_extractor[env] = noValue_extractor
-    TestAPI.AssociatedDataEnum.simpleEnum_constructor[env] = simpleEnum_constructor
-    TestAPI.AssociatedDataEnum.simpleEnum_extractor[env] = simpleEnum_extractor
+    TestAPI.AssociatedDataEnum.thingConstructor[env] = thingConstructor
+    TestAPI.AssociatedDataEnum.thingExtractor[env] = thingExtractor
+    TestAPI.AssociatedDataEnum.otherConstructor[env] = otherConstructor
+    TestAPI.AssociatedDataEnum.otherExtractor[env] = otherExtractor
+    TestAPI.AssociatedDataEnum.barConstructor[env] = barConstructor
+    TestAPI.AssociatedDataEnum.barExtractor[env] = barExtractor
+    TestAPI.AssociatedDataEnum.noValueConstructor[env] = noValueConstructor
+    TestAPI.AssociatedDataEnum.noValueExtractor[env] = noValueExtractor
+    TestAPI.AssociatedDataEnum.noneConstructor[env] = noneConstructor
+    TestAPI.AssociatedDataEnum.noneExtractor[env] = noneExtractor
+    TestAPI.AssociatedDataEnum.simpleEnumConstructor[env] = simpleEnumConstructor
+    TestAPI.AssociatedDataEnum.simpleEnumExtractor[env] = simpleEnumExtractor
+    outExn.pointee = nil
 }
 
 extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Thing_constructor = @convention(c) (
+    public typealias ThingConstructor = @convention(c) (
         Swift.Int.CType,
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let thing_constructor = Env.CallbackMap<Thing_constructor>()
-    public typealias Thing_extractor = @convention(c) (
-        foreignObject,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let thingConstructor = Env.CallbackMap<ThingConstructor>()
+    public typealias ThingExtractor = @convention(c) (
+        HostObject,
         UnsafePointer<Swift.Int.CType>,
-        foreignOutExn
+        OutHostException
     ) -> Void
-    fileprivate static let thing_extractor = Env.CallbackMap<Thing_extractor>()
-    public typealias Other_constructor = @convention(c) (
+    fileprivate static let thingExtractor = Env.CallbackMap<ThingExtractor>()
+    public typealias OtherConstructor = @convention(c) (
         Swift.String.CType,
         Swift.Int.CType,
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let other_constructor = Env.CallbackMap<Other_constructor>()
-    public typealias Other_extractor = @convention(c) (
-        foreignObject,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let otherConstructor = Env.CallbackMap<OtherConstructor>()
+    public typealias OtherExtractor = @convention(c) (
+        HostObject,
         UnsafePointer<Swift.String.CType>,
         UnsafePointer<Swift.Int.CType>,
-        foreignOutExn
+        OutHostException
     ) -> Void
-    fileprivate static let other_extractor = Env.CallbackMap<Other_extractor>()
-    public typealias Bar_constructor = @convention(c) (
+    fileprivate static let otherExtractor = Env.CallbackMap<OtherExtractor>()
+    public typealias BarConstructor = @convention(c) (
         Swift.String.CType,
         TestAPI.AssociatedDataEnum.CType,
         Swift.Bool.CType,
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let bar_constructor = Env.CallbackMap<Bar_constructor>()
-    public typealias Bar_extractor = @convention(c) (
-        foreignObject,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let barConstructor = Env.CallbackMap<BarConstructor>()
+    public typealias BarExtractor = @convention(c) (
+        HostObject,
         UnsafePointer<Swift.String.CType>,
         UnsafePointer<TestAPI.AssociatedDataEnum.CType>,
         UnsafePointer<Swift.Bool.CType>,
-        foreignOutExn
+        OutHostException
     ) -> Void
-    fileprivate static let bar_extractor = Env.CallbackMap<Bar_extractor>()
-    public typealias NoValue_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let noValue_constructor = Env.CallbackMap<NoValue_constructor>()
-    public typealias NoValue_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    fileprivate static let barExtractor = Env.CallbackMap<BarExtractor>()
+    public typealias NoValueConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let noValueConstructor = Env.CallbackMap<NoValueConstructor>()
+    public typealias NoValueExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let noValue_extractor = Env.CallbackMap<NoValue_extractor>()
-    public typealias SimpleEnum_constructor = @convention(c) (
+    fileprivate static let noValueExtractor = Env.CallbackMap<NoValueExtractor>()
+    public typealias NoneConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let noneConstructor = Env.CallbackMap<NoneConstructor>()
+    public typealias NoneExtractor = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Void
+    fileprivate static let noneExtractor = Env.CallbackMap<NoneExtractor>()
+    public typealias SimpleEnumConstructor = @convention(c) (
         TestAPI.SimpleEnum.CType,
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let simpleEnum_constructor = Env.CallbackMap<SimpleEnum_constructor>()
-    public typealias SimpleEnum_extractor = @convention(c) (
-        foreignObject,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let simpleEnumConstructor = Env.CallbackMap<SimpleEnumConstructor>()
+    public typealias SimpleEnumExtractor = @convention(c) (
+        HostObject,
         UnsafePointer<TestAPI.SimpleEnum.CType>,
-        foreignOutExn
+        OutHostException
     ) -> Void
-    fileprivate static let simpleEnum_extractor = Env.CallbackMap<SimpleEnum_extractor>()
+    fileprivate static let simpleEnumExtractor = Env.CallbackMap<SimpleEnumExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
             var _value = Swift.Int.CType.default
-            try env.check { exn in thing_extractor[env](value, &_value, exn) }
+            try env.check { exn in thingExtractor[env](value, &_value, exn) }
             return Self.thing(
                 value: try Swift.Int.peekIota(_value, env: env)
             )
         case 1:
             var _unnamed = Swift.String.CType.default
             var __1 = Swift.Int.CType.default
-            try env.check { exn in other_extractor[env](value, &_unnamed, &__1, exn) }
+            try env.check { exn in otherExtractor[env](value, &_unnamed, &__1, exn) }
             defer {
                 env.deleteRef(_unnamed)
             }
@@ -976,7 +1005,7 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
             var _named = Swift.String.CType.default
             var __1 = TestAPI.AssociatedDataEnum.CType.default
             var _toggled = Swift.Bool.CType.default
-            try env.check { exn in bar_extractor[env](value, &_named, &__1, &_toggled, exn) }
+            try env.check { exn in barExtractor[env](value, &_named, &__1, &_toggled, exn) }
             defer {
                 env.deleteRef(_named)
                 env.deleteRef(__1)
@@ -987,11 +1016,14 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
                 toggled: try Swift.Bool.peekIota(_toggled, env: env)
             )
         case 3:
-            try env.check { exn in noValue_extractor[env](value, exn) }
+            try env.check { exn in noValueExtractor[env](value, exn) }
             return Self.noValue
         case 4:
+            try env.check { exn in noneExtractor[env](value, exn) }
+            return Self.none
+        case 5:
             var _value = TestAPI.SimpleEnum.CType.default
-            try env.check { exn in simpleEnum_extractor[env](value, &_value, exn) }
+            try env.check { exn in simpleEnumExtractor[env](value, &_value, exn) }
             defer {
                 env.deleteRef(_value)
             }
@@ -1003,18 +1035,18 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case let thing(value):
             return try env.check { exn in
-                return thing_constructor[env](
+                return thingConstructor[env](
                     try Swift.Int.toIota(value, env: env),
                     exn
                 )
             }
         case let other(unnamed, _1):
             return try env.check { exn in
-                return other_constructor[env](
+                return otherConstructor[env](
                     try Swift.String.toIota(unnamed, env: env),
                     try Swift.Int.toIota(_1, env: env),
                     exn
@@ -1022,7 +1054,7 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
             }
         case let bar(named, _1, toggled):
             return try env.check { exn in
-                return bar_constructor[env](
+                return barConstructor[env](
                     try Swift.String.toIota(named, env: env),
                     try TestAPI.AssociatedDataEnum.toIota(_1, env: env),
                     try Swift.Bool.toIota(toggled, env: env),
@@ -1031,13 +1063,19 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
             }
         case noValue:
             return try env.check { exn in
-                return noValue_constructor[env](
+                return noValueConstructor[env](
+                    exn
+                )
+            }
+        case none:
+            return try env.check { exn in
+                return noneConstructor[env](
                     exn
                 )
             }
         case let simpleEnum(value):
             return try env.check { exn in
-                return simpleEnum_constructor[env](
+                return simpleEnumConstructor[env](
                     try TestAPI.SimpleEnum.toIota(value, env: env),
                     exn
                 )
@@ -1052,7 +1090,7 @@ extension TestAPI.AssociatedDataEnum: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_add3Things")
 public func __iota_get_TestAPI_AsyncFunctions_add3Things(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1066,11 +1104,32 @@ public func __iota_get_TestAPI_AsyncFunctions_add3Things(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_const42")
 public func __iota_get_TestAPI_AsyncFunctions_const42(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         try AsyncFunction0Converter<Swift.Int>.toIota(TestAPI.AsyncFunctions.const42, env: env)
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.AsyncFunctions+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.AsyncFunctions.delayedConst(nanoseconds: Int)`
+@_cdecl("__iota_TestAPI_AsyncFunctions_delayedConst")
+public func __iota_TestAPI_AsyncFunctions_delayedConst(
+    envRef: EnvRef,
+    nanoseconds: Swift.Int.CType,
+    _exn: OutHostException
+) -> HostObject {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        let nanoseconds = try Swift.Int.peekIota(nanoseconds, env: env)
+        let _swiftFuture = Future {
+            try await TestAPI.AsyncFunctions.delayedConst(
+                nanoseconds: nanoseconds
+            )
+        }
+        return try FutureConverter<Swift.Int>.toIota(_swiftFuture, env: env)
     }
 }
 
@@ -1081,8 +1140,8 @@ public func __iota_get_TestAPI_AsyncFunctions_const42(
 public func __iota_TestAPI_AsyncFunctions_exercise0(
     envRef: EnvRef,
     fn: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction0Converter<Swift.Int>.peekIota(fn, env: env)
@@ -1102,8 +1161,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise0(
 public func __iota_TestAPI_AsyncFunctions_exercise1(
     envRef: EnvRef,
     fn: AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction1Converter<Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -1123,8 +1182,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise1(
 public func __iota_TestAPI_AsyncFunctions_exercise2(
     envRef: EnvRef,
     fn: Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.peekIota(fn, env: env)
@@ -1144,8 +1203,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise2(
 public func __iota_TestAPI_AsyncFunctions_exercise3(
     envRef: EnvRef,
     fn: AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.peekIota(fn, env: env)
@@ -1165,8 +1224,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise3(
 public func __iota_TestAPI_AsyncFunctions_exercise4(
     envRef: EnvRef,
     fn: AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.peekIota(fn, env: env)
@@ -1186,8 +1245,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise4(
 public func __iota_TestAPI_AsyncFunctions_exercise5(
     envRef: EnvRef,
     fn: AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.peekIota(fn, env: env)
@@ -1207,8 +1266,8 @@ public func __iota_TestAPI_AsyncFunctions_exercise5(
 public func __iota_TestAPI_AsyncFunctions_exercise6(
     envRef: EnvRef,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -1227,7 +1286,7 @@ public func __iota_TestAPI_AsyncFunctions_exercise6(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_fifthThing")
 public func __iota_get_TestAPI_AsyncFunctions_fifthThing(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1241,7 +1300,7 @@ public func __iota_get_TestAPI_AsyncFunctions_fifthThing(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_abs")
 public func __iota_get_TestAPI_AsyncFunctions_abs(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1255,7 +1314,7 @@ public func __iota_get_TestAPI_AsyncFunctions_abs(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_intCompose")
 public func __iota_get_TestAPI_AsyncFunctions_intCompose(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1269,7 +1328,7 @@ public func __iota_get_TestAPI_AsyncFunctions_intCompose(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_makeList")
 public func __iota_get_TestAPI_AsyncFunctions_makeList(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1283,7 +1342,7 @@ public func __iota_get_TestAPI_AsyncFunctions_makeList(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_sixthThing")
 public func __iota_get_TestAPI_AsyncFunctions_sixthThing(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1298,7 +1357,7 @@ public func __iota_get_TestAPI_AsyncFunctions_sixthThing(
 public func __iota_TestAPI_AsyncFunctions_thunkTwiceMaker(
     envRef: EnvRef,
     thunk: AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1317,7 +1376,7 @@ public func __iota_TestAPI_AsyncFunctions_thunkTwiceMaker(
 @_cdecl("__iota_get_TestAPI_AsyncFunctions_willThrow")
 public func __iota_get_TestAPI_AsyncFunctions_willThrow(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1329,16 +1388,18 @@ public func __iota_get_TestAPI_AsyncFunctions_willThrow(
 
 @_cdecl("TestAPI_AsyncFunctions_setup")
 public func TestAPI_AsyncFunctions_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.AsyncFunctions: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -1348,7 +1409,7 @@ extension TestAPI.AsyncFunctions: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_AttributedStrings_accent")
 public func __iota_get_TestAPI_AttributedStrings_accent(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1363,7 +1424,7 @@ public func __iota_get_TestAPI_AttributedStrings_accent(
 public func __iota_TestAPI_AttributedStrings_attributedCharacters(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<FishyJoesCommonRuntime.AttributedSubstring>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1383,7 +1444,7 @@ public func __iota_TestAPI_AttributedStrings_attributedCharacters(
 public func __iota_TestAPI_AttributedStrings_attributesPreferringDuplicatesNearerStart(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributeContainer.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1402,7 +1463,7 @@ public func __iota_TestAPI_AttributedStrings_attributesPreferringDuplicatesNeare
 @_cdecl("__iota_get_TestAPI_AttributedStrings_chineseBMP")
 public func __iota_get_TestAPI_AttributedStrings_chineseBMP(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1416,7 +1477,7 @@ public func __iota_get_TestAPI_AttributedStrings_chineseBMP(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_chineseSIP")
 public func __iota_get_TestAPI_AttributedStrings_chineseSIP(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1430,7 +1491,7 @@ public func __iota_get_TestAPI_AttributedStrings_chineseSIP(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_chinese")
 public func __iota_get_TestAPI_AttributedStrings_chinese(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1445,7 +1506,7 @@ public func __iota_get_TestAPI_AttributedStrings_chinese(
 public func __iota_TestAPI_AttributedStrings_echo(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1464,7 +1525,7 @@ public func __iota_TestAPI_AttributedStrings_echo(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_emojiMulti")
 public func __iota_get_TestAPI_AttributedStrings_emojiMulti(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1478,7 +1539,7 @@ public func __iota_get_TestAPI_AttributedStrings_emojiMulti(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_emoji")
 public func __iota_get_TestAPI_AttributedStrings_emoji(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1493,7 +1554,7 @@ public func __iota_get_TestAPI_AttributedStrings_emoji(
 public func __iota_TestAPI_AttributedStrings_emptyAttributeRuns(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<FishyJoesCommonRuntime.AttributedString.Runs.Run>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1513,7 +1574,7 @@ public func __iota_TestAPI_AttributedStrings_emptyAttributeRuns(
 public func __iota_TestAPI_AttributedStrings_firstIndex(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1533,7 +1594,7 @@ public func __iota_TestAPI_AttributedStrings_firstIndex(
 public func __iota_TestAPI_AttributedStrings_fullRange(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<FishyJoesCommonRuntime.AttributedString.Index>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1553,7 +1614,7 @@ public func __iota_TestAPI_AttributedStrings_fullRange(
 public func __iota_TestAPI_AttributedStrings_lastIndex(
     envRef: EnvRef,
     string: FishyJoesCommonRuntime.AttributedString.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1572,7 +1633,7 @@ public func __iota_TestAPI_AttributedStrings_lastIndex(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_polyglot")
 public func __iota_get_TestAPI_AttributedStrings_polyglot(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1586,7 +1647,7 @@ public func __iota_get_TestAPI_AttributedStrings_polyglot(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_script")
 public func __iota_get_TestAPI_AttributedStrings_script(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1600,7 +1661,7 @@ public func __iota_get_TestAPI_AttributedStrings_script(
 @_cdecl("__iota_get_TestAPI_AttributedStrings_simple")
 public func __iota_get_TestAPI_AttributedStrings_simple(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.AttributedString.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1612,16 +1673,18 @@ public func __iota_get_TestAPI_AttributedStrings_simple(
 
 @_cdecl("TestAPI_AttributedStrings_setup")
 public func TestAPI_AttributedStrings_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.AttributedStrings: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -1631,7 +1694,7 @@ extension TestAPI.AttributedStrings: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Bytes_bytes")
 public func __iota_get_TestAPI_Bytes_bytes(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1645,7 +1708,7 @@ public func __iota_get_TestAPI_Bytes_bytes(
 @_cdecl("__iota_get_TestAPI_Bytes_data")
 public func __iota_get_TestAPI_Bytes_data(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.Data.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1660,7 +1723,7 @@ public func __iota_get_TestAPI_Bytes_data(
 public func __iota_TestAPI_Bytes_echoBytes(
     envRef: EnvRef,
     bytes: ArrayConverter<Swift.UInt8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1680,7 +1743,7 @@ public func __iota_TestAPI_Bytes_echoBytes(
 public func __iota_TestAPI_Bytes_echoData(
     envRef: EnvRef,
     data: FishyJoesCommonRuntime.Data.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.Data.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1697,16 +1760,18 @@ public func __iota_TestAPI_Bytes_echoData(
 
 @_cdecl("TestAPI_Bytes_setup")
 public func TestAPI_Bytes_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Bytes: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -1716,7 +1781,7 @@ extension TestAPI.Bytes: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_ClosedRanges_doubleRange")
 public func __iota_get_TestAPI_ClosedRanges_doubleRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1731,7 +1796,7 @@ public func __iota_get_TestAPI_ClosedRanges_doubleRange(
 public func __iota_TestAPI_ClosedRanges_echoDoubleRange(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1751,7 +1816,7 @@ public func __iota_TestAPI_ClosedRanges_echoDoubleRange(
 public func __iota_TestAPI_ClosedRanges_echoFloatRange(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Float>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Float>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1771,7 +1836,7 @@ public func __iota_TestAPI_ClosedRanges_echoFloatRange(
 public func __iota_TestAPI_ClosedRanges_echoInt16Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Int16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1791,7 +1856,7 @@ public func __iota_TestAPI_ClosedRanges_echoInt16Range(
 public func __iota_TestAPI_ClosedRanges_echoInt32Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Int32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1811,7 +1876,7 @@ public func __iota_TestAPI_ClosedRanges_echoInt32Range(
 public func __iota_TestAPI_ClosedRanges_echoInt64Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Int64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1831,7 +1896,7 @@ public func __iota_TestAPI_ClosedRanges_echoInt64Range(
 public func __iota_TestAPI_ClosedRanges_echoInt8Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Int8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1851,7 +1916,7 @@ public func __iota_TestAPI_ClosedRanges_echoInt8Range(
 public func __iota_TestAPI_ClosedRanges_echoIntRange(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1871,7 +1936,7 @@ public func __iota_TestAPI_ClosedRanges_echoIntRange(
 public func __iota_TestAPI_ClosedRanges_echoStringRange(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.String>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1891,7 +1956,7 @@ public func __iota_TestAPI_ClosedRanges_echoStringRange(
 public func __iota_TestAPI_ClosedRanges_echoUInt16Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.UInt16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1911,7 +1976,7 @@ public func __iota_TestAPI_ClosedRanges_echoUInt16Range(
 public func __iota_TestAPI_ClosedRanges_echoUInt32Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.UInt32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1931,7 +1996,7 @@ public func __iota_TestAPI_ClosedRanges_echoUInt32Range(
 public func __iota_TestAPI_ClosedRanges_echoUInt64Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.UInt64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1951,7 +2016,7 @@ public func __iota_TestAPI_ClosedRanges_echoUInt64Range(
 public func __iota_TestAPI_ClosedRanges_echoUInt8Range(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.UInt8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1971,7 +2036,7 @@ public func __iota_TestAPI_ClosedRanges_echoUInt8Range(
 public func __iota_TestAPI_ClosedRanges_echoUIntRange(
     envRef: EnvRef,
     range: ClosedRangeConverter<Swift.UInt>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -1990,7 +2055,7 @@ public func __iota_TestAPI_ClosedRanges_echoUIntRange(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_floatRange")
 public func __iota_get_TestAPI_ClosedRanges_floatRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Float>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2004,7 +2069,7 @@ public func __iota_get_TestAPI_ClosedRanges_floatRange(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_int16Range")
 public func __iota_get_TestAPI_ClosedRanges_int16Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2018,7 +2083,7 @@ public func __iota_get_TestAPI_ClosedRanges_int16Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_int32Range")
 public func __iota_get_TestAPI_ClosedRanges_int32Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2032,7 +2097,7 @@ public func __iota_get_TestAPI_ClosedRanges_int32Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_int64Range")
 public func __iota_get_TestAPI_ClosedRanges_int64Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2046,7 +2111,7 @@ public func __iota_get_TestAPI_ClosedRanges_int64Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_int8Range")
 public func __iota_get_TestAPI_ClosedRanges_int8Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2060,7 +2125,7 @@ public func __iota_get_TestAPI_ClosedRanges_int8Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_intRange")
 public func __iota_get_TestAPI_ClosedRanges_intRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2074,7 +2139,7 @@ public func __iota_get_TestAPI_ClosedRanges_intRange(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_stringRange")
 public func __iota_get_TestAPI_ClosedRanges_stringRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2088,7 +2153,7 @@ public func __iota_get_TestAPI_ClosedRanges_stringRange(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_uInt16Range")
 public func __iota_get_TestAPI_ClosedRanges_uInt16Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2102,7 +2167,7 @@ public func __iota_get_TestAPI_ClosedRanges_uInt16Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_uInt32Range")
 public func __iota_get_TestAPI_ClosedRanges_uInt32Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2116,7 +2181,7 @@ public func __iota_get_TestAPI_ClosedRanges_uInt32Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_uInt64Range")
 public func __iota_get_TestAPI_ClosedRanges_uInt64Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2130,7 +2195,7 @@ public func __iota_get_TestAPI_ClosedRanges_uInt64Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_uInt8Range")
 public func __iota_get_TestAPI_ClosedRanges_uInt8Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2144,7 +2209,7 @@ public func __iota_get_TestAPI_ClosedRanges_uInt8Range(
 @_cdecl("__iota_get_TestAPI_ClosedRanges_uIntRange")
 public func __iota_get_TestAPI_ClosedRanges_uIntRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ClosedRangeConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2156,16 +2221,18 @@ public func __iota_get_TestAPI_ClosedRanges_uIntRange(
 
 @_cdecl("TestAPI_ClosedRanges_setup")
 public func TestAPI_ClosedRanges_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.ClosedRanges: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -2175,7 +2242,7 @@ extension TestAPI.ClosedRanges: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Collections_arrayOfBigTuples")
 public func __iota_get_TestAPI_Collections_arrayOfBigTuples(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Tuple4Converter<Swift.Int8, Swift.Int16, Swift.Int32, Swift.Int64>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2189,7 +2256,7 @@ public func __iota_get_TestAPI_Collections_arrayOfBigTuples(
 @_cdecl("__iota_get_TestAPI_Collections_arrayOfInt")
 public func __iota_get_TestAPI_Collections_arrayOfInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2205,7 +2272,7 @@ public func __iota_TestAPI_Collections_collectionMapper(
     envRef: EnvRef,
     collection: OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>.CType,
     mapper: Function1Converter<OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>, OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2225,7 +2292,7 @@ public func __iota_TestAPI_Collections_collectionMapper(
 @_cdecl("__iota_get_TestAPI_Collections_defaultCollectionHolder")
 public func __iota_get_TestAPI_Collections_defaultCollectionHolder(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Collections.CollectionHolder.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2239,7 +2306,7 @@ public func __iota_get_TestAPI_Collections_defaultCollectionHolder(
 @_cdecl("__iota_get_TestAPI_Collections_dictionaryOfIntToInt")
 public func __iota_get_TestAPI_Collections_dictionaryOfIntToInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> DictionaryConverter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2254,7 +2321,7 @@ public func __iota_get_TestAPI_Collections_dictionaryOfIntToInt(
 public func __iota_TestAPI_Collections_echoArrayOfInt(
     envRef: EnvRef,
     arrayOfInt: ArrayConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2274,7 +2341,7 @@ public func __iota_TestAPI_Collections_echoArrayOfInt(
 public func __iota_TestAPI_Collections_echoDictionaryOfIntToInt(
     envRef: EnvRef,
     dictionaryOfIntToInt: DictionaryConverter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> DictionaryConverter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2294,7 +2361,7 @@ public func __iota_TestAPI_Collections_echoDictionaryOfIntToInt(
 public func __iota_TestAPI_Collections_echoMaybeArrayOfMaybeInt(
     envRef: EnvRef,
     maybeArrayOfMaybeInt: OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2314,7 +2381,7 @@ public func __iota_TestAPI_Collections_echoMaybeArrayOfMaybeInt(
 public func __iota_TestAPI_Collections_echoMaybeDictionaryOfIntToMaybeInt(
     envRef: EnvRef,
     maybeDictionaryOfIntToMaybeInt: OptionalConverter<DictionaryConverter<Swift.Int, OptionalConverter<Swift.Int>>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<DictionaryConverter<Swift.Int, OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2334,7 +2401,7 @@ public func __iota_TestAPI_Collections_echoMaybeDictionaryOfIntToMaybeInt(
 public func __iota_TestAPI_Collections_echoMaybeSetOfMaybeInt(
     envRef: EnvRef,
     maybeSetOfMaybeInt: OptionalConverter<SetConverter<OptionalConverter<Swift.Int>>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<SetConverter<OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2354,7 +2421,7 @@ public func __iota_TestAPI_Collections_echoMaybeSetOfMaybeInt(
 public func __iota_TestAPI_Collections_echoSetOfInt(
     envRef: EnvRef,
     setOfInt: SetConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> SetConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2373,7 +2440,7 @@ public func __iota_TestAPI_Collections_echoSetOfInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeArrayOfInt")
 public func __iota_get_TestAPI_Collections_maybeArrayOfInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<ArrayConverter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2387,7 +2454,7 @@ public func __iota_get_TestAPI_Collections_maybeArrayOfInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeArrayOfMaybeInt")
 public func __iota_get_TestAPI_Collections_maybeArrayOfMaybeInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<ArrayConverter<OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2401,7 +2468,7 @@ public func __iota_get_TestAPI_Collections_maybeArrayOfMaybeInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeDictionaryOfIntToInt")
 public func __iota_get_TestAPI_Collections_maybeDictionaryOfIntToInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<DictionaryConverter<Swift.Int, Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2415,7 +2482,7 @@ public func __iota_get_TestAPI_Collections_maybeDictionaryOfIntToInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeDictionaryOfIntToMaybeInt")
 public func __iota_get_TestAPI_Collections_maybeDictionaryOfIntToMaybeInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<DictionaryConverter<Swift.Int, OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2429,7 +2496,7 @@ public func __iota_get_TestAPI_Collections_maybeDictionaryOfIntToMaybeInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeSetOfInt")
 public func __iota_get_TestAPI_Collections_maybeSetOfInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<SetConverter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2443,7 +2510,7 @@ public func __iota_get_TestAPI_Collections_maybeSetOfInt(
 @_cdecl("__iota_get_TestAPI_Collections_maybeSetOfMaybeInt")
 public func __iota_get_TestAPI_Collections_maybeSetOfMaybeInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<SetConverter<OptionalConverter<Swift.Int>>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2457,7 +2524,7 @@ public func __iota_get_TestAPI_Collections_maybeSetOfMaybeInt(
 @_cdecl("__iota_get_TestAPI_Collections_setOfInt")
 public func __iota_get_TestAPI_Collections_setOfInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> SetConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2469,16 +2536,18 @@ public func __iota_get_TestAPI_Collections_setOfInt(
 
 @_cdecl("TestAPI_Collections_setup")
 public func TestAPI_Collections_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Collections: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -2488,7 +2557,7 @@ extension TestAPI.Collections: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Collections_CollectionHolder_staticMutableProperty")
 public func __iota_get_TestAPI_Collections_CollectionHolder_staticMutableProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2499,7 +2568,7 @@ public func __iota_get_TestAPI_Collections_CollectionHolder_staticMutablePropert
 public func __iota_set_TestAPI_Collections_CollectionHolder_staticMutableProperty(
     envRef: EnvRef,
     newValue: ArrayConverter<OptionalConverter<Swift.Int>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -2513,7 +2582,7 @@ public func __iota_set_TestAPI_Collections_CollectionHolder_staticMutablePropert
 @_cdecl("__iota_get_TestAPI_Collections_CollectionHolder_staticProperty")
 public func __iota_get_TestAPI_Collections_CollectionHolder_staticProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2526,30 +2595,30 @@ public func __iota_get_TestAPI_Collections_CollectionHolder_staticProperty(
 @_cdecl("TestAPI_Collections_CollectionHolder_setup")
 public func TestAPI_Collections_CollectionHolder_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Collections.CollectionHolder._ConstructorMethod,
-    _ boolArrayGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Bool>.CType,
-    _ boolArraySetter: @escaping @convention(c) (foreignObject, ArrayConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void,
-    _ boolSetGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.Bool>.CType,
-    _ boolSetSetter: @escaping @convention(c) (foreignObject, SetConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void,
-    _ boolDictionaryGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.Bool, Swift.Bool>.CType,
-    _ boolDictionarySetter: @escaping @convention(c) (foreignObject, DictionaryConverter<Swift.Bool, Swift.Bool>.CType, _ exn: foreignOutExn) -> Void,
-    _ integerArrayGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Int>.CType,
-    _ integerArraySetter: @escaping @convention(c) (foreignObject, ArrayConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void,
-    _ integerSetGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.Int>.CType,
-    _ integerSetSetter: @escaping @convention(c) (foreignObject, SetConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void,
-    _ integerDictionaryGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.Int, Swift.Int>.CType,
-    _ integerDictionarySetter: @escaping @convention(c) (foreignObject, DictionaryConverter<Swift.Int, Swift.Int>.CType, _ exn: foreignOutExn) -> Void,
-    _ stringArrayGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.String>.CType,
-    _ stringArraySetter: @escaping @convention(c) (foreignObject, ArrayConverter<Swift.String>.CType, _ exn: foreignOutExn) -> Void,
-    _ stringSetGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.String>.CType,
-    _ stringSetSetter: @escaping @convention(c) (foreignObject, SetConverter<Swift.String>.CType, _ exn: foreignOutExn) -> Void,
-    _ stringDictionaryGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.String, Swift.String>.CType,
-    _ stringDictionarySetter: @escaping @convention(c) (foreignObject, DictionaryConverter<Swift.String, Swift.String>.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Collections.CollectionHolder._ConstructorFn,
+    boolArrayGetter: @escaping TestAPI.Collections.CollectionHolder._BoolArrayGetterFn,
+    boolArraySetter: @escaping TestAPI.Collections.CollectionHolder._BoolArraySetterFn,
+    boolSetGetter: @escaping TestAPI.Collections.CollectionHolder._BoolSetGetterFn,
+    boolSetSetter: @escaping TestAPI.Collections.CollectionHolder._BoolSetSetterFn,
+    boolDictionaryGetter: @escaping TestAPI.Collections.CollectionHolder._BoolDictionaryGetterFn,
+    boolDictionarySetter: @escaping TestAPI.Collections.CollectionHolder._BoolDictionarySetterFn,
+    integerArrayGetter: @escaping TestAPI.Collections.CollectionHolder._IntegerArrayGetterFn,
+    integerArraySetter: @escaping TestAPI.Collections.CollectionHolder._IntegerArraySetterFn,
+    integerSetGetter: @escaping TestAPI.Collections.CollectionHolder._IntegerSetGetterFn,
+    integerSetSetter: @escaping TestAPI.Collections.CollectionHolder._IntegerSetSetterFn,
+    integerDictionaryGetter: @escaping TestAPI.Collections.CollectionHolder._IntegerDictionaryGetterFn,
+    integerDictionarySetter: @escaping TestAPI.Collections.CollectionHolder._IntegerDictionarySetterFn,
+    stringArrayGetter: @escaping TestAPI.Collections.CollectionHolder._StringArrayGetterFn,
+    stringArraySetter: @escaping TestAPI.Collections.CollectionHolder._StringArraySetterFn,
+    stringSetGetter: @escaping TestAPI.Collections.CollectionHolder._StringSetGetterFn,
+    stringSetSetter: @escaping TestAPI.Collections.CollectionHolder._StringSetSetterFn,
+    stringDictionaryGetter: @escaping TestAPI.Collections.CollectionHolder._StringDictionaryGetterFn,
+    stringDictionarySetter: @escaping TestAPI.Collections.CollectionHolder._StringDictionarySetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Collections.CollectionHolder._constructorMethod.isInitialized(env) { return }
-    TestAPI.Collections.CollectionHolder._constructorMethod[env] = constructorMethod
+    if TestAPI.Collections.CollectionHolder._constructor.isInitialized(env) { return }
+    TestAPI.Collections.CollectionHolder._constructor[env] = constructor
     TestAPI.Collections.CollectionHolder._boolArrayGetter[env] = boolArrayGetter
     TestAPI.Collections.CollectionHolder._boolArraySetter[env] = boolArraySetter
     TestAPI.Collections.CollectionHolder._boolSetGetter[env] = boolSetGetter
@@ -2571,25 +2640,7 @@ public func TestAPI_Collections_CollectionHolder_setup(
 }
 
 extension TestAPI.Collections.CollectionHolder: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _boolArrayGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Bool>.CType>()
-    fileprivate static let _boolArraySetter = Env.CallbackMap<@convention(c) (foreignObject, ArrayConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _boolSetGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.Bool>.CType>()
-    fileprivate static let _boolSetSetter = Env.CallbackMap<@convention(c) (foreignObject, SetConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _boolDictionaryGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.Bool, Swift.Bool>.CType>()
-    fileprivate static let _boolDictionarySetter = Env.CallbackMap<@convention(c) (foreignObject, DictionaryConverter<Swift.Bool, Swift.Bool>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _integerArrayGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Int>.CType>()
-    fileprivate static let _integerArraySetter = Env.CallbackMap<@convention(c) (foreignObject, ArrayConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _integerSetGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.Int>.CType>()
-    fileprivate static let _integerSetSetter = Env.CallbackMap<@convention(c) (foreignObject, SetConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _integerDictionaryGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.Int, Swift.Int>.CType>()
-    fileprivate static let _integerDictionarySetter = Env.CallbackMap<@convention(c) (foreignObject, DictionaryConverter<Swift.Int, Swift.Int>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _stringArrayGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.String>.CType>()
-    fileprivate static let _stringArraySetter = Env.CallbackMap<@convention(c) (foreignObject, ArrayConverter<Swift.String>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _stringSetGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> SetConverter<Swift.String>.CType>()
-    fileprivate static let _stringSetSetter = Env.CallbackMap<@convention(c) (foreignObject, SetConverter<Swift.String>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _stringDictionaryGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> DictionaryConverter<Swift.String, Swift.String>.CType>()
-    fileprivate static let _stringDictionarySetter = Env.CallbackMap<@convention(c) (foreignObject, DictionaryConverter<Swift.String, Swift.String>.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         ArrayConverter<Swift.Bool>.CType,
         SetConverter<Swift.Bool>.CType,
         DictionaryConverter<Swift.Bool, Swift.Bool>.CType,
@@ -2599,11 +2650,110 @@ extension TestAPI.Collections.CollectionHolder: FishyJoesIotaRuntime.IotaMutator
         ArrayConverter<Swift.String>.CType,
         SetConverter<Swift.String>.CType,
         DictionaryConverter<Swift.String, Swift.String>.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _BoolArrayGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> ArrayConverter<Swift.Bool>.CType
+    fileprivate static let _boolArrayGetter = Env.CallbackMap<_BoolArrayGetterFn>()
+    public typealias _BoolArraySetterFn = @convention(c) (
+        HostObject,
+        ArrayConverter<Swift.Bool>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _boolArraySetter = Env.CallbackMap<_BoolArraySetterFn>()
+    public typealias _BoolSetGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> SetConverter<Swift.Bool>.CType
+    fileprivate static let _boolSetGetter = Env.CallbackMap<_BoolSetGetterFn>()
+    public typealias _BoolSetSetterFn = @convention(c) (
+        HostObject,
+        SetConverter<Swift.Bool>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _boolSetSetter = Env.CallbackMap<_BoolSetSetterFn>()
+    public typealias _BoolDictionaryGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> DictionaryConverter<Swift.Bool, Swift.Bool>.CType
+    fileprivate static let _boolDictionaryGetter = Env.CallbackMap<_BoolDictionaryGetterFn>()
+    public typealias _BoolDictionarySetterFn = @convention(c) (
+        HostObject,
+        DictionaryConverter<Swift.Bool, Swift.Bool>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _boolDictionarySetter = Env.CallbackMap<_BoolDictionarySetterFn>()
+    public typealias _IntegerArrayGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> ArrayConverter<Swift.Int>.CType
+    fileprivate static let _integerArrayGetter = Env.CallbackMap<_IntegerArrayGetterFn>()
+    public typealias _IntegerArraySetterFn = @convention(c) (
+        HostObject,
+        ArrayConverter<Swift.Int>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _integerArraySetter = Env.CallbackMap<_IntegerArraySetterFn>()
+    public typealias _IntegerSetGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> SetConverter<Swift.Int>.CType
+    fileprivate static let _integerSetGetter = Env.CallbackMap<_IntegerSetGetterFn>()
+    public typealias _IntegerSetSetterFn = @convention(c) (
+        HostObject,
+        SetConverter<Swift.Int>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _integerSetSetter = Env.CallbackMap<_IntegerSetSetterFn>()
+    public typealias _IntegerDictionaryGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> DictionaryConverter<Swift.Int, Swift.Int>.CType
+    fileprivate static let _integerDictionaryGetter = Env.CallbackMap<_IntegerDictionaryGetterFn>()
+    public typealias _IntegerDictionarySetterFn = @convention(c) (
+        HostObject,
+        DictionaryConverter<Swift.Int, Swift.Int>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _integerDictionarySetter = Env.CallbackMap<_IntegerDictionarySetterFn>()
+    public typealias _StringArrayGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> ArrayConverter<Swift.String>.CType
+    fileprivate static let _stringArrayGetter = Env.CallbackMap<_StringArrayGetterFn>()
+    public typealias _StringArraySetterFn = @convention(c) (
+        HostObject,
+        ArrayConverter<Swift.String>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _stringArraySetter = Env.CallbackMap<_StringArraySetterFn>()
+    public typealias _StringSetGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> SetConverter<Swift.String>.CType
+    fileprivate static let _stringSetGetter = Env.CallbackMap<_StringSetGetterFn>()
+    public typealias _StringSetSetterFn = @convention(c) (
+        HostObject,
+        SetConverter<Swift.String>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _stringSetSetter = Env.CallbackMap<_StringSetSetterFn>()
+    public typealias _StringDictionaryGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> DictionaryConverter<Swift.String, Swift.String>.CType
+    fileprivate static let _stringDictionaryGetter = Env.CallbackMap<_StringDictionaryGetterFn>()
+    public typealias _StringDictionarySetterFn = @convention(c) (
+        HostObject,
+        DictionaryConverter<Swift.String, Swift.String>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _stringDictionarySetter = Env.CallbackMap<_StringDictionarySetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             boolArray: try ArrayConverter<Swift.Bool>.consumeIota(
                 try env.check { exn in _boolArrayGetter[env](value, exn) },
@@ -2644,9 +2794,9 @@ extension TestAPI.Collections.CollectionHolder: FishyJoesIotaRuntime.IotaMutator
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try ArrayConverter<Swift.Bool>.toIota(value.boolArray, env: env),
                 try SetConverter<Swift.Bool>.toIota(value.boolSet, env: env),
                 try DictionaryConverter<Swift.Bool, Swift.Bool>.toIota(value.boolDictionary, env: env),
@@ -2661,7 +2811,7 @@ extension TestAPI.Collections.CollectionHolder: FishyJoesIotaRuntime.IotaMutator
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _boolArraySetter[env](
             this,
             try ArrayConverter<Swift.Bool>.toIota(value.boolArray, env: env),
@@ -2712,6 +2862,48 @@ extension TestAPI.Collections.CollectionHolder: FishyJoesIotaRuntime.IotaMutator
 
 // MARK: - IotaInterface/TestAPI.DefaultArguments+iota-methods.swift
 
+// Generated by FishyJoes for `TestAPI.DefaultArguments.describeEnumDefault(_ value: Int, color: SimpleEnum = .blue)`
+@_cdecl("__iota_TestAPI_DefaultArguments_describeEnumDefault")
+public func __iota_TestAPI_DefaultArguments_describeEnumDefault(
+    envRef: EnvRef,
+    value: Swift.Int.CType,
+    color: TestAPI.SimpleEnum.CType,
+    _exn: OutHostException
+) -> Swift.String.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try Swift.String.toIota(
+            TestAPI.DefaultArguments.describeEnumDefault(
+                try Swift.Int.peekIota(value, env: env),
+                color: try TestAPI.SimpleEnum.peekIota(color, env: env)
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.DefaultArguments+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.DefaultArguments.echoDefaultTolerance(_ tolerance: Double = Double.ulpOfOne.squareRoot())`
+@_cdecl("__iota_TestAPI_DefaultArguments_echoDefaultTolerance")
+public func __iota_TestAPI_DefaultArguments_echoDefaultTolerance(
+    envRef: EnvRef,
+    tolerance: Swift.Double.CType,
+    _exn: OutHostException
+) -> Swift.Double.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try Swift.Double.toIota(
+            TestAPI.DefaultArguments.echoDefaultTolerance(
+                try Swift.Double.peekIota(tolerance, env: env)
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.DefaultArguments+iota-methods.swift
+
 // Generated by FishyJoes for `TestAPI.DefaultArguments.echoDefaults(y: Int? = nil, x: Int?, theLabelForZ z: Double = 3.14)`
 @_cdecl("__iota_TestAPI_DefaultArguments_echoDefaults")
 public func __iota_TestAPI_DefaultArguments_echoDefaults(
@@ -2719,7 +2911,7 @@ public func __iota_TestAPI_DefaultArguments_echoDefaults(
     y: OptionalConverter<Swift.Int>.CType,
     x: OptionalConverter<Swift.Int>.CType,
     z: Swift.Double.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2738,16 +2930,18 @@ public func __iota_TestAPI_DefaultArguments_echoDefaults(
 
 @_cdecl("TestAPI_DefaultArguments_setup")
 public func TestAPI_DefaultArguments_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.DefaultArguments: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -2758,7 +2952,7 @@ extension TestAPI.DefaultArguments: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_Deprecations_deprecatedMethod")
 public func __iota_TestAPI_Deprecations_deprecatedMethod(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2777,7 +2971,7 @@ public func __iota_TestAPI_Deprecations_deprecatedMethod(
 @_cdecl("__iota_get_TestAPI_Deprecations_deprecatedVariable")
 public func __iota_get_TestAPI_Deprecations_deprecatedVariable(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2789,16 +2983,18 @@ public func __iota_get_TestAPI_Deprecations_deprecatedVariable(
 
 @_cdecl("TestAPI_Deprecations_setup")
 public func TestAPI_Deprecations_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Deprecations: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -2808,8 +3004,8 @@ extension TestAPI.Deprecations: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_EmptyClass_blarg")
 public func __iota_get_TestAPI_EmptyClass_blarg(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2823,8 +3019,8 @@ public func __iota_get_TestAPI_EmptyClass_blarg(
 @_cdecl("__iota_TestAPI_EmptyClass_Gorpers")
 public func __iota_TestAPI_EmptyClass_Gorpers(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2842,7 +3038,7 @@ public func __iota_TestAPI_EmptyClass_Gorpers(
 @_cdecl("__iota_TestAPI_EmptyClass_create")
 public func __iota_TestAPI_EmptyClass_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.EmptyClass.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2860,8 +3056,8 @@ public func __iota_TestAPI_EmptyClass_create(
 @_cdecl("__iota_TestAPI_EmptyClass_shme")
 public func __iota_TestAPI_EmptyClass_shme(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2879,8 +3075,8 @@ public func __iota_TestAPI_EmptyClass_shme(
 @_cdecl("__iota_get_TestAPI_EmptyClass_wibbledyWobbledyTimeyWhimey")
 public func __iota_get_TestAPI_EmptyClass_wibbledyWobbledyTimeyWhimey(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2893,8 +3089,8 @@ public func __iota_get_TestAPI_EmptyClass_wibbledyWobbledyTimeyWhimey(
 @_cdecl("TestAPI_EmptyClass_setup")
 public func TestAPI_EmptyClass_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.EmptyClass._constructorMethod.isInitialized(env) { return }
@@ -2902,19 +3098,19 @@ public func TestAPI_EmptyClass_setup(
 }
 
 extension TestAPI.EmptyClass: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.EmptyClass {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.EmptyClass {
         try Box<TestAPI.EmptyClass>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.EmptyClass, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.EmptyClass, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
 }
 @_cdecl("__iota_TestAPI_EmptyClass_equals")
-public func TestAPI_EmptyClass_iotaEquals(envRef: EnvRef, lhs: foreignObject, rhs: foreignObject, exn: foreignOutExn) -> Bool.CType {
+public func TestAPI_EmptyClass_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Bool.toIota(
@@ -2924,7 +3120,7 @@ public func TestAPI_EmptyClass_iotaEquals(envRef: EnvRef, lhs: foreignObject, rh
     }
 }
 @_cdecl("__iota_get_TestAPI_EmptyClass_hash")
-public func TestAPI_EmptyClass_iotaHash(envRef: EnvRef, this: foreignObject, exn: foreignOutExn) -> Int32.CType {
+public func TestAPI_EmptyClass_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Int32.toIota(
@@ -2940,8 +3136,8 @@ public func TestAPI_EmptyClass_iotaHash(envRef: EnvRef, this: foreignObject, exn
 @_cdecl("__iota_get_TestAPI_EmptyClass2_blorg")
 public func __iota_get_TestAPI_EmptyClass2_blorg(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2955,8 +3151,8 @@ public func __iota_get_TestAPI_EmptyClass2_blorg(
 @_cdecl("__iota_TestAPI_EmptyClass2_gorp")
 public func __iota_TestAPI_EmptyClass2_gorp(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2974,7 +3170,7 @@ public func __iota_TestAPI_EmptyClass2_gorp(
 @_cdecl("__iota_TestAPI_EmptyClass2_make")
 public func __iota_TestAPI_EmptyClass2_make(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.EmptyClass2.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -2992,8 +3188,8 @@ public func __iota_TestAPI_EmptyClass2_make(
 @_cdecl("__iota_TestAPI_EmptyClass2_shmee")
 public func __iota_TestAPI_EmptyClass2_shmee(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3011,8 +3207,8 @@ public func __iota_TestAPI_EmptyClass2_shmee(
 @_cdecl("__iota_get_TestAPI_EmptyClass2_wibble")
 public func __iota_get_TestAPI_EmptyClass2_wibble(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3025,8 +3221,8 @@ public func __iota_get_TestAPI_EmptyClass2_wibble(
 @_cdecl("TestAPI_EmptyClass2_setup")
 public func TestAPI_EmptyClass2_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.EmptyClass2._constructorMethod.isInitialized(env) { return }
@@ -3034,19 +3230,19 @@ public func TestAPI_EmptyClass2_setup(
 }
 
 extension TestAPI.EmptyClass2: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.EmptyClass2 {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.EmptyClass2 {
         try Box<TestAPI.EmptyClass2>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.EmptyClass2, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.EmptyClass2, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
 }
 @_cdecl("__iota_TestAPI_EmptyClass2_equals")
-public func TestAPI_EmptyClass2_iotaEquals(envRef: EnvRef, lhs: foreignObject, rhs: foreignObject, exn: foreignOutExn) -> Bool.CType {
+public func TestAPI_EmptyClass2_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Bool.toIota(
@@ -3056,7 +3252,7 @@ public func TestAPI_EmptyClass2_iotaEquals(envRef: EnvRef, lhs: foreignObject, r
     }
 }
 @_cdecl("__iota_get_TestAPI_EmptyClass2_hash")
-public func TestAPI_EmptyClass2_iotaHash(envRef: EnvRef, this: foreignObject, exn: foreignOutExn) -> Int32.CType {
+public func TestAPI_EmptyClass2_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Int32.toIota(
@@ -3072,7 +3268,7 @@ public func TestAPI_EmptyClass2_iotaHash(envRef: EnvRef, this: foreignObject, ex
 @_cdecl("__iota_TestAPI_EmptyEnum_aStaticMethod")
 public func __iota_TestAPI_EmptyEnum_aStaticMethod(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3090,7 +3286,7 @@ public func __iota_TestAPI_EmptyEnum_aStaticMethod(
 @_cdecl("__iota_get_TestAPI_EmptyEnum_aStaticProperty")
 public func __iota_get_TestAPI_EmptyEnum_aStaticProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3104,7 +3300,7 @@ public func __iota_get_TestAPI_EmptyEnum_aStaticProperty(
 @_cdecl("__iota_TestAPI_EmptyEnum_notGoingToHappen")
 public func __iota_TestAPI_EmptyEnum_notGoingToHappen(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.EmptyEnum.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3119,16 +3315,18 @@ public func __iota_TestAPI_EmptyEnum_notGoingToHappen(
 
 @_cdecl("TestAPI_EmptyEnum_setup")
 public func TestAPI_EmptyEnum_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.EmptyEnum: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -3138,8 +3336,8 @@ extension TestAPI.EmptyEnum: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_EmptyStruct_aap")
 public func __iota_TestAPI_EmptyStruct_aap(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3157,7 +3355,7 @@ public func __iota_TestAPI_EmptyStruct_aap(
 @_cdecl("__iota_TestAPI_EmptyStruct_create")
 public func __iota_TestAPI_EmptyStruct_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.EmptyStruct.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3175,8 +3373,8 @@ public func __iota_TestAPI_EmptyStruct_create(
 @_cdecl("__iota_get_TestAPI_EmptyStruct_tatiana")
 public func __iota_get_TestAPI_EmptyStruct_tatiana(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3190,8 +3388,8 @@ public func __iota_get_TestAPI_EmptyStruct_tatiana(
 @_cdecl("__iota_get_TestAPI_EmptyStruct_tutu")
 public func __iota_get_TestAPI_EmptyStruct_tutu(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3205,8 +3403,8 @@ public func __iota_get_TestAPI_EmptyStruct_tutu(
 @_cdecl("__iota_TestAPI_EmptyStruct_zxccxz")
 public func __iota_TestAPI_EmptyStruct_zxccxz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3223,34 +3421,34 @@ public func __iota_TestAPI_EmptyStruct_zxccxz(
 @_cdecl("TestAPI_EmptyStruct_setup")
 public func TestAPI_EmptyStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.EmptyStruct._ConstructorMethod,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.EmptyStruct._ConstructorFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.EmptyStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.EmptyStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.EmptyStruct._constructor.isInitialized(env) { return }
+    TestAPI.EmptyStruct._constructor[env] = constructor
 }
 
 extension TestAPI.EmptyStruct: FishyJoesIotaRuntime.IotaMutator {
-    public typealias _ConstructorMethod = @convention(c) (
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+    public typealias _ConstructorFn = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -3260,8 +3458,8 @@ extension TestAPI.EmptyStruct: FishyJoesIotaRuntime.IotaMutator {
 @_cdecl("__iota_TestAPI_EmptyStruct2_aap")
 public func __iota_TestAPI_EmptyStruct2_aap(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3279,7 +3477,7 @@ public func __iota_TestAPI_EmptyStruct2_aap(
 @_cdecl("__iota_TestAPI_EmptyStruct2_create")
 public func __iota_TestAPI_EmptyStruct2_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.EmptyStruct2.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3297,8 +3495,8 @@ public func __iota_TestAPI_EmptyStruct2_create(
 @_cdecl("__iota_get_TestAPI_EmptyStruct2_tatiana")
 public func __iota_get_TestAPI_EmptyStruct2_tatiana(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3312,8 +3510,8 @@ public func __iota_get_TestAPI_EmptyStruct2_tatiana(
 @_cdecl("__iota_get_TestAPI_EmptyStruct2_tutu")
 public func __iota_get_TestAPI_EmptyStruct2_tutu(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3327,8 +3525,8 @@ public func __iota_get_TestAPI_EmptyStruct2_tutu(
 @_cdecl("__iota_TestAPI_EmptyStruct2_zxccxz")
 public func __iota_TestAPI_EmptyStruct2_zxccxz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3345,34 +3543,34 @@ public func __iota_TestAPI_EmptyStruct2_zxccxz(
 @_cdecl("TestAPI_EmptyStruct2_setup")
 public func TestAPI_EmptyStruct2_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.EmptyStruct2._ConstructorMethod,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.EmptyStruct2._ConstructorFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.EmptyStruct2._constructorMethod.isInitialized(env) { return }
-    TestAPI.EmptyStruct2._constructorMethod[env] = constructorMethod
+    if TestAPI.EmptyStruct2._constructor.isInitialized(env) { return }
+    TestAPI.EmptyStruct2._constructor[env] = constructor
 }
 
 extension TestAPI.EmptyStruct2: FishyJoesIotaRuntime.IotaMutator {
-    public typealias _ConstructorMethod = @convention(c) (
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+    public typealias _ConstructorFn = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -3382,7 +3580,7 @@ extension TestAPI.EmptyStruct2: FishyJoesIotaRuntime.IotaMutator {
 @_cdecl("__iota_get_TestAPI_Functions_add3Things")
 public func __iota_get_TestAPI_Functions_add3Things(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3396,7 +3594,7 @@ public func __iota_get_TestAPI_Functions_add3Things(
 @_cdecl("__iota_get_TestAPI_Functions_const42")
 public func __iota_get_TestAPI_Functions_const42(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3411,7 +3609,7 @@ public func __iota_get_TestAPI_Functions_const42(
 public func __iota_TestAPI_Functions_exercise0(
     envRef: EnvRef,
     fn: Function0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3431,7 +3629,7 @@ public func __iota_TestAPI_Functions_exercise0(
 public func __iota_TestAPI_Functions_exercise1(
     envRef: EnvRef,
     fn: Function1Converter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3451,7 +3649,7 @@ public func __iota_TestAPI_Functions_exercise1(
 public func __iota_TestAPI_Functions_exercise2(
     envRef: EnvRef,
     fn: Function2Converter<Function1Converter<Swift.Int, Swift.Int>, Function1Converter<Swift.Int, Swift.Int>, Function1Converter<Swift.Int, Swift.Int>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3471,7 +3669,7 @@ public func __iota_TestAPI_Functions_exercise2(
 public func __iota_TestAPI_Functions_exercise3(
     envRef: EnvRef,
     fn: Function3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3491,7 +3689,7 @@ public func __iota_TestAPI_Functions_exercise3(
 public func __iota_TestAPI_Functions_exercise4(
     envRef: EnvRef,
     fn: Function4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3511,7 +3709,7 @@ public func __iota_TestAPI_Functions_exercise4(
 public func __iota_TestAPI_Functions_exercise5(
     envRef: EnvRef,
     fn: Function5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, Function0Converter<Swift.Int>, Function0Converter<Swift.Int>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3531,7 +3729,7 @@ public func __iota_TestAPI_Functions_exercise5(
 public func __iota_TestAPI_Functions_exercise6(
     envRef: EnvRef,
     fn: Function6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, Function0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3550,7 +3748,7 @@ public func __iota_TestAPI_Functions_exercise6(
 @_cdecl("__iota_get_TestAPI_Functions_fifthThing")
 public func __iota_get_TestAPI_Functions_fifthThing(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, Function0Converter<Swift.Int>, Function0Converter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3564,7 +3762,7 @@ public func __iota_get_TestAPI_Functions_fifthThing(
 @_cdecl("__iota_get_TestAPI_Functions_abs")
 public func __iota_get_TestAPI_Functions_abs(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function1Converter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3578,7 +3776,7 @@ public func __iota_get_TestAPI_Functions_abs(
 @_cdecl("__iota_get_TestAPI_Functions_intCompose")
 public func __iota_get_TestAPI_Functions_intCompose(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function2Converter<Function1Converter<Swift.Int, Swift.Int>, Function1Converter<Swift.Int, Swift.Int>, Function1Converter<Swift.Int, Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3592,7 +3790,7 @@ public func __iota_get_TestAPI_Functions_intCompose(
 @_cdecl("__iota_get_TestAPI_Functions_makeList")
 public func __iota_get_TestAPI_Functions_makeList(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3606,7 +3804,7 @@ public func __iota_get_TestAPI_Functions_makeList(
 @_cdecl("__iota_get_TestAPI_Functions_sixthThing")
 public func __iota_get_TestAPI_Functions_sixthThing(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, Function0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3621,7 +3819,7 @@ public func __iota_get_TestAPI_Functions_sixthThing(
 public func __iota_TestAPI_Functions_thunkTwiceMaker(
     envRef: EnvRef,
     thunk: Function0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Function0Converter<FishyJoesCommonRuntime.VoidConverter>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3640,7 +3838,7 @@ public func __iota_TestAPI_Functions_thunkTwiceMaker(
 @_cdecl("__iota_TestAPI_Functions_willThrow")
 public func __iota_TestAPI_Functions_willThrow(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3656,16 +3854,18 @@ public func __iota_TestAPI_Functions_willThrow(
 
 @_cdecl("TestAPI_Functions_setup")
 public func TestAPI_Functions_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Functions: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -3675,9 +3875,9 @@ extension TestAPI.Functions: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_Methods_async42")
 public func __iota_TestAPI_Methods_async42(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Methods.peekIota(_iotaThis, env: env))
@@ -3695,10 +3895,10 @@ public func __iota_TestAPI_Methods_async42(
 @_cdecl("__iota_TestAPI_Methods_asyncCallbackFunc0")
 public func __iota_TestAPI_Methods_asyncCallbackFunc0(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     callback: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let callback = try AsyncFunction0Converter<Swift.Int>.peekIota(callback, env: env)
@@ -3718,10 +3918,10 @@ public func __iota_TestAPI_Methods_asyncCallbackFunc0(
 @_cdecl("__iota_TestAPI_Methods_asyncDouble")
 public func __iota_TestAPI_Methods_asyncDouble(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     d: Swift.Double.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let d = try Swift.Double.peekIota(d, env: env)
@@ -3741,11 +3941,11 @@ public func __iota_TestAPI_Methods_asyncDouble(
 @_cdecl("__iota_TestAPI_Methods_asyncMultipleArgs")
 public func __iota_TestAPI_Methods_asyncMultipleArgs(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     i: Swift.Int.CType,
     j: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let i = try Swift.Int.peekIota(i, env: env)
@@ -3767,9 +3967,9 @@ public func __iota_TestAPI_Methods_asyncMultipleArgs(
 @_cdecl("__iota_TestAPI_Methods_asyncSleep")
 public func __iota_TestAPI_Methods_asyncSleep(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Methods.peekIota(_iotaThis, env: env))
@@ -3787,9 +3987,9 @@ public func __iota_TestAPI_Methods_asyncSleep(
 @_cdecl("__iota_TestAPI_Methods_asyncThrowing")
 public func __iota_TestAPI_Methods_asyncThrowing(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Methods.peekIota(_iotaThis, env: env))
@@ -3807,9 +4007,9 @@ public func __iota_TestAPI_Methods_asyncThrowing(
 @_cdecl("__iota_TestAPI_Methods_asyncVoid")
 public func __iota_TestAPI_Methods_asyncVoid(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Methods.peekIota(_iotaThis, env: env))
@@ -3827,9 +4027,9 @@ public func __iota_TestAPI_Methods_asyncVoid(
 @_cdecl("__iota_TestAPI_Methods_asyncYield")
 public func __iota_TestAPI_Methods_asyncYield(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Methods.peekIota(_iotaThis, env: env))
@@ -3847,7 +4047,7 @@ public func __iota_TestAPI_Methods_asyncYield(
 @_cdecl("__iota_TestAPI_Methods_create")
 public func __iota_TestAPI_Methods_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Methods.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3865,10 +4065,10 @@ public func __iota_TestAPI_Methods_create(
 @_cdecl("__iota_TestAPI_Methods_doublePlusGood")
 public func __iota_TestAPI_Methods_doublePlusGood(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     a: Swift.Int.CType,
     b: Swift.Double.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3888,8 +4088,8 @@ public func __iota_TestAPI_Methods_doublePlusGood(
 @_cdecl("__iota_get_TestAPI_Methods_garply")
 public func __iota_get_TestAPI_Methods_garply(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3903,8 +4103,8 @@ public func __iota_get_TestAPI_Methods_garply(
 @_cdecl("__iota_get_TestAPI_Methods_instanceGetMethod")
 public func __iota_get_TestAPI_Methods_instanceGetMethod(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3918,8 +4118,8 @@ public func __iota_get_TestAPI_Methods_instanceGetMethod(
 @_cdecl("__iota_get_TestAPI_Methods_instanceGet")
 public func __iota_get_TestAPI_Methods_instanceGet(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3933,8 +4133,8 @@ public func __iota_get_TestAPI_Methods_instanceGet(
 @_cdecl("__iota_get_TestAPI_Methods_instanceModifiable")
 public func __iota_get_TestAPI_Methods_instanceModifiable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3944,9 +4144,9 @@ public func __iota_get_TestAPI_Methods_instanceModifiable(
 @_cdecl("__iota_set_TestAPI_Methods_instanceModifiable")
 public func __iota_set_TestAPI_Methods_instanceModifiable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -3962,8 +4162,8 @@ public func __iota_set_TestAPI_Methods_instanceModifiable(
 @_cdecl("__iota_get_TestAPI_Methods_instanceStored")
 public func __iota_get_TestAPI_Methods_instanceStored(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -3973,9 +4173,9 @@ public func __iota_get_TestAPI_Methods_instanceStored(
 @_cdecl("__iota_set_TestAPI_Methods_instanceStored")
 public func __iota_set_TestAPI_Methods_instanceStored(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -3987,12 +4187,12 @@ public func __iota_set_TestAPI_Methods_instanceStored(
 
 // MARK: - IotaInterface/TestAPI.Methods+iota-methods.swift
 
-// Generated by FishyJoes for `TestAPI.Methods.methodWithNewlinesInTypes(thing: @Sendable @escaping (Int, Data, Bool) async throws -> Result< Int, TheMethodError >)`
+// Generated by FishyJoes for `TestAPI.Methods.methodWithNewlinesInTypes(thing: @escaping (Int, Data, Bool) async throws -> Result< Int, TheMethodError >)`
 @_cdecl("__iota_TestAPI_Methods_methodWithNewlinesInTypes")
 public func __iota_TestAPI_Methods_methodWithNewlinesInTypes(
     envRef: EnvRef,
     thing: AsyncFunction3Converter<Swift.Int, FishyJoesCommonRuntime.Data, Swift.Bool, ResultConverter<Swift.Int, TestAPI.Methods.TheMethodError>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4011,8 +4211,8 @@ public func __iota_TestAPI_Methods_methodWithNewlinesInTypes(
 @_cdecl("__iota_TestAPI_Methods_staticAsync42")
 public func __iota_TestAPI_Methods_staticAsync42(
     envRef: EnvRef,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftFuture = Future {
@@ -4030,8 +4230,8 @@ public func __iota_TestAPI_Methods_staticAsync42(
 public func __iota_TestAPI_Methods_staticAsyncCallbackFunc0(
     envRef: EnvRef,
     callback: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let callback = try AsyncFunction0Converter<Swift.Int>.peekIota(callback, env: env)
@@ -4051,8 +4251,8 @@ public func __iota_TestAPI_Methods_staticAsyncCallbackFunc0(
 public func __iota_TestAPI_Methods_staticAsyncDouble(
     envRef: EnvRef,
     d: Swift.Double.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let d = try Swift.Double.peekIota(d, env: env)
@@ -4073,8 +4273,8 @@ public func __iota_TestAPI_Methods_staticAsyncMultipleArgs(
     envRef: EnvRef,
     i: Swift.Int.CType,
     j: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let i = try Swift.Int.peekIota(i, env: env)
@@ -4095,8 +4295,8 @@ public func __iota_TestAPI_Methods_staticAsyncMultipleArgs(
 @_cdecl("__iota_TestAPI_Methods_staticAsyncSleep")
 public func __iota_TestAPI_Methods_staticAsyncSleep(
     envRef: EnvRef,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftFuture = Future {
@@ -4113,8 +4313,8 @@ public func __iota_TestAPI_Methods_staticAsyncSleep(
 @_cdecl("__iota_TestAPI_Methods_staticAsyncThrowing")
 public func __iota_TestAPI_Methods_staticAsyncThrowing(
     envRef: EnvRef,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftFuture = Future {
@@ -4131,8 +4331,8 @@ public func __iota_TestAPI_Methods_staticAsyncThrowing(
 @_cdecl("__iota_TestAPI_Methods_staticAsyncVoid")
 public func __iota_TestAPI_Methods_staticAsyncVoid(
     envRef: EnvRef,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftFuture = Future {
@@ -4149,8 +4349,8 @@ public func __iota_TestAPI_Methods_staticAsyncVoid(
 @_cdecl("__iota_TestAPI_Methods_staticAsyncYield")
 public func __iota_TestAPI_Methods_staticAsyncYield(
     envRef: EnvRef,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftFuture = Future {
@@ -4167,7 +4367,7 @@ public func __iota_TestAPI_Methods_staticAsyncYield(
 @_cdecl("__iota_get_TestAPI_Methods_staticGetMethod")
 public func __iota_get_TestAPI_Methods_staticGetMethod(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4181,7 +4381,7 @@ public func __iota_get_TestAPI_Methods_staticGetMethod(
 @_cdecl("__iota_get_TestAPI_Methods_staticGet")
 public func __iota_get_TestAPI_Methods_staticGet(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4195,7 +4395,7 @@ public func __iota_get_TestAPI_Methods_staticGet(
 @_cdecl("__iota_get_TestAPI_Methods_staticModifiable")
 public func __iota_get_TestAPI_Methods_staticModifiable(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4206,7 +4406,7 @@ public func __iota_get_TestAPI_Methods_staticModifiable(
 public func __iota_set_TestAPI_Methods_staticModifiable(
     envRef: EnvRef,
     newValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -4220,7 +4420,7 @@ public func __iota_set_TestAPI_Methods_staticModifiable(
 @_cdecl("__iota_get_TestAPI_Methods_staticStored")
 public func __iota_get_TestAPI_Methods_staticStored(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4231,7 +4431,7 @@ public func __iota_get_TestAPI_Methods_staticStored(
 public func __iota_set_TestAPI_Methods_staticStored(
     envRef: EnvRef,
     newValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -4244,8 +4444,8 @@ public func __iota_set_TestAPI_Methods_staticStored(
 @_cdecl("TestAPI_Methods_setup")
 public func TestAPI_Methods_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.Methods._constructorMethod.isInitialized(env) { return }
@@ -4253,13 +4453,13 @@ public func TestAPI_Methods_setup(
 }
 
 extension TestAPI.Methods: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.Methods {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.Methods {
         try Box<TestAPI.Methods>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.Methods, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.Methods, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
@@ -4270,8 +4470,8 @@ extension TestAPI.Methods: FishyJoesIotaRuntime.IotaReferenceMutator {
 @_cdecl("TestAPI_Methods_TheMethodError_setup")
 public func TestAPI_Methods_TheMethodError_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.Methods.TheMethodError._constructorMethod.isInitialized(env) { return }
@@ -4279,15 +4479,216 @@ public func TestAPI_Methods_TheMethodError_setup(
 }
 
 extension TestAPI.Methods.TheMethodError: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.Methods.TheMethodError {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.Methods.TheMethodError {
         try Box<TestAPI.Methods.TheMethodError>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.Methods.TheMethodError, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.Methods.TheMethodError, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.NamingCornerCases.classValue`
+@_cdecl("__iota_get_TestAPI_NamingCornerCases_class")
+public func __iota_get_TestAPI_NamingCornerCases_class(
+    envRef: EnvRef,
+    _exn: OutHostException
+) -> Swift.Int.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        try Swift.Int.toIota(TestAPI.NamingCornerCases.classValue, env: env)
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.NamingCornerCases.dunderValue`
+@_cdecl("__iota_get_TestAPI_NamingCornerCases___dunder__")
+public func __iota_get_TestAPI_NamingCornerCases___dunder__(
+    envRef: EnvRef,
+    _exn: OutHostException
+) -> Swift.Int.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        try Swift.Int.toIota(TestAPI.NamingCornerCases.dunderValue, env: env)
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.NamingCornerCases.fromValue()`
+@_cdecl("__iota_TestAPI_NamingCornerCases_from")
+public func __iota_TestAPI_NamingCornerCases_from(
+    envRef: EnvRef,
+    _exn: OutHostException
+) -> Swift.String.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try Swift.String.toIota(
+            TestAPI.NamingCornerCases.fromValue(
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.NamingCornerCases.keywordArgs(`class`: Int, list: Int)`
+@_cdecl("__iota_TestAPI_NamingCornerCases_keywordArgs")
+public func __iota_TestAPI_NamingCornerCases_keywordArgs(
+    envRef: EnvRef,
+    `class`: Swift.Int.CType,
+    list: Swift.Int.CType,
+    _exn: OutHostException
+) -> Swift.Int.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try Swift.Int.toIota(
+            TestAPI.NamingCornerCases.keywordArgs(
+                class: try Swift.Int.peekIota(`class`, env: env),
+                list: try Swift.Int.peekIota(list, env: env)
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.NamingCornerCases.leadingUnderscoreValue`
+@_cdecl("__iota_get_TestAPI_NamingCornerCases__leadingUnderscore")
+public func __iota_get_TestAPI_NamingCornerCases__leadingUnderscore(
+    envRef: EnvRef,
+    _exn: OutHostException
+) -> Swift.Int.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        try Swift.Int.toIota(TestAPI.NamingCornerCases.leadingUnderscoreValue, env: env)
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases+iota-type.swift
+
+@_cdecl("TestAPI_NamingCornerCases_setup")
+public func TestAPI_NamingCornerCases_setup(
+    envRef: EnvRef,
+    outExn: OutHostException
+) {
+    outExn.pointee = nil
+}
+
+extension TestAPI.NamingCornerCases: FishyJoesIotaRuntime.IotaConverter {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        throw UninhabitedTypeCreationError(self)
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases.Shade+iota-type.swift
+
+@_cdecl("TestAPI_NamingCornerCases_Shade_setup")
+public func TestAPI_NamingCornerCases_Shade_setup(
+    envRef: EnvRef,
+    constructor: @escaping TestAPI.NamingCornerCases.Shade._ConstructorFn,
+    _ exn: OutHostException
+) {
+    let env = Env(envRef)
+    if TestAPI.NamingCornerCases.Shade._constructor.isInitialized(env) { return }
+    TestAPI.NamingCornerCases.Shade._constructor[env] = constructor
+}
+
+extension TestAPI.NamingCornerCases.Shade: FishyJoesIotaRuntime.IotaMutator {
+    public typealias _ConstructorFn = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        Self(
+        )
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+        try env.check { exn in
+            _constructor[env](
+                exn
+            )
+        }
+    }
+
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.NamingCornerCases.ShadowBox+iota-type.swift
+
+@_cdecl("TestAPI_NamingCornerCases_ShadowBox_setup")
+public func TestAPI_NamingCornerCases_ShadowBox_setup(
+    envRef: EnvRef,
+    discriminator: @escaping TestAPI.NamingCornerCases.ShadowBox.Discriminator,
+    shadeConstructor: @escaping TestAPI.NamingCornerCases.ShadowBox.ShadeConstructor,
+    shadeExtractor: @escaping TestAPI.NamingCornerCases.ShadowBox.ShadeExtractor,
+    outExn: OutHostException
+) {
+    let env = Env(envRef)
+    TestAPI.NamingCornerCases.ShadowBox.discriminator[env] = discriminator
+    TestAPI.NamingCornerCases.ShadowBox.shadeConstructor[env] = shadeConstructor
+    TestAPI.NamingCornerCases.ShadowBox.shadeExtractor[env] = shadeExtractor
+    outExn.pointee = nil
+}
+
+extension TestAPI.NamingCornerCases.ShadowBox: FishyJoesIotaRuntime.IotaConverter {
+    public typealias Discriminator = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Int
+    fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
+    public typealias ShadeConstructor = @convention(c) (
+        TestAPI.NamingCornerCases.Shade.CType,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let shadeConstructor = Env.CallbackMap<ShadeConstructor>()
+    public typealias ShadeExtractor = @convention(c) (
+        HostObject,
+        UnsafePointer<TestAPI.NamingCornerCases.Shade.CType>,
+        OutHostException
+    ) -> Void
+    fileprivate static let shadeExtractor = Env.CallbackMap<ShadeExtractor>()
+
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        switch try env.check({ exn in discriminator[env](value, exn) }) {
+        case 0:
+            var _shadeValue = TestAPI.NamingCornerCases.Shade.CType.default
+            try env.check { exn in shadeExtractor[env](value, &_shadeValue, exn) }
+            defer {
+                env.deleteRef(_shadeValue)
+            }
+            return Self.shade(
+                shadeValue: try TestAPI.NamingCornerCases.Shade.peekIota(_shadeValue, env: env)
+            )
+        case let disc:
+            fatalError("bad discriminator value \(disc) encountered for type \(self)")
+        }
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+        switch value {
+        case let shade(shadeValue):
+            return try env.check { exn in
+                return shadeConstructor[env](
+                    try TestAPI.NamingCornerCases.Shade.toIota(shadeValue, env: env),
+                    exn
+                )
+            }
+        }
     }
 }
 
@@ -4297,7 +4698,7 @@ extension TestAPI.Methods.TheMethodError: FishyJoesIotaRuntime.IotaReferenceMuta
 @_cdecl("__iota_get_TestAPI_Primitives_bitCountInt")
 public func __iota_get_TestAPI_Primitives_bitCountInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4311,7 +4712,7 @@ public func __iota_get_TestAPI_Primitives_bitCountInt(
 @_cdecl("__iota_get_TestAPI_Primitives_bitCountUInt")
 public func __iota_get_TestAPI_Primitives_bitCountUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4341,7 +4742,7 @@ public func __iota_TestAPI_Primitives_boolOverflow(
     bd: Swift.Bool.CType,
     be: Swift.Bool.CType,
     bf: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4375,7 +4776,7 @@ public func __iota_TestAPI_Primitives_boolOverflow(
 @_cdecl("__iota_get_TestAPI_Primitives_defaultPrimitiveHolder")
 public func __iota_get_TestAPI_Primitives_defaultPrimitiveHolder(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Primitives.PrimitiveHolder.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4390,7 +4791,7 @@ public func __iota_get_TestAPI_Primitives_defaultPrimitiveHolder(
 public func __iota_TestAPI_Primitives_echoBool(
     envRef: EnvRef,
     value: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4410,7 +4811,7 @@ public func __iota_TestAPI_Primitives_echoBool(
 public func __iota_TestAPI_Primitives_echoDouble(
     envRef: EnvRef,
     value: Swift.Double.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4430,7 +4831,7 @@ public func __iota_TestAPI_Primitives_echoDouble(
 public func __iota_TestAPI_Primitives_echoFloat(
     envRef: EnvRef,
     value: Swift.Float.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Float.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4450,7 +4851,7 @@ public func __iota_TestAPI_Primitives_echoFloat(
 public func __iota_TestAPI_Primitives_echoInt(
     envRef: EnvRef,
     value: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4470,7 +4871,7 @@ public func __iota_TestAPI_Primitives_echoInt(
 public func __iota_TestAPI_Primitives_echoInt16(
     envRef: EnvRef,
     value: Swift.Int16.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4490,7 +4891,7 @@ public func __iota_TestAPI_Primitives_echoInt16(
 public func __iota_TestAPI_Primitives_echoInt32(
     envRef: EnvRef,
     value: Swift.Int32.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4510,7 +4911,7 @@ public func __iota_TestAPI_Primitives_echoInt32(
 public func __iota_TestAPI_Primitives_echoInt64(
     envRef: EnvRef,
     value: Swift.Int64.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4530,7 +4931,7 @@ public func __iota_TestAPI_Primitives_echoInt64(
 public func __iota_TestAPI_Primitives_echoInt8(
     envRef: EnvRef,
     value: Swift.Int8.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4550,7 +4951,7 @@ public func __iota_TestAPI_Primitives_echoInt8(
 public func __iota_TestAPI_Primitives_echoUInt(
     envRef: EnvRef,
     value: Swift.UInt.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4570,7 +4971,7 @@ public func __iota_TestAPI_Primitives_echoUInt(
 public func __iota_TestAPI_Primitives_echoUInt16(
     envRef: EnvRef,
     value: Swift.UInt16.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4590,7 +4991,7 @@ public func __iota_TestAPI_Primitives_echoUInt16(
 public func __iota_TestAPI_Primitives_echoUInt32(
     envRef: EnvRef,
     value: Swift.UInt32.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4610,7 +5011,7 @@ public func __iota_TestAPI_Primitives_echoUInt32(
 public func __iota_TestAPI_Primitives_echoUInt64(
     envRef: EnvRef,
     value: Swift.UInt64.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4630,7 +5031,7 @@ public func __iota_TestAPI_Primitives_echoUInt64(
 public func __iota_TestAPI_Primitives_echoUInt8(
     envRef: EnvRef,
     value: Swift.UInt8.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4649,7 +5050,7 @@ public func __iota_TestAPI_Primitives_echoUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_falseBool")
 public func __iota_get_TestAPI_Primitives_falseBool(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4663,7 +5064,7 @@ public func __iota_get_TestAPI_Primitives_falseBool(
 @_cdecl("__iota_get_TestAPI_Primitives_manyBool")
 public func __iota_get_TestAPI_Primitives_manyBool(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Bool>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4677,7 +5078,7 @@ public func __iota_get_TestAPI_Primitives_manyBool(
 @_cdecl("__iota_get_TestAPI_Primitives_manyDouble")
 public func __iota_get_TestAPI_Primitives_manyDouble(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4691,7 +5092,7 @@ public func __iota_get_TestAPI_Primitives_manyDouble(
 @_cdecl("__iota_get_TestAPI_Primitives_manyFloat")
 public func __iota_get_TestAPI_Primitives_manyFloat(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Float>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4705,7 +5106,7 @@ public func __iota_get_TestAPI_Primitives_manyFloat(
 @_cdecl("__iota_get_TestAPI_Primitives_manyInt16")
 public func __iota_get_TestAPI_Primitives_manyInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4719,7 +5120,7 @@ public func __iota_get_TestAPI_Primitives_manyInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_manyInt32")
 public func __iota_get_TestAPI_Primitives_manyInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4733,7 +5134,7 @@ public func __iota_get_TestAPI_Primitives_manyInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_manyInt64")
 public func __iota_get_TestAPI_Primitives_manyInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4747,7 +5148,7 @@ public func __iota_get_TestAPI_Primitives_manyInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_manyInt8")
 public func __iota_get_TestAPI_Primitives_manyInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4761,7 +5162,7 @@ public func __iota_get_TestAPI_Primitives_manyInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_manyInt")
 public func __iota_get_TestAPI_Primitives_manyInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4775,7 +5176,7 @@ public func __iota_get_TestAPI_Primitives_manyInt(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeBool")
 public func __iota_get_TestAPI_Primitives_manyMaybeBool(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Bool>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4789,7 +5190,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeBool(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeDouble")
 public func __iota_get_TestAPI_Primitives_manyMaybeDouble(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Double>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4803,7 +5204,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeDouble(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeFloat")
 public func __iota_get_TestAPI_Primitives_manyMaybeFloat(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Float>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4817,7 +5218,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeFloat(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeInt16")
 public func __iota_get_TestAPI_Primitives_manyMaybeInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int16>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4831,7 +5232,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeInt32")
 public func __iota_get_TestAPI_Primitives_manyMaybeInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int32>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4845,7 +5246,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeInt64")
 public func __iota_get_TestAPI_Primitives_manyMaybeInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int64>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4859,7 +5260,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeInt8")
 public func __iota_get_TestAPI_Primitives_manyMaybeInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int8>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4873,7 +5274,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeInt")
 public func __iota_get_TestAPI_Primitives_manyMaybeInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4887,7 +5288,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeInt(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeUInt16")
 public func __iota_get_TestAPI_Primitives_manyMaybeUInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt16>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4901,7 +5302,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeUInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeUInt32")
 public func __iota_get_TestAPI_Primitives_manyMaybeUInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt32>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4915,7 +5316,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeUInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeUInt64")
 public func __iota_get_TestAPI_Primitives_manyMaybeUInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt64>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4929,7 +5330,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeUInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeUInt8")
 public func __iota_get_TestAPI_Primitives_manyMaybeUInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt8>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4943,7 +5344,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_manyMaybeUInt")
 public func __iota_get_TestAPI_Primitives_manyMaybeUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4957,7 +5358,7 @@ public func __iota_get_TestAPI_Primitives_manyMaybeUInt(
 @_cdecl("__iota_get_TestAPI_Primitives_manyUInt16")
 public func __iota_get_TestAPI_Primitives_manyUInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4971,7 +5372,7 @@ public func __iota_get_TestAPI_Primitives_manyUInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_manyUInt32")
 public func __iota_get_TestAPI_Primitives_manyUInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4985,7 +5386,7 @@ public func __iota_get_TestAPI_Primitives_manyUInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_manyUInt64")
 public func __iota_get_TestAPI_Primitives_manyUInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -4999,7 +5400,7 @@ public func __iota_get_TestAPI_Primitives_manyUInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_manyUInt8")
 public func __iota_get_TestAPI_Primitives_manyUInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5013,7 +5414,7 @@ public func __iota_get_TestAPI_Primitives_manyUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_manyUInt")
 public func __iota_get_TestAPI_Primitives_manyUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5027,7 +5428,7 @@ public func __iota_get_TestAPI_Primitives_manyUInt(
 @_cdecl("__iota_get_TestAPI_Primitives_maxDouble")
 public func __iota_get_TestAPI_Primitives_maxDouble(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5041,7 +5442,7 @@ public func __iota_get_TestAPI_Primitives_maxDouble(
 @_cdecl("__iota_get_TestAPI_Primitives_maxFloat")
 public func __iota_get_TestAPI_Primitives_maxFloat(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Float.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5055,7 +5456,7 @@ public func __iota_get_TestAPI_Primitives_maxFloat(
 @_cdecl("__iota_get_TestAPI_Primitives_maxInt16")
 public func __iota_get_TestAPI_Primitives_maxInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5069,7 +5470,7 @@ public func __iota_get_TestAPI_Primitives_maxInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_maxInt32")
 public func __iota_get_TestAPI_Primitives_maxInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5083,7 +5484,7 @@ public func __iota_get_TestAPI_Primitives_maxInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_maxInt64")
 public func __iota_get_TestAPI_Primitives_maxInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5097,7 +5498,7 @@ public func __iota_get_TestAPI_Primitives_maxInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_maxInt8")
 public func __iota_get_TestAPI_Primitives_maxInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5111,7 +5512,7 @@ public func __iota_get_TestAPI_Primitives_maxInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_maxInt")
 public func __iota_get_TestAPI_Primitives_maxInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5125,7 +5526,7 @@ public func __iota_get_TestAPI_Primitives_maxInt(
 @_cdecl("__iota_get_TestAPI_Primitives_maxUInt16")
 public func __iota_get_TestAPI_Primitives_maxUInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5139,7 +5540,7 @@ public func __iota_get_TestAPI_Primitives_maxUInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_maxUInt32")
 public func __iota_get_TestAPI_Primitives_maxUInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5153,7 +5554,7 @@ public func __iota_get_TestAPI_Primitives_maxUInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_maxUInt64")
 public func __iota_get_TestAPI_Primitives_maxUInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5167,7 +5568,7 @@ public func __iota_get_TestAPI_Primitives_maxUInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_maxUInt8")
 public func __iota_get_TestAPI_Primitives_maxUInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5181,7 +5582,7 @@ public func __iota_get_TestAPI_Primitives_maxUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_maxUInt")
 public func __iota_get_TestAPI_Primitives_maxUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5196,7 +5597,7 @@ public func __iota_get_TestAPI_Primitives_maxUInt(
 public func __iota_TestAPI_Primitives_maybeEchoBool(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Bool>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Bool>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5216,7 +5617,7 @@ public func __iota_TestAPI_Primitives_maybeEchoBool(
 public func __iota_TestAPI_Primitives_maybeEchoDouble(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5236,7 +5637,7 @@ public func __iota_TestAPI_Primitives_maybeEchoDouble(
 public func __iota_TestAPI_Primitives_maybeEchoFloat(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Float>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Float>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5256,7 +5657,7 @@ public func __iota_TestAPI_Primitives_maybeEchoFloat(
 public func __iota_TestAPI_Primitives_maybeEchoInt(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5276,7 +5677,7 @@ public func __iota_TestAPI_Primitives_maybeEchoInt(
 public func __iota_TestAPI_Primitives_maybeEchoInt16(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Int16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5296,7 +5697,7 @@ public func __iota_TestAPI_Primitives_maybeEchoInt16(
 public func __iota_TestAPI_Primitives_maybeEchoInt32(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Int32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5316,7 +5717,7 @@ public func __iota_TestAPI_Primitives_maybeEchoInt32(
 public func __iota_TestAPI_Primitives_maybeEchoInt64(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Int64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5336,7 +5737,7 @@ public func __iota_TestAPI_Primitives_maybeEchoInt64(
 public func __iota_TestAPI_Primitives_maybeEchoInt8(
     envRef: EnvRef,
     value: OptionalConverter<Swift.Int8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5356,7 +5757,7 @@ public func __iota_TestAPI_Primitives_maybeEchoInt8(
 public func __iota_TestAPI_Primitives_maybeEchoUInt(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5376,7 +5777,7 @@ public func __iota_TestAPI_Primitives_maybeEchoUInt(
 public func __iota_TestAPI_Primitives_maybeEchoUInt16(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5396,7 +5797,7 @@ public func __iota_TestAPI_Primitives_maybeEchoUInt16(
 public func __iota_TestAPI_Primitives_maybeEchoUInt32(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5416,7 +5817,7 @@ public func __iota_TestAPI_Primitives_maybeEchoUInt32(
 public func __iota_TestAPI_Primitives_maybeEchoUInt64(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5436,7 +5837,7 @@ public func __iota_TestAPI_Primitives_maybeEchoUInt64(
 public func __iota_TestAPI_Primitives_maybeEchoUInt8(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5455,7 +5856,7 @@ public func __iota_TestAPI_Primitives_maybeEchoUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_minDouble")
 public func __iota_get_TestAPI_Primitives_minDouble(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5469,7 +5870,7 @@ public func __iota_get_TestAPI_Primitives_minDouble(
 @_cdecl("__iota_get_TestAPI_Primitives_minFloat")
 public func __iota_get_TestAPI_Primitives_minFloat(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Float.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5483,7 +5884,7 @@ public func __iota_get_TestAPI_Primitives_minFloat(
 @_cdecl("__iota_get_TestAPI_Primitives_minInt16")
 public func __iota_get_TestAPI_Primitives_minInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5497,7 +5898,7 @@ public func __iota_get_TestAPI_Primitives_minInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_minInt32")
 public func __iota_get_TestAPI_Primitives_minInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5511,7 +5912,7 @@ public func __iota_get_TestAPI_Primitives_minInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_minInt64")
 public func __iota_get_TestAPI_Primitives_minInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5525,7 +5926,7 @@ public func __iota_get_TestAPI_Primitives_minInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_minInt8")
 public func __iota_get_TestAPI_Primitives_minInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5539,7 +5940,7 @@ public func __iota_get_TestAPI_Primitives_minInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_minInt")
 public func __iota_get_TestAPI_Primitives_minInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5553,7 +5954,7 @@ public func __iota_get_TestAPI_Primitives_minInt(
 @_cdecl("__iota_get_TestAPI_Primitives_minUInt16")
 public func __iota_get_TestAPI_Primitives_minUInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5567,7 +5968,7 @@ public func __iota_get_TestAPI_Primitives_minUInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_minUInt32")
 public func __iota_get_TestAPI_Primitives_minUInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5581,7 +5982,7 @@ public func __iota_get_TestAPI_Primitives_minUInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_minUInt64")
 public func __iota_get_TestAPI_Primitives_minUInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5595,7 +5996,7 @@ public func __iota_get_TestAPI_Primitives_minUInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_minUInt8")
 public func __iota_get_TestAPI_Primitives_minUInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5609,7 +6010,7 @@ public func __iota_get_TestAPI_Primitives_minUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_minUInt")
 public func __iota_get_TestAPI_Primitives_minUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5623,7 +6024,7 @@ public func __iota_get_TestAPI_Primitives_minUInt(
 @_cdecl("__iota_get_TestAPI_Primitives_trueBool")
 public func __iota_get_TestAPI_Primitives_trueBool(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5639,7 +6040,7 @@ public func __iota_TestAPI_Primitives_valueMapper(
     envRef: EnvRef,
     value: OptionalConverter<Swift.UInt8>.CType,
     mapper: Function1Converter<OptionalConverter<Swift.UInt8>, OptionalConverter<Swift.UInt8>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5659,7 +6060,7 @@ public func __iota_TestAPI_Primitives_valueMapper(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroDouble")
 public func __iota_get_TestAPI_Primitives_zeroDouble(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5673,7 +6074,7 @@ public func __iota_get_TestAPI_Primitives_zeroDouble(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroFloat")
 public func __iota_get_TestAPI_Primitives_zeroFloat(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Float.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5687,7 +6088,7 @@ public func __iota_get_TestAPI_Primitives_zeroFloat(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroInt16")
 public func __iota_get_TestAPI_Primitives_zeroInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5701,7 +6102,7 @@ public func __iota_get_TestAPI_Primitives_zeroInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroInt32")
 public func __iota_get_TestAPI_Primitives_zeroInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5715,7 +6116,7 @@ public func __iota_get_TestAPI_Primitives_zeroInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroInt64")
 public func __iota_get_TestAPI_Primitives_zeroInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5729,7 +6130,7 @@ public func __iota_get_TestAPI_Primitives_zeroInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroInt8")
 public func __iota_get_TestAPI_Primitives_zeroInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5743,7 +6144,7 @@ public func __iota_get_TestAPI_Primitives_zeroInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroInt")
 public func __iota_get_TestAPI_Primitives_zeroInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5757,7 +6158,7 @@ public func __iota_get_TestAPI_Primitives_zeroInt(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroUInt16")
 public func __iota_get_TestAPI_Primitives_zeroUInt16(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt16.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5771,7 +6172,7 @@ public func __iota_get_TestAPI_Primitives_zeroUInt16(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroUInt32")
 public func __iota_get_TestAPI_Primitives_zeroUInt32(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt32.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5785,7 +6186,7 @@ public func __iota_get_TestAPI_Primitives_zeroUInt32(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroUInt64")
 public func __iota_get_TestAPI_Primitives_zeroUInt64(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt64.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5799,7 +6200,7 @@ public func __iota_get_TestAPI_Primitives_zeroUInt64(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroUInt8")
 public func __iota_get_TestAPI_Primitives_zeroUInt8(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt8.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5813,7 +6214,7 @@ public func __iota_get_TestAPI_Primitives_zeroUInt8(
 @_cdecl("__iota_get_TestAPI_Primitives_zeroUInt")
 public func __iota_get_TestAPI_Primitives_zeroUInt(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.UInt.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5825,16 +6226,18 @@ public func __iota_get_TestAPI_Primitives_zeroUInt(
 
 @_cdecl("TestAPI_Primitives_setup")
 public func TestAPI_Primitives_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Primitives: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -5844,7 +6247,7 @@ extension TestAPI.Primitives: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty")
 public func __iota_get_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt8>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5855,7 +6258,7 @@ public func __iota_get_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty(
 public func __iota_set_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty(
     envRef: EnvRef,
     newValue: ArrayConverter<OptionalConverter<Swift.UInt8>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -5869,7 +6272,7 @@ public func __iota_set_TestAPI_Primitives_PrimitiveHolder_staticMutableProperty(
 @_cdecl("__iota_get_TestAPI_Primitives_PrimitiveHolder_staticProperty")
 public func __iota_get_TestAPI_Primitives_PrimitiveHolder_staticProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<OptionalConverter<Swift.UInt8>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -5882,64 +6285,64 @@ public func __iota_get_TestAPI_Primitives_PrimitiveHolder_staticProperty(
 @_cdecl("TestAPI_Primitives_PrimitiveHolder_setup")
 public func TestAPI_Primitives_PrimitiveHolder_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Primitives.PrimitiveHolder._ConstructorMethod,
-    _ bGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType,
-    _ bSetter: @escaping @convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void,
-    _ bqGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Bool>.CType,
-    _ bqSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void,
-    _ ui8Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt8.CType,
-    _ ui8Setter: @escaping @convention(c) (foreignObject, Swift.UInt8.CType, _ exn: foreignOutExn) -> Void,
-    _ ui8qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt8>.CType,
-    _ ui8qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.UInt8>.CType, _ exn: foreignOutExn) -> Void,
-    _ ui16Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt16.CType,
-    _ ui16Setter: @escaping @convention(c) (foreignObject, Swift.UInt16.CType, _ exn: foreignOutExn) -> Void,
-    _ ui16qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt16>.CType,
-    _ ui16qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.UInt16>.CType, _ exn: foreignOutExn) -> Void,
-    _ ui32Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt32.CType,
-    _ ui32Setter: @escaping @convention(c) (foreignObject, Swift.UInt32.CType, _ exn: foreignOutExn) -> Void,
-    _ ui32qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt32>.CType,
-    _ ui32qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.UInt32>.CType, _ exn: foreignOutExn) -> Void,
-    _ ui64Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt64.CType,
-    _ ui64Setter: @escaping @convention(c) (foreignObject, Swift.UInt64.CType, _ exn: foreignOutExn) -> Void,
-    _ ui64qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt64>.CType,
-    _ ui64qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.UInt64>.CType, _ exn: foreignOutExn) -> Void,
-    _ uiGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt.CType,
-    _ uiSetter: @escaping @convention(c) (foreignObject, Swift.UInt.CType, _ exn: foreignOutExn) -> Void,
-    _ uiqGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt>.CType,
-    _ uiqSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.UInt>.CType, _ exn: foreignOutExn) -> Void,
-    _ i8Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int8.CType,
-    _ i8Setter: @escaping @convention(c) (foreignObject, Swift.Int8.CType, _ exn: foreignOutExn) -> Void,
-    _ i8qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int8>.CType,
-    _ i8qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Int8>.CType, _ exn: foreignOutExn) -> Void,
-    _ i16Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int16.CType,
-    _ i16Setter: @escaping @convention(c) (foreignObject, Swift.Int16.CType, _ exn: foreignOutExn) -> Void,
-    _ i16qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int16>.CType,
-    _ i16qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Int16>.CType, _ exn: foreignOutExn) -> Void,
-    _ i32Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int32.CType,
-    _ i32Setter: @escaping @convention(c) (foreignObject, Swift.Int32.CType, _ exn: foreignOutExn) -> Void,
-    _ i32qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int32>.CType,
-    _ i32qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Int32>.CType, _ exn: foreignOutExn) -> Void,
-    _ i64Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int64.CType,
-    _ i64Setter: @escaping @convention(c) (foreignObject, Swift.Int64.CType, _ exn: foreignOutExn) -> Void,
-    _ i64qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int64>.CType,
-    _ i64qSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Int64>.CType, _ exn: foreignOutExn) -> Void,
-    _ iGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ iSetter: @escaping @convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void,
-    _ iqGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int>.CType,
-    _ iqSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void,
-    _ fGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Float.CType,
-    _ fSetter: @escaping @convention(c) (foreignObject, Swift.Float.CType, _ exn: foreignOutExn) -> Void,
-    _ fqGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Float>.CType,
-    _ fqSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Float>.CType, _ exn: foreignOutExn) -> Void,
-    _ dGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Double.CType,
-    _ dSetter: @escaping @convention(c) (foreignObject, Swift.Double.CType, _ exn: foreignOutExn) -> Void,
-    _ dqGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Double>.CType,
-    _ dqSetter: @escaping @convention(c) (foreignObject, OptionalConverter<Swift.Double>.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Primitives.PrimitiveHolder._ConstructorFn,
+    bGetter: @escaping TestAPI.Primitives.PrimitiveHolder._BGetterFn,
+    bSetter: @escaping TestAPI.Primitives.PrimitiveHolder._BSetterFn,
+    bqGetter: @escaping TestAPI.Primitives.PrimitiveHolder._BqGetterFn,
+    bqSetter: @escaping TestAPI.Primitives.PrimitiveHolder._BqSetterFn,
+    ui8Getter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui8GetterFn,
+    ui8Setter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui8SetterFn,
+    ui8qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui8qGetterFn,
+    ui8qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui8qSetterFn,
+    ui16Getter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui16GetterFn,
+    ui16Setter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui16SetterFn,
+    ui16qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui16qGetterFn,
+    ui16qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui16qSetterFn,
+    ui32Getter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui32GetterFn,
+    ui32Setter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui32SetterFn,
+    ui32qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui32qGetterFn,
+    ui32qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui32qSetterFn,
+    ui64Getter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui64GetterFn,
+    ui64Setter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui64SetterFn,
+    ui64qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui64qGetterFn,
+    ui64qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._Ui64qSetterFn,
+    uiGetter: @escaping TestAPI.Primitives.PrimitiveHolder._UiGetterFn,
+    uiSetter: @escaping TestAPI.Primitives.PrimitiveHolder._UiSetterFn,
+    uiqGetter: @escaping TestAPI.Primitives.PrimitiveHolder._UiqGetterFn,
+    uiqSetter: @escaping TestAPI.Primitives.PrimitiveHolder._UiqSetterFn,
+    i8Getter: @escaping TestAPI.Primitives.PrimitiveHolder._I8GetterFn,
+    i8Setter: @escaping TestAPI.Primitives.PrimitiveHolder._I8SetterFn,
+    i8qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._I8qGetterFn,
+    i8qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._I8qSetterFn,
+    i16Getter: @escaping TestAPI.Primitives.PrimitiveHolder._I16GetterFn,
+    i16Setter: @escaping TestAPI.Primitives.PrimitiveHolder._I16SetterFn,
+    i16qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._I16qGetterFn,
+    i16qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._I16qSetterFn,
+    i32Getter: @escaping TestAPI.Primitives.PrimitiveHolder._I32GetterFn,
+    i32Setter: @escaping TestAPI.Primitives.PrimitiveHolder._I32SetterFn,
+    i32qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._I32qGetterFn,
+    i32qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._I32qSetterFn,
+    i64Getter: @escaping TestAPI.Primitives.PrimitiveHolder._I64GetterFn,
+    i64Setter: @escaping TestAPI.Primitives.PrimitiveHolder._I64SetterFn,
+    i64qGetter: @escaping TestAPI.Primitives.PrimitiveHolder._I64qGetterFn,
+    i64qSetter: @escaping TestAPI.Primitives.PrimitiveHolder._I64qSetterFn,
+    iGetter: @escaping TestAPI.Primitives.PrimitiveHolder._IGetterFn,
+    iSetter: @escaping TestAPI.Primitives.PrimitiveHolder._ISetterFn,
+    iqGetter: @escaping TestAPI.Primitives.PrimitiveHolder._IqGetterFn,
+    iqSetter: @escaping TestAPI.Primitives.PrimitiveHolder._IqSetterFn,
+    fGetter: @escaping TestAPI.Primitives.PrimitiveHolder._FGetterFn,
+    fSetter: @escaping TestAPI.Primitives.PrimitiveHolder._FSetterFn,
+    fqGetter: @escaping TestAPI.Primitives.PrimitiveHolder._FqGetterFn,
+    fqSetter: @escaping TestAPI.Primitives.PrimitiveHolder._FqSetterFn,
+    dGetter: @escaping TestAPI.Primitives.PrimitiveHolder._DGetterFn,
+    dSetter: @escaping TestAPI.Primitives.PrimitiveHolder._DSetterFn,
+    dqGetter: @escaping TestAPI.Primitives.PrimitiveHolder._DqGetterFn,
+    dqSetter: @escaping TestAPI.Primitives.PrimitiveHolder._DqSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Primitives.PrimitiveHolder._constructorMethod.isInitialized(env) { return }
-    TestAPI.Primitives.PrimitiveHolder._constructorMethod[env] = constructorMethod
+    if TestAPI.Primitives.PrimitiveHolder._constructor.isInitialized(env) { return }
+    TestAPI.Primitives.PrimitiveHolder._constructor[env] = constructor
     TestAPI.Primitives.PrimitiveHolder._bGetter[env] = bGetter
     TestAPI.Primitives.PrimitiveHolder._bSetter[env] = bSetter
     TestAPI.Primitives.PrimitiveHolder._bqGetter[env] = bqGetter
@@ -5995,59 +6398,7 @@ public func TestAPI_Primitives_PrimitiveHolder_setup(
 }
 
 extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _bGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType>()
-    fileprivate static let _bSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _bqGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Bool>.CType>()
-    fileprivate static let _bqSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Bool>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui8Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt8.CType>()
-    fileprivate static let _ui8Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.UInt8.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui8qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt8>.CType>()
-    fileprivate static let _ui8qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.UInt8>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui16Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt16.CType>()
-    fileprivate static let _ui16Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.UInt16.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui16qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt16>.CType>()
-    fileprivate static let _ui16qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.UInt16>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui32Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt32.CType>()
-    fileprivate static let _ui32Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.UInt32.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui32qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt32>.CType>()
-    fileprivate static let _ui32qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.UInt32>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui64Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt64.CType>()
-    fileprivate static let _ui64Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.UInt64.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _ui64qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt64>.CType>()
-    fileprivate static let _ui64qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.UInt64>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _uiGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.UInt.CType>()
-    fileprivate static let _uiSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.UInt.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _uiqGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.UInt>.CType>()
-    fileprivate static let _uiqSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.UInt>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i8Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int8.CType>()
-    fileprivate static let _i8Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int8.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i8qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int8>.CType>()
-    fileprivate static let _i8qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Int8>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i16Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int16.CType>()
-    fileprivate static let _i16Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int16.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i16qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int16>.CType>()
-    fileprivate static let _i16qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Int16>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i32Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int32.CType>()
-    fileprivate static let _i32Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int32.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i32qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int32>.CType>()
-    fileprivate static let _i32qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Int32>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i64Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int64.CType>()
-    fileprivate static let _i64Setter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int64.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _i64qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int64>.CType>()
-    fileprivate static let _i64qSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Int64>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _iGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
-    fileprivate static let _iSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _iqGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Int>.CType>()
-    fileprivate static let _iqSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Int>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _fGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Float.CType>()
-    fileprivate static let _fSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Float.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _fqGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Float>.CType>()
-    fileprivate static let _fqSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Float>.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _dGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Double.CType>()
-    fileprivate static let _dSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Double.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _dqGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.Double>.CType>()
-    fileprivate static let _dqSetter = Env.CallbackMap<@convention(c) (foreignObject, OptionalConverter<Swift.Double>.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.Bool.CType,
         OptionalConverter<Swift.Bool>.CType,
         Swift.UInt8.CType,
@@ -6074,11 +6425,297 @@ extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
         OptionalConverter<Swift.Float>.CType,
         Swift.Double.CType,
         OptionalConverter<Swift.Double>.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _BGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Bool.CType
+    fileprivate static let _bGetter = Env.CallbackMap<_BGetterFn>()
+    public typealias _BSetterFn = @convention(c) (
+        HostObject,
+        Swift.Bool.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _bSetter = Env.CallbackMap<_BSetterFn>()
+    public typealias _BqGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Bool>.CType
+    fileprivate static let _bqGetter = Env.CallbackMap<_BqGetterFn>()
+    public typealias _BqSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Bool>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _bqSetter = Env.CallbackMap<_BqSetterFn>()
+    public typealias _Ui8GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.UInt8.CType
+    fileprivate static let _ui8Getter = Env.CallbackMap<_Ui8GetterFn>()
+    public typealias _Ui8SetterFn = @convention(c) (
+        HostObject,
+        Swift.UInt8.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui8Setter = Env.CallbackMap<_Ui8SetterFn>()
+    public typealias _Ui8qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.UInt8>.CType
+    fileprivate static let _ui8qGetter = Env.CallbackMap<_Ui8qGetterFn>()
+    public typealias _Ui8qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.UInt8>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui8qSetter = Env.CallbackMap<_Ui8qSetterFn>()
+    public typealias _Ui16GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.UInt16.CType
+    fileprivate static let _ui16Getter = Env.CallbackMap<_Ui16GetterFn>()
+    public typealias _Ui16SetterFn = @convention(c) (
+        HostObject,
+        Swift.UInt16.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui16Setter = Env.CallbackMap<_Ui16SetterFn>()
+    public typealias _Ui16qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.UInt16>.CType
+    fileprivate static let _ui16qGetter = Env.CallbackMap<_Ui16qGetterFn>()
+    public typealias _Ui16qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.UInt16>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui16qSetter = Env.CallbackMap<_Ui16qSetterFn>()
+    public typealias _Ui32GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.UInt32.CType
+    fileprivate static let _ui32Getter = Env.CallbackMap<_Ui32GetterFn>()
+    public typealias _Ui32SetterFn = @convention(c) (
+        HostObject,
+        Swift.UInt32.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui32Setter = Env.CallbackMap<_Ui32SetterFn>()
+    public typealias _Ui32qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.UInt32>.CType
+    fileprivate static let _ui32qGetter = Env.CallbackMap<_Ui32qGetterFn>()
+    public typealias _Ui32qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.UInt32>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui32qSetter = Env.CallbackMap<_Ui32qSetterFn>()
+    public typealias _Ui64GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.UInt64.CType
+    fileprivate static let _ui64Getter = Env.CallbackMap<_Ui64GetterFn>()
+    public typealias _Ui64SetterFn = @convention(c) (
+        HostObject,
+        Swift.UInt64.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui64Setter = Env.CallbackMap<_Ui64SetterFn>()
+    public typealias _Ui64qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.UInt64>.CType
+    fileprivate static let _ui64qGetter = Env.CallbackMap<_Ui64qGetterFn>()
+    public typealias _Ui64qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.UInt64>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _ui64qSetter = Env.CallbackMap<_Ui64qSetterFn>()
+    public typealias _UiGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.UInt.CType
+    fileprivate static let _uiGetter = Env.CallbackMap<_UiGetterFn>()
+    public typealias _UiSetterFn = @convention(c) (
+        HostObject,
+        Swift.UInt.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _uiSetter = Env.CallbackMap<_UiSetterFn>()
+    public typealias _UiqGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.UInt>.CType
+    fileprivate static let _uiqGetter = Env.CallbackMap<_UiqGetterFn>()
+    public typealias _UiqSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.UInt>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _uiqSetter = Env.CallbackMap<_UiqSetterFn>()
+    public typealias _I8GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int8.CType
+    fileprivate static let _i8Getter = Env.CallbackMap<_I8GetterFn>()
+    public typealias _I8SetterFn = @convention(c) (
+        HostObject,
+        Swift.Int8.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i8Setter = Env.CallbackMap<_I8SetterFn>()
+    public typealias _I8qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Int8>.CType
+    fileprivate static let _i8qGetter = Env.CallbackMap<_I8qGetterFn>()
+    public typealias _I8qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Int8>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i8qSetter = Env.CallbackMap<_I8qSetterFn>()
+    public typealias _I16GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int16.CType
+    fileprivate static let _i16Getter = Env.CallbackMap<_I16GetterFn>()
+    public typealias _I16SetterFn = @convention(c) (
+        HostObject,
+        Swift.Int16.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i16Setter = Env.CallbackMap<_I16SetterFn>()
+    public typealias _I16qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Int16>.CType
+    fileprivate static let _i16qGetter = Env.CallbackMap<_I16qGetterFn>()
+    public typealias _I16qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Int16>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i16qSetter = Env.CallbackMap<_I16qSetterFn>()
+    public typealias _I32GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int32.CType
+    fileprivate static let _i32Getter = Env.CallbackMap<_I32GetterFn>()
+    public typealias _I32SetterFn = @convention(c) (
+        HostObject,
+        Swift.Int32.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i32Setter = Env.CallbackMap<_I32SetterFn>()
+    public typealias _I32qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Int32>.CType
+    fileprivate static let _i32qGetter = Env.CallbackMap<_I32qGetterFn>()
+    public typealias _I32qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Int32>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i32qSetter = Env.CallbackMap<_I32qSetterFn>()
+    public typealias _I64GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int64.CType
+    fileprivate static let _i64Getter = Env.CallbackMap<_I64GetterFn>()
+    public typealias _I64SetterFn = @convention(c) (
+        HostObject,
+        Swift.Int64.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i64Setter = Env.CallbackMap<_I64SetterFn>()
+    public typealias _I64qGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Int64>.CType
+    fileprivate static let _i64qGetter = Env.CallbackMap<_I64qGetterFn>()
+    public typealias _I64qSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Int64>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _i64qSetter = Env.CallbackMap<_I64qSetterFn>()
+    public typealias _IGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int.CType
+    fileprivate static let _iGetter = Env.CallbackMap<_IGetterFn>()
+    public typealias _ISetterFn = @convention(c) (
+        HostObject,
+        Swift.Int.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _iSetter = Env.CallbackMap<_ISetterFn>()
+    public typealias _IqGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Int>.CType
+    fileprivate static let _iqGetter = Env.CallbackMap<_IqGetterFn>()
+    public typealias _IqSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Int>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _iqSetter = Env.CallbackMap<_IqSetterFn>()
+    public typealias _FGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Float.CType
+    fileprivate static let _fGetter = Env.CallbackMap<_FGetterFn>()
+    public typealias _FSetterFn = @convention(c) (
+        HostObject,
+        Swift.Float.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _fSetter = Env.CallbackMap<_FSetterFn>()
+    public typealias _FqGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Float>.CType
+    fileprivate static let _fqGetter = Env.CallbackMap<_FqGetterFn>()
+    public typealias _FqSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Float>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _fqSetter = Env.CallbackMap<_FqSetterFn>()
+    public typealias _DGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Double.CType
+    fileprivate static let _dGetter = Env.CallbackMap<_DGetterFn>()
+    public typealias _DSetterFn = @convention(c) (
+        HostObject,
+        Swift.Double.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _dSetter = Env.CallbackMap<_DSetterFn>()
+    public typealias _DqGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> OptionalConverter<Swift.Double>.CType
+    fileprivate static let _dqGetter = Env.CallbackMap<_DqGetterFn>()
+    public typealias _DqSetterFn = @convention(c) (
+        HostObject,
+        OptionalConverter<Swift.Double>.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _dqSetter = Env.CallbackMap<_DqSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             b: try Swift.Bool.consumeIota(
                 try env.check { exn in _bGetter[env](value, exn) },
@@ -6187,9 +6824,9 @@ extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.Bool.toIota(value.b, env: env),
                 try OptionalConverter<Swift.Bool>.toIota(value.bq, env: env),
                 try Swift.UInt8.toIota(value.ui8, env: env),
@@ -6221,7 +6858,7 @@ extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _bSetter[env](
             this,
             try Swift.Bool.toIota(value.b, env: env),
@@ -6355,6 +6992,69 @@ extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
     }
 }
 
+// MARK: - IotaInterface/TestAPI.ProtocolFixtures+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.ProtocolFixtures.describeAProtocol(_ value: AProtocol, x: Int, y: Int)`
+@_cdecl("__iota_TestAPI_ProtocolFixtures_describeAProtocol")
+public func __iota_TestAPI_ProtocolFixtures_describeAProtocol(
+    envRef: EnvRef,
+    value: TestAPI_CommonInterface._AProtocolConverter.CType,
+    x: Swift.Int.CType,
+    y: Swift.Int.CType,
+    _exn: OutHostException
+) -> Swift.String.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try Swift.String.toIota(
+            TestAPI.ProtocolFixtures.describeAProtocol(
+                try TestAPI_CommonInterface._AProtocolConverter.peekIota(value, env: env),
+                x: try Swift.Int.peekIota(x, env: env),
+                y: try Swift.Int.peekIota(y, env: env)
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.ProtocolFixtures+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.ProtocolFixtures.returnAProtocol(_ value: AProtocol)`
+@_cdecl("__iota_TestAPI_ProtocolFixtures_returnAProtocol")
+public func __iota_TestAPI_ProtocolFixtures_returnAProtocol(
+    envRef: EnvRef,
+    value: TestAPI_CommonInterface._AProtocolConverter.CType,
+    _exn: OutHostException
+) -> TestAPI_CommonInterface._AProtocolConverter.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try TestAPI_CommonInterface._AProtocolConverter.toIota(
+            TestAPI.ProtocolFixtures.returnAProtocol(
+                try TestAPI_CommonInterface._AProtocolConverter.peekIota(value, env: env)
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.ProtocolFixtures+iota-type.swift
+
+@_cdecl("TestAPI_ProtocolFixtures_setup")
+public func TestAPI_ProtocolFixtures_setup(
+    envRef: EnvRef,
+    outExn: OutHostException
+) {
+    outExn.pointee = nil
+}
+
+extension TestAPI.ProtocolFixtures: FishyJoesIotaRuntime.IotaConverter {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        throw UninhabitedTypeCreationError(self)
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+    }
+}
+
 // MARK: - IotaInterface/TestAPI.Ranges+iota-methods.swift
 
 // Generated by FishyJoes for `TestAPI.Ranges.echoInt16Range(_ range: Range<Int16>)`
@@ -6362,7 +7062,7 @@ extension TestAPI.Primitives.PrimitiveHolder: FishyJoesIotaRuntime.IotaMutator {
 public func __iota_TestAPI_Ranges_echoInt16Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.Int16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6382,7 +7082,7 @@ public func __iota_TestAPI_Ranges_echoInt16Range(
 public func __iota_TestAPI_Ranges_echoInt32Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.Int32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6402,7 +7102,7 @@ public func __iota_TestAPI_Ranges_echoInt32Range(
 public func __iota_TestAPI_Ranges_echoInt64Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.Int64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6422,7 +7122,7 @@ public func __iota_TestAPI_Ranges_echoInt64Range(
 public func __iota_TestAPI_Ranges_echoInt8Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.Int8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6442,7 +7142,7 @@ public func __iota_TestAPI_Ranges_echoInt8Range(
 public func __iota_TestAPI_Ranges_echoIntRange(
     envRef: EnvRef,
     range: RangeConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6462,7 +7162,7 @@ public func __iota_TestAPI_Ranges_echoIntRange(
 public func __iota_TestAPI_Ranges_echoUInt16Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.UInt16>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6482,7 +7182,7 @@ public func __iota_TestAPI_Ranges_echoUInt16Range(
 public func __iota_TestAPI_Ranges_echoUInt32Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.UInt32>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6502,7 +7202,7 @@ public func __iota_TestAPI_Ranges_echoUInt32Range(
 public func __iota_TestAPI_Ranges_echoUInt64Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.UInt64>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6522,7 +7222,7 @@ public func __iota_TestAPI_Ranges_echoUInt64Range(
 public func __iota_TestAPI_Ranges_echoUInt8Range(
     envRef: EnvRef,
     range: RangeConverter<Swift.UInt8>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6542,7 +7242,7 @@ public func __iota_TestAPI_Ranges_echoUInt8Range(
 public func __iota_TestAPI_Ranges_echoUIntRange(
     envRef: EnvRef,
     range: RangeConverter<Swift.UInt>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6561,7 +7261,7 @@ public func __iota_TestAPI_Ranges_echoUIntRange(
 @_cdecl("__iota_get_TestAPI_Ranges_int16Range")
 public func __iota_get_TestAPI_Ranges_int16Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6575,7 +7275,7 @@ public func __iota_get_TestAPI_Ranges_int16Range(
 @_cdecl("__iota_get_TestAPI_Ranges_int32Range")
 public func __iota_get_TestAPI_Ranges_int32Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6589,7 +7289,7 @@ public func __iota_get_TestAPI_Ranges_int32Range(
 @_cdecl("__iota_get_TestAPI_Ranges_int64Range")
 public func __iota_get_TestAPI_Ranges_int64Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6603,7 +7303,7 @@ public func __iota_get_TestAPI_Ranges_int64Range(
 @_cdecl("__iota_get_TestAPI_Ranges_int8Range")
 public func __iota_get_TestAPI_Ranges_int8Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6617,7 +7317,7 @@ public func __iota_get_TestAPI_Ranges_int8Range(
 @_cdecl("__iota_get_TestAPI_Ranges_intRange")
 public func __iota_get_TestAPI_Ranges_intRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6631,7 +7331,7 @@ public func __iota_get_TestAPI_Ranges_intRange(
 @_cdecl("__iota_get_TestAPI_Ranges_uInt16Range")
 public func __iota_get_TestAPI_Ranges_uInt16Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt16>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6645,7 +7345,7 @@ public func __iota_get_TestAPI_Ranges_uInt16Range(
 @_cdecl("__iota_get_TestAPI_Ranges_uInt32Range")
 public func __iota_get_TestAPI_Ranges_uInt32Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt32>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6659,7 +7359,7 @@ public func __iota_get_TestAPI_Ranges_uInt32Range(
 @_cdecl("__iota_get_TestAPI_Ranges_uInt64Range")
 public func __iota_get_TestAPI_Ranges_uInt64Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt64>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6673,7 +7373,7 @@ public func __iota_get_TestAPI_Ranges_uInt64Range(
 @_cdecl("__iota_get_TestAPI_Ranges_uInt8Range")
 public func __iota_get_TestAPI_Ranges_uInt8Range(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt8>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6687,7 +7387,7 @@ public func __iota_get_TestAPI_Ranges_uInt8Range(
 @_cdecl("__iota_get_TestAPI_Ranges_uIntRange")
 public func __iota_get_TestAPI_Ranges_uIntRange(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> RangeConverter<Swift.UInt>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6699,16 +7399,18 @@ public func __iota_get_TestAPI_Ranges_uIntRange(
 
 @_cdecl("TestAPI_Ranges_setup")
 public func TestAPI_Ranges_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Ranges: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -6718,7 +7420,7 @@ extension TestAPI.Ranges: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_ReferenceEmptyEnum_aStaticMethod")
 public func __iota_TestAPI_ReferenceEmptyEnum_aStaticMethod(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6736,7 +7438,7 @@ public func __iota_TestAPI_ReferenceEmptyEnum_aStaticMethod(
 @_cdecl("__iota_get_TestAPI_ReferenceEmptyEnum_aStaticProperty")
 public func __iota_get_TestAPI_ReferenceEmptyEnum_aStaticProperty(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6750,7 +7452,7 @@ public func __iota_get_TestAPI_ReferenceEmptyEnum_aStaticProperty(
 @_cdecl("__iota_TestAPI_ReferenceEmptyEnum_notGoingToHappen")
 public func __iota_TestAPI_ReferenceEmptyEnum_notGoingToHappen(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.ReferenceEmptyEnum.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6765,16 +7467,101 @@ public func __iota_TestAPI_ReferenceEmptyEnum_notGoingToHappen(
 
 @_cdecl("TestAPI_ReferenceEmptyEnum_setup")
 public func TestAPI_ReferenceEmptyEnum_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.ReferenceEmptyEnum: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.ReferenceOnlyTypes+iota-methods.swift
+
+// Generated by FishyJoes for `TestAPI.ReferenceOnlyTypes.marker()`
+@_cdecl("__iota_TestAPI_ReferenceOnlyTypes_marker")
+public func __iota_TestAPI_ReferenceOnlyTypes_marker(
+    envRef: EnvRef,
+    _exn: OutHostException
+) -> TestAPI.ReferenceOnlyTypes.Marker.CType {
+    let env = Env(envRef)
+    return env.catching(to: _exn) {
+        return try TestAPI.ReferenceOnlyTypes.Marker.toIota(
+            TestAPI.ReferenceOnlyTypes.marker(
+            ),
+            env: env
+        )
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.ReferenceOnlyTypes+iota-type.swift
+
+@_cdecl("TestAPI_ReferenceOnlyTypes_setup")
+public func TestAPI_ReferenceOnlyTypes_setup(
+    envRef: EnvRef,
+    outExn: OutHostException
+) {
+    outExn.pointee = nil
+}
+
+extension TestAPI.ReferenceOnlyTypes: FishyJoesIotaRuntime.IotaConverter {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        throw UninhabitedTypeCreationError(self)
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.ReferenceOnlyTypes.Marker+iota-type.swift
+
+@_cdecl("TestAPI_ReferenceOnlyTypes_Marker_setup")
+public func TestAPI_ReferenceOnlyTypes_Marker_setup(
+    envRef: EnvRef,
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
+) {
+    let env = Env(envRef)
+    if TestAPI.ReferenceOnlyTypes.Marker._constructorMethod.isInitialized(env) { return }
+    TestAPI.ReferenceOnlyTypes.Marker._constructorMethod[env] = constructorMethod
+}
+
+extension TestAPI.ReferenceOnlyTypes.Marker: FishyJoesIotaRuntime.IotaReferenceMutator {
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
+
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.ReferenceOnlyTypes.Marker {
+        try Box<TestAPI.ReferenceOnlyTypes.Marker>.peekIota(value, env: env).value
+    }
+
+    public static func toIota(_ value: TestAPI.ReferenceOnlyTypes.Marker, env: Env) throws -> HostObject {
+        let ptr = Box(value).retainedOpaque()
+        return try env.check { exn in _constructorMethod[env](ptr, exn) }
+    }
+}
+@_cdecl("__iota_TestAPI_ReferenceOnlyTypes_Marker_equals")
+public func TestAPI_ReferenceOnlyTypes_Marker_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {
+    let env = Env(envRef)
+    return env.catching(to: exn) {
+        try Bool.toIota(
+            TestAPI.ReferenceOnlyTypes.Marker.peekIota(lhs, env: env) == TestAPI.ReferenceOnlyTypes.Marker.peekIota(rhs, env: env),
+            env: env
+        )
+    }
+}
+@_cdecl("__iota_get_TestAPI_ReferenceOnlyTypes_Marker_hash")
+public func TestAPI_ReferenceOnlyTypes_Marker_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {
+    let env = Env(envRef)
+    return env.catching(to: exn) {
+        try Int32.toIota(
+            Int32(truncatingIfNeeded: TestAPI.ReferenceOnlyTypes.Marker.peekIota(this, env: env).hashValue),
+            env: env
+        )
     }
 }
 
@@ -6784,7 +7571,7 @@ extension TestAPI.ReferenceEmptyEnum: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Results_aFailure")
 public func __iota_get_TestAPI_Results_aFailure(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ResultConverter<Swift.Int, TestAPI.Results.Error>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6798,7 +7585,7 @@ public func __iota_get_TestAPI_Results_aFailure(
 @_cdecl("__iota_get_TestAPI_Results_aSuccess")
 public func __iota_get_TestAPI_Results_aSuccess(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ResultConverter<Swift.Int, TestAPI.Results.Error>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6813,7 +7600,7 @@ public func __iota_get_TestAPI_Results_aSuccess(
 public func __iota_TestAPI_Results_processResult(
     envRef: EnvRef,
     result: ResultConverter<Swift.String, TestAPI.Results.Error>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6830,16 +7617,18 @@ public func __iota_TestAPI_Results_processResult(
 
 @_cdecl("TestAPI_Results_setup")
 public func TestAPI_Results_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Results: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -6848,25 +7637,29 @@ extension TestAPI.Results: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("TestAPI_Results_Error_setup")
 public func TestAPI_Results_Error_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Results.Error._ConstructorMethod,
-    _ messageGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Results.Error._ConstructorFn,
+    messageGetter: @escaping TestAPI.Results.Error._MessageGetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Results.Error._constructorMethod.isInitialized(env) { return }
-    TestAPI.Results.Error._constructorMethod[env] = constructorMethod
+    if TestAPI.Results.Error._constructor.isInitialized(env) { return }
+    TestAPI.Results.Error._constructor[env] = constructor
     TestAPI.Results.Error._messageGetter[env] = messageGetter
 }
 
 extension TestAPI.Results.Error: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _messageGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _MessageGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _messageGetter = Env.CallbackMap<_MessageGetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             message: try Swift.String.consumeIota(
                 try env.check { exn in _messageGetter[env](value, exn) },
@@ -6875,16 +7668,16 @@ extension TestAPI.Results.Error: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.message, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -6894,7 +7687,7 @@ extension TestAPI.Results.Error: FishyJoesIotaRuntime.IotaMutator {
 @_cdecl("__iota_get_TestAPI_SimpleEnum_favoriteColor")
 public func __iota_get_TestAPI_SimpleEnum_favoriteColor(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.SimpleEnum.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6905,7 +7698,7 @@ public func __iota_get_TestAPI_SimpleEnum_favoriteColor(
 public func __iota_set_TestAPI_SimpleEnum_favoriteColor(
     envRef: EnvRef,
     newValue: TestAPI.SimpleEnum.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -6919,8 +7712,8 @@ public func __iota_set_TestAPI_SimpleEnum_favoriteColor(
 @_cdecl("__iota_TestAPI_SimpleEnum_hexMethod")
 public func __iota_TestAPI_SimpleEnum_hexMethod(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6938,8 +7731,8 @@ public func __iota_TestAPI_SimpleEnum_hexMethod(
 @_cdecl("__iota_get_TestAPI_SimpleEnum_hex")
 public func __iota_get_TestAPI_SimpleEnum_hex(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6954,7 +7747,7 @@ public func __iota_get_TestAPI_SimpleEnum_hex(
 public func __iota_TestAPI_SimpleEnum_pickAColor(
     envRef: EnvRef,
     rawValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<TestAPI.SimpleEnum>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6973,7 +7766,7 @@ public func __iota_TestAPI_SimpleEnum_pickAColor(
 @_cdecl("__iota_TestAPI_SimpleEnum_resetFavoriteColor")
 public func __iota_TestAPI_SimpleEnum_resetFavoriteColor(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -6991,90 +7784,92 @@ public func __iota_TestAPI_SimpleEnum_resetFavoriteColor(
 public func TestAPI_SimpleEnum_setup(
     envRef: EnvRef,
     discriminator: @escaping TestAPI.SimpleEnum.Discriminator,
-    red_constructor: @escaping TestAPI.SimpleEnum.Red_constructor,
-    red_extractor: @escaping TestAPI.SimpleEnum.Red_extractor,
-    green_constructor: @escaping TestAPI.SimpleEnum.Green_constructor,
-    green_extractor: @escaping TestAPI.SimpleEnum.Green_extractor,
-    blue_constructor: @escaping TestAPI.SimpleEnum.Blue_constructor,
-    blue_extractor: @escaping TestAPI.SimpleEnum.Blue_extractor
+    redConstructor: @escaping TestAPI.SimpleEnum.RedConstructor,
+    redExtractor: @escaping TestAPI.SimpleEnum.RedExtractor,
+    greenConstructor: @escaping TestAPI.SimpleEnum.GreenConstructor,
+    greenExtractor: @escaping TestAPI.SimpleEnum.GreenExtractor,
+    blueConstructor: @escaping TestAPI.SimpleEnum.BlueConstructor,
+    blueExtractor: @escaping TestAPI.SimpleEnum.BlueExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     TestAPI.SimpleEnum.discriminator[env] = discriminator
-    TestAPI.SimpleEnum.red_constructor[env] = red_constructor
-    TestAPI.SimpleEnum.red_extractor[env] = red_extractor
-    TestAPI.SimpleEnum.green_constructor[env] = green_constructor
-    TestAPI.SimpleEnum.green_extractor[env] = green_extractor
-    TestAPI.SimpleEnum.blue_constructor[env] = blue_constructor
-    TestAPI.SimpleEnum.blue_extractor[env] = blue_extractor
+    TestAPI.SimpleEnum.redConstructor[env] = redConstructor
+    TestAPI.SimpleEnum.redExtractor[env] = redExtractor
+    TestAPI.SimpleEnum.greenConstructor[env] = greenConstructor
+    TestAPI.SimpleEnum.greenExtractor[env] = greenExtractor
+    TestAPI.SimpleEnum.blueConstructor[env] = blueConstructor
+    TestAPI.SimpleEnum.blueExtractor[env] = blueExtractor
+    outExn.pointee = nil
 }
 
 extension TestAPI.SimpleEnum: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Red_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let red_constructor = Env.CallbackMap<Red_constructor>()
-    public typealias Red_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    public typealias RedConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let redConstructor = Env.CallbackMap<RedConstructor>()
+    public typealias RedExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let red_extractor = Env.CallbackMap<Red_extractor>()
-    public typealias Green_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let green_constructor = Env.CallbackMap<Green_constructor>()
-    public typealias Green_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    fileprivate static let redExtractor = Env.CallbackMap<RedExtractor>()
+    public typealias GreenConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let greenConstructor = Env.CallbackMap<GreenConstructor>()
+    public typealias GreenExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let green_extractor = Env.CallbackMap<Green_extractor>()
-    public typealias Blue_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let blue_constructor = Env.CallbackMap<Blue_constructor>()
-    public typealias Blue_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    fileprivate static let greenExtractor = Env.CallbackMap<GreenExtractor>()
+    public typealias BlueConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let blueConstructor = Env.CallbackMap<BlueConstructor>()
+    public typealias BlueExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let blue_extractor = Env.CallbackMap<Blue_extractor>()
+    fileprivate static let blueExtractor = Env.CallbackMap<BlueExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
-            try env.check { exn in red_extractor[env](value, exn) }
+            try env.check { exn in redExtractor[env](value, exn) }
             return Self.red
         case 1:
-            try env.check { exn in green_extractor[env](value, exn) }
+            try env.check { exn in greenExtractor[env](value, exn) }
             return Self.green
         case 2:
-            try env.check { exn in blue_extractor[env](value, exn) }
+            try env.check { exn in blueExtractor[env](value, exn) }
             return Self.blue
         case let disc:
             fatalError("bad discriminator value \(disc) encountered for type \(self)")
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case red:
             return try env.check { exn in
-                return red_constructor[env](
+                return redConstructor[env](
                     exn
                 )
             }
         case green:
             return try env.check { exn in
-                return green_constructor[env](
+                return greenConstructor[env](
                     exn
                 )
             }
         case blue:
             return try env.check { exn in
-                return blue_constructor[env](
+                return blueConstructor[env](
                     exn
                 )
             }
@@ -7088,7 +7883,7 @@ extension TestAPI.SimpleEnum: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_Strings_accent")
 public func __iota_get_TestAPI_Strings_accent(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7102,7 +7897,7 @@ public func __iota_get_TestAPI_Strings_accent(
 @_cdecl("__iota_get_TestAPI_Strings_chineseBMP")
 public func __iota_get_TestAPI_Strings_chineseBMP(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7116,7 +7911,7 @@ public func __iota_get_TestAPI_Strings_chineseBMP(
 @_cdecl("__iota_get_TestAPI_Strings_chineseSIP")
 public func __iota_get_TestAPI_Strings_chineseSIP(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7130,7 +7925,7 @@ public func __iota_get_TestAPI_Strings_chineseSIP(
 @_cdecl("__iota_get_TestAPI_Strings_chinese")
 public func __iota_get_TestAPI_Strings_chinese(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7145,7 +7940,7 @@ public func __iota_get_TestAPI_Strings_chinese(
 public func __iota_TestAPI_Strings_echo(
     envRef: EnvRef,
     string: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7164,7 +7959,7 @@ public func __iota_TestAPI_Strings_echo(
 @_cdecl("__iota_get_TestAPI_Strings_emojiMulti")
 public func __iota_get_TestAPI_Strings_emojiMulti(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7178,7 +7973,7 @@ public func __iota_get_TestAPI_Strings_emojiMulti(
 @_cdecl("__iota_get_TestAPI_Strings_emoji")
 public func __iota_get_TestAPI_Strings_emoji(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7192,7 +7987,7 @@ public func __iota_get_TestAPI_Strings_emoji(
 @_cdecl("__iota_get_TestAPI_Strings_script")
 public func __iota_get_TestAPI_Strings_script(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7206,7 +8001,7 @@ public func __iota_get_TestAPI_Strings_script(
 @_cdecl("__iota_get_TestAPI_Strings_simple")
 public func __iota_get_TestAPI_Strings_simple(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7222,7 +8017,7 @@ public func __iota_TestAPI_Strings_split(
     envRef: EnvRef,
     string: Swift.String.CType,
     by: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7240,16 +8035,18 @@ public func __iota_TestAPI_Strings_split(
 
 @_cdecl("TestAPI_Strings_setup")
 public func TestAPI_Strings_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Strings: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -7257,16 +8054,18 @@ extension TestAPI.Strings: FishyJoesIotaRuntime.IotaConverter {
 
 @_cdecl("TestAPI_Structs_setup")
 public func TestAPI_Structs_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Structs: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -7276,9 +8075,9 @@ extension TestAPI.Structs: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_Structs_MemberwiseStruct_asyncGetMutable")
 public func __iota_TestAPI_Structs_MemberwiseStruct_asyncGetMutable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Structs.MemberwiseStruct.peekIota(_iotaThis, env: env))
@@ -7296,7 +8095,7 @@ public func __iota_TestAPI_Structs_MemberwiseStruct_asyncGetMutable(
 @_cdecl("__iota_TestAPI_Structs_MemberwiseStruct_create")
 public func __iota_TestAPI_Structs_MemberwiseStruct_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Structs.MemberwiseStruct.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7313,16 +8112,16 @@ public func __iota_TestAPI_Structs_MemberwiseStruct_create(
 @_cdecl("TestAPI_Structs_MemberwiseStruct_setup")
 public func TestAPI_Structs_MemberwiseStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Structs.MemberwiseStruct._ConstructorMethod,
-    _ immutableGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ immutableSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ mutableGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ mutableSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Structs.MemberwiseStruct._ConstructorFn,
+    immutableGetter: @escaping TestAPI.Structs.MemberwiseStruct._ImmutableGetterFn,
+    immutableSetter: @escaping TestAPI.Structs.MemberwiseStruct._ImmutableSetterFn,
+    mutableGetter: @escaping TestAPI.Structs.MemberwiseStruct._MutableGetterFn,
+    mutableSetter: @escaping TestAPI.Structs.MemberwiseStruct._MutableSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Structs.MemberwiseStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.Structs.MemberwiseStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.Structs.MemberwiseStruct._constructor.isInitialized(env) { return }
+    TestAPI.Structs.MemberwiseStruct._constructor[env] = constructor
     TestAPI.Structs.MemberwiseStruct._immutableGetter[env] = immutableGetter
     TestAPI.Structs.MemberwiseStruct._immutableSetter[env] = immutableSetter
     TestAPI.Structs.MemberwiseStruct._mutableGetter[env] = mutableGetter
@@ -7330,18 +8129,36 @@ public func TestAPI_Structs_MemberwiseStruct_setup(
 }
 
 extension TestAPI.Structs.MemberwiseStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _immutableGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _immutableSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _mutableGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _mutableSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _ImmutableGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _immutableGetter = Env.CallbackMap<_ImmutableGetterFn>()
+    public typealias _ImmutableSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _immutableSetter = Env.CallbackMap<_ImmutableSetterFn>()
+    public typealias _MutableGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _mutableGetter = Env.CallbackMap<_MutableGetterFn>()
+    public typealias _MutableSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _mutableSetter = Env.CallbackMap<_MutableSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             immutable: try Swift.String.consumeIota(
                 try env.check { exn in _immutableGetter[env](value, exn) },
@@ -7354,9 +8171,9 @@ extension TestAPI.Structs.MemberwiseStruct: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.immutable, env: env),
                 try Swift.String.toIota(value.mutable, env: env),
                 exn
@@ -7364,7 +8181,7 @@ extension TestAPI.Structs.MemberwiseStruct: FishyJoesIotaRuntime.IotaMutator {
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _immutableSetter[env](
             this,
             try Swift.String.toIota(value.immutable, env: env),
@@ -7384,9 +8201,9 @@ extension TestAPI.Structs.MemberwiseStruct: FishyJoesIotaRuntime.IotaMutator {
 @_cdecl("__iota_TestAPI_Structs_MutableStruct_asyncGetI")
 public func __iota_TestAPI_Structs_MutableStruct_asyncGetI(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Structs.MutableStruct.peekIota(_iotaThis, env: env))
@@ -7404,8 +8221,8 @@ public func __iota_TestAPI_Structs_MutableStruct_asyncGetI(
 @_cdecl("__iota_TestAPI_Structs_MutableStruct_increment")
 public func __iota_TestAPI_Structs_MutableStruct_increment(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7425,9 +8242,9 @@ public func __iota_TestAPI_Structs_MutableStruct_increment(
 @_cdecl("__iota_TestAPI_Structs_MutableStruct_incrementAsync")
 public func __iota_TestAPI_Structs_MutableStruct_incrementAsync(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _iotaThisRef = try IotaReference(_iotaThis, env: env)
@@ -7456,7 +8273,7 @@ public func __iota_TestAPI_Structs_MutableStruct_incrementAsync(
 @_cdecl("__iota_TestAPI_Structs_MutableStruct_create")
 public func __iota_TestAPI_Structs_MutableStruct_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Structs.MutableStruct.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7473,28 +8290,37 @@ public func __iota_TestAPI_Structs_MutableStruct_create(
 @_cdecl("TestAPI_Structs_MutableStruct_setup")
 public func TestAPI_Structs_MutableStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Structs.MutableStruct._ConstructorMethod,
-    _ iGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ iSetter: @escaping @convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Structs.MutableStruct._ConstructorFn,
+    iGetter: @escaping TestAPI.Structs.MutableStruct._IGetterFn,
+    iSetter: @escaping TestAPI.Structs.MutableStruct._ISetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Structs.MutableStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.Structs.MutableStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.Structs.MutableStruct._constructor.isInitialized(env) { return }
+    TestAPI.Structs.MutableStruct._constructor[env] = constructor
     TestAPI.Structs.MutableStruct._iGetter[env] = iGetter
     TestAPI.Structs.MutableStruct._iSetter[env] = iSetter
 }
 
 extension TestAPI.Structs.MutableStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _iGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
-    fileprivate static let _iSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.Int.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _IGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int.CType
+    fileprivate static let _iGetter = Env.CallbackMap<_IGetterFn>()
+    public typealias _ISetterFn = @convention(c) (
+        HostObject,
+        Swift.Int.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _iSetter = Env.CallbackMap<_ISetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             i: try Swift.Int.consumeIota(
                 try env.check { exn in _iGetter[env](value, exn) },
@@ -7503,16 +8329,16 @@ extension TestAPI.Structs.MutableStruct: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.Int.toIota(value.i, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _iSetter[env](
             this,
             try Swift.Int.toIota(value.i, env: env),
@@ -7527,7 +8353,7 @@ extension TestAPI.Structs.MutableStruct: FishyJoesIotaRuntime.IotaMutator {
 @_cdecl("__iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_create")
 public func __iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Structs.PuttingTypesIntoQuestionablePlaces.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7545,8 +8371,8 @@ public func __iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_create(
 @_cdecl("__iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_testCall")
 public func __iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_testCall(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7563,8 +8389,8 @@ public func __iota_TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_testCall(
 @_cdecl("TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_setup")
 public func TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.Structs.PuttingTypesIntoQuestionablePlaces._constructorMethod.isInitialized(env) { return }
@@ -7572,13 +8398,13 @@ public func TestAPI_Structs_PuttingTypesIntoQuestionablePlaces_setup(
 }
 
 extension TestAPI.Structs.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.Structs.PuttingTypesIntoQuestionablePlaces {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.Structs.PuttingTypesIntoQuestionablePlaces {
         try Box<TestAPI.Structs.PuttingTypesIntoQuestionablePlaces>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.Structs.PuttingTypesIntoQuestionablePlaces, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.Structs.PuttingTypesIntoQuestionablePlaces, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
@@ -7590,9 +8416,9 @@ extension TestAPI.Structs.PuttingTypesIntoQuestionablePlaces: FishyJoesIotaRunti
 @_cdecl("__iota_TestAPI_Structs_ReferenceStruct_asyncGetMutable")
 public func __iota_TestAPI_Structs_ReferenceStruct_asyncGetMutable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _iotaThis: HostObject,
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let _swiftSelf = UncheckedSendableBox(try TestAPI.Structs.ReferenceStruct.peekIota(_iotaThis, env: env))
@@ -7610,8 +8436,8 @@ public func __iota_TestAPI_Structs_ReferenceStruct_asyncGetMutable(
 @_cdecl("__iota_get_TestAPI_Structs_ReferenceStruct_immutable")
 public func __iota_get_TestAPI_Structs_ReferenceStruct_immutable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7625,7 +8451,7 @@ public func __iota_get_TestAPI_Structs_ReferenceStruct_immutable(
 @_cdecl("__iota_TestAPI_Structs_ReferenceStruct_create")
 public func __iota_TestAPI_Structs_ReferenceStruct_create(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.Structs.ReferenceStruct.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7643,8 +8469,8 @@ public func __iota_TestAPI_Structs_ReferenceStruct_create(
 @_cdecl("__iota_get_TestAPI_Structs_ReferenceStruct_mutable")
 public func __iota_get_TestAPI_Structs_ReferenceStruct_mutable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -7654,9 +8480,9 @@ public func __iota_get_TestAPI_Structs_ReferenceStruct_mutable(
 @_cdecl("__iota_set_TestAPI_Structs_ReferenceStruct_mutable")
 public func __iota_set_TestAPI_Structs_ReferenceStruct_mutable(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -7671,8 +8497,8 @@ public func __iota_set_TestAPI_Structs_ReferenceStruct_mutable(
 @_cdecl("TestAPI_Structs_ReferenceStruct_setup")
 public func TestAPI_Structs_ReferenceStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.Structs.ReferenceStruct._constructorMethod.isInitialized(env) { return }
@@ -7680,19 +8506,19 @@ public func TestAPI_Structs_ReferenceStruct_setup(
 }
 
 extension TestAPI.Structs.ReferenceStruct: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.Structs.ReferenceStruct {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.Structs.ReferenceStruct {
         try Box<TestAPI.Structs.ReferenceStruct>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.Structs.ReferenceStruct, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.Structs.ReferenceStruct, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
 }
 @_cdecl("__iota_TestAPI_Structs_ReferenceStruct_equals")
-public func TestAPI_Structs_ReferenceStruct_iotaEquals(envRef: EnvRef, lhs: foreignObject, rhs: foreignObject, exn: foreignOutExn) -> Bool.CType {
+public func TestAPI_Structs_ReferenceStruct_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Bool.toIota(
@@ -7702,7 +8528,7 @@ public func TestAPI_Structs_ReferenceStruct_iotaEquals(envRef: EnvRef, lhs: fore
     }
 }
 @_cdecl("__iota_get_TestAPI_Structs_ReferenceStruct_hash")
-public func TestAPI_Structs_ReferenceStruct_iotaHash(envRef: EnvRef, this: foreignObject, exn: foreignOutExn) -> Int32.CType {
+public func TestAPI_Structs_ReferenceStruct_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Int32.toIota(
@@ -7717,54 +8543,54 @@ public func TestAPI_Structs_ReferenceStruct_iotaHash(envRef: EnvRef, this: forei
 @_cdecl("TestAPI_Structs_TwentyOneItemStruct_setup")
 public func TestAPI_Structs_TwentyOneItemStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.Structs.TwentyOneItemStruct._ConstructorMethod,
-    _ aGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ aSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ bGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ bSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ cGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ cSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ dGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ dSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ eGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ eSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ fGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ fSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ gGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ gSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ hGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ hSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ iGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ iSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ jGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ jSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ kGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ kSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ lGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ lSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ mGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ mSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ nGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ nSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ oGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ oSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ pGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ pSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ qGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ qSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ rGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ rSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ sGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ sSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ tGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ tSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ uGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ uSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.Structs.TwentyOneItemStruct._ConstructorFn,
+    aGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._AGetterFn,
+    aSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._ASetterFn,
+    bGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._BGetterFn,
+    bSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._BSetterFn,
+    cGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._CGetterFn,
+    cSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._CSetterFn,
+    dGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._DGetterFn,
+    dSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._DSetterFn,
+    eGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._EGetterFn,
+    eSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._ESetterFn,
+    fGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._FGetterFn,
+    fSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._FSetterFn,
+    gGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._GGetterFn,
+    gSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._GSetterFn,
+    hGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._HGetterFn,
+    hSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._HSetterFn,
+    iGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._IGetterFn,
+    iSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._ISetterFn,
+    jGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._JGetterFn,
+    jSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._JSetterFn,
+    kGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._KGetterFn,
+    kSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._KSetterFn,
+    lGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._LGetterFn,
+    lSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._LSetterFn,
+    mGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._MGetterFn,
+    mSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._MSetterFn,
+    nGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._NGetterFn,
+    nSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._NSetterFn,
+    oGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._OGetterFn,
+    oSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._OSetterFn,
+    pGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._PGetterFn,
+    pSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._PSetterFn,
+    qGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._QGetterFn,
+    qSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._QSetterFn,
+    rGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._RGetterFn,
+    rSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._RSetterFn,
+    sGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._SGetterFn,
+    sSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._SSetterFn,
+    tGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._TGetterFn,
+    tSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._TSetterFn,
+    uGetter: @escaping TestAPI.Structs.TwentyOneItemStruct._UGetterFn,
+    uSetter: @escaping TestAPI.Structs.TwentyOneItemStruct._USetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.Structs.TwentyOneItemStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.Structs.TwentyOneItemStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.Structs.TwentyOneItemStruct._constructor.isInitialized(env) { return }
+    TestAPI.Structs.TwentyOneItemStruct._constructor[env] = constructor
     TestAPI.Structs.TwentyOneItemStruct._aGetter[env] = aGetter
     TestAPI.Structs.TwentyOneItemStruct._aSetter[env] = aSetter
     TestAPI.Structs.TwentyOneItemStruct._bGetter[env] = bGetter
@@ -7810,49 +8636,7 @@ public func TestAPI_Structs_TwentyOneItemStruct_setup(
 }
 
 extension TestAPI.Structs.TwentyOneItemStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _aGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _aSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _bGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _bSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _cGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _cSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _dGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _dSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _eGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _eSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _fGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _fSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _gGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _gSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _hGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _hSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _iGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _iSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _jGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _jSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _kGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _kSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _lGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _lSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _mGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _mSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _nGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _nSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _oGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _oSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _pGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _pSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _qGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _qSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _rGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _rSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _sGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _sSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _tGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _tSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _uGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _uSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
         Swift.String.CType,
         Swift.String.CType,
@@ -7874,11 +8658,242 @@ extension TestAPI.Structs.TwentyOneItemStruct: FishyJoesIotaRuntime.IotaMutator 
         Swift.String.CType,
         Swift.String.CType,
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _AGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _aGetter = Env.CallbackMap<_AGetterFn>()
+    public typealias _ASetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _aSetter = Env.CallbackMap<_ASetterFn>()
+    public typealias _BGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _bGetter = Env.CallbackMap<_BGetterFn>()
+    public typealias _BSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _bSetter = Env.CallbackMap<_BSetterFn>()
+    public typealias _CGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _cGetter = Env.CallbackMap<_CGetterFn>()
+    public typealias _CSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _cSetter = Env.CallbackMap<_CSetterFn>()
+    public typealias _DGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _dGetter = Env.CallbackMap<_DGetterFn>()
+    public typealias _DSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _dSetter = Env.CallbackMap<_DSetterFn>()
+    public typealias _EGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _eGetter = Env.CallbackMap<_EGetterFn>()
+    public typealias _ESetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _eSetter = Env.CallbackMap<_ESetterFn>()
+    public typealias _FGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _fGetter = Env.CallbackMap<_FGetterFn>()
+    public typealias _FSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _fSetter = Env.CallbackMap<_FSetterFn>()
+    public typealias _GGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _gGetter = Env.CallbackMap<_GGetterFn>()
+    public typealias _GSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _gSetter = Env.CallbackMap<_GSetterFn>()
+    public typealias _HGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _hGetter = Env.CallbackMap<_HGetterFn>()
+    public typealias _HSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _hSetter = Env.CallbackMap<_HSetterFn>()
+    public typealias _IGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _iGetter = Env.CallbackMap<_IGetterFn>()
+    public typealias _ISetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _iSetter = Env.CallbackMap<_ISetterFn>()
+    public typealias _JGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _jGetter = Env.CallbackMap<_JGetterFn>()
+    public typealias _JSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _jSetter = Env.CallbackMap<_JSetterFn>()
+    public typealias _KGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _kGetter = Env.CallbackMap<_KGetterFn>()
+    public typealias _KSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _kSetter = Env.CallbackMap<_KSetterFn>()
+    public typealias _LGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _lGetter = Env.CallbackMap<_LGetterFn>()
+    public typealias _LSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _lSetter = Env.CallbackMap<_LSetterFn>()
+    public typealias _MGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _mGetter = Env.CallbackMap<_MGetterFn>()
+    public typealias _MSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _mSetter = Env.CallbackMap<_MSetterFn>()
+    public typealias _NGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _nGetter = Env.CallbackMap<_NGetterFn>()
+    public typealias _NSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _nSetter = Env.CallbackMap<_NSetterFn>()
+    public typealias _OGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _oGetter = Env.CallbackMap<_OGetterFn>()
+    public typealias _OSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _oSetter = Env.CallbackMap<_OSetterFn>()
+    public typealias _PGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _pGetter = Env.CallbackMap<_PGetterFn>()
+    public typealias _PSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _pSetter = Env.CallbackMap<_PSetterFn>()
+    public typealias _QGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _qGetter = Env.CallbackMap<_QGetterFn>()
+    public typealias _QSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _qSetter = Env.CallbackMap<_QSetterFn>()
+    public typealias _RGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _rGetter = Env.CallbackMap<_RGetterFn>()
+    public typealias _RSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _rSetter = Env.CallbackMap<_RSetterFn>()
+    public typealias _SGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _sGetter = Env.CallbackMap<_SGetterFn>()
+    public typealias _SSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _sSetter = Env.CallbackMap<_SSetterFn>()
+    public typealias _TGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _tGetter = Env.CallbackMap<_TGetterFn>()
+    public typealias _TSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _tSetter = Env.CallbackMap<_TSetterFn>()
+    public typealias _UGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _uGetter = Env.CallbackMap<_UGetterFn>()
+    public typealias _USetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _uSetter = Env.CallbackMap<_USetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             a: try Swift.String.consumeIota(
                 try env.check { exn in _aGetter[env](value, exn) },
@@ -7967,9 +8982,9 @@ extension TestAPI.Structs.TwentyOneItemStruct: FishyJoesIotaRuntime.IotaMutator 
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.a, env: env),
                 try Swift.String.toIota(value.b, env: env),
                 try Swift.String.toIota(value.c, env: env),
@@ -7996,7 +9011,7 @@ extension TestAPI.Structs.TwentyOneItemStruct: FishyJoesIotaRuntime.IotaMutator 
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _aSetter[env](
             this,
             try Swift.String.toIota(value.a, env: env),
@@ -8111,10 +9126,10 @@ extension TestAPI.Structs.TwentyOneItemStruct: FishyJoesIotaRuntime.IotaMutator 
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_defaultExercise6")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_defaultExercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8134,10 +9149,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_defaultExercise6(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise0")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise0(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction0Converter<Swift.Int>.peekIota(fn, env: env)
@@ -8157,10 +9172,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise0(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise1")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise1(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction1Converter<Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8180,10 +9195,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise1(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise2")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise2(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.peekIota(fn, env: env)
@@ -8203,10 +9218,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise2(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise3")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise3(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.peekIota(fn, env: env)
@@ -8226,10 +9241,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise3(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise4")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise4(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.peekIota(fn, env: env)
@@ -8249,10 +9264,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise4(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise5")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise5(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.peekIota(fn, env: env)
@@ -8272,10 +9287,10 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise5(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise6")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8295,9 +9310,9 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_exercise6(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_thunkTwiceMaker")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_thunkTwiceMaker(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thunk: AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8316,8 +9331,8 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_thunkTwiceMaker(
 @_cdecl("__iota_TestAPI_TestAsyncForeignSideFunctionsStruct_witness")
 public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_witness(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8334,28 +9349,28 @@ public func __iota_TestAPI_TestAsyncForeignSideFunctionsStruct_witness(
 @_cdecl("TestAPI_TestAsyncForeignSideFunctionsStruct_setup")
 public func TestAPI_TestAsyncForeignSideFunctionsStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._ConstructorMethod,
-    _ const42Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType,
-    _ iabsGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _ intComposeGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _ add3ThingsGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _ makeListGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _ fifthThingGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _ sixGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _ willThrowGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType,
-    _ exercise0FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction0Converter<Swift.Int>, Swift.String>.CType,
-    _ exercise1FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, Swift.String>.CType,
-    _ exercise2FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>, Swift.String>.CType,
-    _ exercise3FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>, Swift.String>.CType,
-    _ exercise4FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>, Swift.String>.CType,
-    _ exercise5FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>, Swift.String>.CType,
-    _ exercise6FunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>, Swift.String>.CType,
-    _ thunkTwiceMakerFunGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Function1Converter<AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>, AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>>.CType,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._ConstructorFn,
+    const42Getter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Const42GetterFn,
+    iabsGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._IabsGetterFn,
+    intComposeGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._IntComposeGetterFn,
+    add3ThingsGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Add3ThingsGetterFn,
+    makeListGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._MakeListGetterFn,
+    fifthThingGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._FifthThingGetterFn,
+    sixGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._SixGetterFn,
+    willThrowGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._WillThrowGetterFn,
+    exercise0FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise0FunGetterFn,
+    exercise1FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise1FunGetterFn,
+    exercise2FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise2FunGetterFn,
+    exercise3FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise3FunGetterFn,
+    exercise4FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise4FunGetterFn,
+    exercise5FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise5FunGetterFn,
+    exercise6FunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._Exercise6FunGetterFn,
+    thunkTwiceMakerFunGetter: @escaping TestAPI.TestAsyncForeignSideFunctionsStruct._ThunkTwiceMakerFunGetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.TestAsyncForeignSideFunctionsStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.TestAsyncForeignSideFunctionsStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.TestAsyncForeignSideFunctionsStruct._constructor.isInitialized(env) { return }
+    TestAPI.TestAsyncForeignSideFunctionsStruct._constructor[env] = constructor
     TestAPI.TestAsyncForeignSideFunctionsStruct._const42Getter[env] = const42Getter
     TestAPI.TestAsyncForeignSideFunctionsStruct._iabsGetter[env] = iabsGetter
     TestAPI.TestAsyncForeignSideFunctionsStruct._intComposeGetter[env] = intComposeGetter
@@ -8375,23 +9390,7 @@ public func TestAPI_TestAsyncForeignSideFunctionsStruct_setup(
 }
 
 extension TestAPI.TestAsyncForeignSideFunctionsStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _const42Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType>()
-    fileprivate static let _iabsGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType>()
-    fileprivate static let _intComposeGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType>()
-    fileprivate static let _add3ThingsGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType>()
-    fileprivate static let _makeListGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType>()
-    fileprivate static let _fifthThingGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType>()
-    fileprivate static let _sixGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType>()
-    fileprivate static let _willThrowGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType>()
-    fileprivate static let _exercise0FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction0Converter<Swift.Int>, Swift.String>.CType>()
-    fileprivate static let _exercise1FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, Swift.String>.CType>()
-    fileprivate static let _exercise2FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>, Swift.String>.CType>()
-    fileprivate static let _exercise3FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>, Swift.String>.CType>()
-    fileprivate static let _exercise4FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>, Swift.String>.CType>()
-    fileprivate static let _exercise5FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>, Swift.String>.CType>()
-    fileprivate static let _exercise6FunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>, Swift.String>.CType>()
-    fileprivate static let _thunkTwiceMakerFunGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Function1Converter<AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>, AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>>.CType>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         AsyncFunction0Converter<Swift.Int>.CType,
         AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
         Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
@@ -8408,11 +9407,91 @@ extension TestAPI.TestAsyncForeignSideFunctionsStruct: FishyJoesIotaRuntime.Iota
         AsyncFunction1Converter<AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>, Swift.String>.CType,
         AsyncFunction1Converter<AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>, Swift.String>.CType,
         Function1Converter<AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>, AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>>.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _Const42GetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction0Converter<Swift.Int>.CType
+    fileprivate static let _const42Getter = Env.CallbackMap<_Const42GetterFn>()
+    public typealias _IabsGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType
+    fileprivate static let _iabsGetter = Env.CallbackMap<_IabsGetterFn>()
+    public typealias _IntComposeGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType
+    fileprivate static let _intComposeGetter = Env.CallbackMap<_IntComposeGetterFn>()
+    public typealias _Add3ThingsGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType
+    fileprivate static let _add3ThingsGetter = Env.CallbackMap<_Add3ThingsGetterFn>()
+    public typealias _MakeListGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType
+    fileprivate static let _makeListGetter = Env.CallbackMap<_MakeListGetterFn>()
+    public typealias _FifthThingGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType
+    fileprivate static let _fifthThingGetter = Env.CallbackMap<_FifthThingGetterFn>()
+    public typealias _SixGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType
+    fileprivate static let _sixGetter = Env.CallbackMap<_SixGetterFn>()
+    public typealias _WillThrowGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction0Converter<Swift.Int>.CType
+    fileprivate static let _willThrowGetter = Env.CallbackMap<_WillThrowGetterFn>()
+    public typealias _Exercise0FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction0Converter<Swift.Int>, Swift.String>.CType
+    fileprivate static let _exercise0FunGetter = Env.CallbackMap<_Exercise0FunGetterFn>()
+    public typealias _Exercise1FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, Swift.String>.CType
+    fileprivate static let _exercise1FunGetter = Env.CallbackMap<_Exercise1FunGetterFn>()
+    public typealias _Exercise2FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>, Swift.String>.CType
+    fileprivate static let _exercise2FunGetter = Env.CallbackMap<_Exercise2FunGetterFn>()
+    public typealias _Exercise3FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>, Swift.String>.CType
+    fileprivate static let _exercise3FunGetter = Env.CallbackMap<_Exercise3FunGetterFn>()
+    public typealias _Exercise4FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>, Swift.String>.CType
+    fileprivate static let _exercise4FunGetter = Env.CallbackMap<_Exercise4FunGetterFn>()
+    public typealias _Exercise5FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>, Swift.String>.CType
+    fileprivate static let _exercise5FunGetter = Env.CallbackMap<_Exercise5FunGetterFn>()
+    public typealias _Exercise6FunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> AsyncFunction1Converter<AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>, Swift.String>.CType
+    fileprivate static let _exercise6FunGetter = Env.CallbackMap<_Exercise6FunGetterFn>()
+    public typealias _ThunkTwiceMakerFunGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Function1Converter<AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>, AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>>.CType
+    fileprivate static let _thunkTwiceMakerFunGetter = Env.CallbackMap<_ThunkTwiceMakerFunGetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             const42: try AsyncFunction0Converter<Swift.Int>.consumeIota(
                 try env.check { exn in _const42Getter[env](value, exn) },
@@ -8481,9 +9560,9 @@ extension TestAPI.TestAsyncForeignSideFunctionsStruct: FishyJoesIotaRuntime.Iota
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try AsyncFunction0Converter<Swift.Int>.toIota(value.const42, env: env),
                 try AsyncFunction1Converter<Swift.Int, Swift.Int>.toIota(value.iabs, env: env),
                 try Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.toIota(value.intCompose, env: env),
@@ -8505,7 +9584,7 @@ extension TestAPI.TestAsyncForeignSideFunctionsStruct: FishyJoesIotaRuntime.Iota
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -8515,8 +9594,8 @@ extension TestAPI.TestAsyncForeignSideFunctionsStruct: FishyJoesIotaRuntime.Iota
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_add3Things")
 public func __iota_get_TestAPI_TestAsyncFunctions_add3Things(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8530,8 +9609,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_add3Things(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_const42")
 public func __iota_get_TestAPI_TestAsyncFunctions_const42(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8545,10 +9624,10 @@ public func __iota_get_TestAPI_TestAsyncFunctions_const42(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_defaultExercise6")
 public func __iota_TestAPI_TestAsyncFunctions_defaultExercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8569,10 +9648,10 @@ public func __iota_TestAPI_TestAsyncFunctions_defaultExercise6(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise0")
 public func __iota_TestAPI_TestAsyncFunctions_exercise0(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction0Converter<Swift.Int>.peekIota(fn, env: env)
@@ -8592,10 +9671,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise0(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise1")
 public func __iota_TestAPI_TestAsyncFunctions_exercise1(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction1Converter<Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8615,10 +9694,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise1(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise2")
 public func __iota_TestAPI_TestAsyncFunctions_exercise2(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.peekIota(fn, env: env)
@@ -8638,10 +9717,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise2(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise3")
 public func __iota_TestAPI_TestAsyncFunctions_exercise3(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.peekIota(fn, env: env)
@@ -8661,10 +9740,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise3(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise4")
 public func __iota_TestAPI_TestAsyncFunctions_exercise4(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.peekIota(fn, env: env)
@@ -8684,10 +9763,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise4(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise5")
 public func __iota_TestAPI_TestAsyncFunctions_exercise5(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.peekIota(fn, env: env)
@@ -8707,10 +9786,10 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise5(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_exercise6")
 public func __iota_TestAPI_TestAsyncFunctions_exercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -8730,8 +9809,8 @@ public func __iota_TestAPI_TestAsyncFunctions_exercise6(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_fifthThing")
 public func __iota_get_TestAPI_TestAsyncFunctions_fifthThing(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8745,8 +9824,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_fifthThing(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_iabs")
 public func __iota_get_TestAPI_TestAsyncFunctions_iabs(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8760,8 +9839,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_iabs(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_intCompose")
 public func __iota_get_TestAPI_TestAsyncFunctions_intCompose(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8775,8 +9854,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_intCompose(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_makeList")
 public func __iota_get_TestAPI_TestAsyncFunctions_makeList(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8790,8 +9869,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_makeList(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_six")
 public func __iota_get_TestAPI_TestAsyncFunctions_six(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8805,9 +9884,9 @@ public func __iota_get_TestAPI_TestAsyncFunctions_six(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_thunkTwiceMaker")
 public func __iota_TestAPI_TestAsyncFunctions_thunkTwiceMaker(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thunk: AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8826,8 +9905,8 @@ public func __iota_TestAPI_TestAsyncFunctions_thunkTwiceMaker(
 @_cdecl("__iota_get_TestAPI_TestAsyncFunctions_willThrow")
 public func __iota_get_TestAPI_TestAsyncFunctions_willThrow(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -8841,8 +9920,8 @@ public func __iota_get_TestAPI_TestAsyncFunctions_willThrow(
 @_cdecl("__iota_TestAPI_TestAsyncFunctions_witness")
 public func __iota_TestAPI_TestAsyncFunctions_witness(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9080,65 +10159,26 @@ struct _IotaTestAsyncFunctions: TestAPI.TestAsyncFunctions {
 @_cdecl("TestAPI_CommonInterface__TestAsyncFunctionsConverter_setup")
 public func TestAPI_CommonInterface__TestAsyncFunctionsConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestAsyncFunctionsConverter._ConstructorMethod,
-    _ add3ThingsGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _ const42Getter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType,
-    _ fifthThingGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _ iabsGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _ intComposeGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _ makeListGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _ sixGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _ willThrowGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType,
-    _ exercise0: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction0Converter<Swift.Int>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise1: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise2: @escaping @convention(c) (
-        foreignObject,
-        Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise3: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise4: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise5: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ exercise6: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ thunkTwiceMaker: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-        _ exn: foreignOutExn
-    ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _ defaultExercise6: @escaping @convention(c) (
-        foreignObject,
-        AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ witness: @escaping @convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
-    ) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestAsyncFunctionsConverter._ConstructorMethod,
+    add3ThingsGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
+    const42Getter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction0Converter<Swift.Int>.CType,
+    fifthThingGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
+    iabsGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
+    intComposeGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
+    makeListGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
+    sixGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
+    willThrowGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction0Converter<Swift.Int>.CType,
+    exercise0: @escaping @convention(c) (HostObject, AsyncFunction0Converter<Swift.Int>.CType, OutHostException) -> Swift.String.CType,
+    exercise1: @escaping @convention(c) (HostObject, AsyncFunction1Converter<Swift.Int, Swift.Int>.CType, OutHostException) -> Swift.String.CType,
+    exercise2: @escaping @convention(c) (HostObject, Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType, OutHostException) -> Swift.String.CType,
+    exercise3: @escaping @convention(c) (HostObject, AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType, OutHostException) -> Swift.String.CType,
+    exercise4: @escaping @convention(c) (HostObject, AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType, OutHostException) -> Swift.String.CType,
+    exercise5: @escaping @convention(c) (HostObject, AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType, OutHostException) -> Swift.String.CType,
+    exercise6: @escaping @convention(c) (HostObject, AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType, OutHostException) -> Swift.String.CType,
+    thunkTwiceMaker: @escaping @convention(c) (HostObject, AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType, OutHostException) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
+    defaultExercise6: @escaping @convention(c) (HostObject, AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType, OutHostException) -> Swift.String.CType,
+    witness: @escaping @convention(c) (HostObject, OutHostException) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestAsyncFunctionsConverter._constructorMethod.isInitialized(env) { return }
@@ -9164,71 +10204,71 @@ public func TestAPI_CommonInterface__TestAsyncFunctionsConverter_setup(
 }
 
 extension TestAPI_CommonInterface._TestAsyncFunctionsConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _add3ThingsGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType>()
-    fileprivate static let _const42Getter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType>()
-    fileprivate static let _fifthThingGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType>()
-    fileprivate static let _iabsGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType>()
-    fileprivate static let _intComposeGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType>()
-    fileprivate static let _makeListGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType>()
-    fileprivate static let _sixGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType>()
-    fileprivate static let _willThrowGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> AsyncFunction0Converter<Swift.Int>.CType>()
+    fileprivate static let _add3ThingsGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType>()
+    fileprivate static let _const42Getter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction0Converter<Swift.Int>.CType>()
+    fileprivate static let _fifthThingGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType>()
+    fileprivate static let _iabsGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType>()
+    fileprivate static let _intComposeGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType>()
+    fileprivate static let _makeListGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType>()
+    fileprivate static let _sixGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType>()
+    fileprivate static let _willThrowGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> AsyncFunction0Converter<Swift.Int>.CType>()
     fileprivate static let _exercise0 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction0Converter<Swift.Int>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise1 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise2 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise3 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise4 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise5 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _exercise6 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _thunkTwiceMaker = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType>()
     fileprivate static let _defaultExercise6 = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _witness = Env.CallbackMap<@convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
+        HostObject,
+        _ exn: OutHostException
     ) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -9238,7 +10278,7 @@ extension TestAPI_CommonInterface._TestAsyncFunctionsConverter: FishyJoesIotaRun
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -9254,8 +10294,8 @@ extension TestAPI_CommonInterface._TestAsyncFunctionsConverter: FishyJoesIotaRun
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_add3Things")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_add3Things(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9269,8 +10309,8 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_add3Things(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_const42")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_const42(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9284,10 +10324,10 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_const42(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_defaultExercise6")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_defaultExercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -9307,10 +10347,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_defaultExercise6(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise0")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise0(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction0Converter<Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction0Converter<Swift.Int>.peekIota(fn, env: env)
@@ -9330,10 +10370,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise0(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise1")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise1(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction1Converter<Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction1Converter<Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -9353,10 +10393,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise1(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise2")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise2(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.peekIota(fn, env: env)
@@ -9376,10 +10416,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise2(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise3")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise3(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction3Converter<Swift.Float, Swift.Double, Swift.Int, Swift.Double>.peekIota(fn, env: env)
@@ -9399,10 +10439,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise3(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise4")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise4(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.peekIota(fn, env: env)
@@ -9422,10 +10462,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise4(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise5")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise5(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.peekIota(fn, env: env)
@@ -9445,10 +10485,10 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise5(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise6")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise6(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fn: AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType,
-    _exn: foreignOutExn
-) -> foreignObject {
+    _exn: OutHostException
+) -> HostObject {
     let env = Env(envRef)
     return env.catching(to: _exn) {
         let fn = try AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.peekIota(fn, env: env)
@@ -9468,8 +10508,8 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_exercise6(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_fifthThing")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_fifthThing(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction5Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, AsyncFunction0Converter<Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9483,8 +10523,8 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_fifthThing(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_iabs")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_iabs(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction1Converter<Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9498,7 +10538,7 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_iabs(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_init")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_init(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.TestAsyncSwiftSideFunctionsClass.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9516,8 +10556,8 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_init(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_intCompose")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_intCompose(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Function2Converter<AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>, AsyncFunction1Converter<Swift.Int, Swift.Int>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9531,8 +10571,8 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_intCompose(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_makeList")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_makeList(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction4Converter<Swift.String, Swift.String, Swift.String, Swift.String, ArrayConverter<Swift.String>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9546,8 +10586,8 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_makeList(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_six")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_six(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction6Converter<Swift.String, Swift.Int, Swift.Double, Swift.String, AsyncFunction0Converter<Swift.Int>, Swift.Int, Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9561,9 +10601,9 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_six(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_thunkTwiceMaker")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_thunkTwiceMaker(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thunk: AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<FishyJoesCommonRuntime.VoidConverter>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9582,8 +10622,8 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_thunkTwiceMaker(
 @_cdecl("__iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_willThrow")
 public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_willThrow(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AsyncFunction0Converter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9597,8 +10637,8 @@ public func __iota_get_TestAPI_TestAsyncSwiftSideFunctionsClass_willThrow(
 @_cdecl("__iota_TestAPI_TestAsyncSwiftSideFunctionsClass_witness")
 public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_witness(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> TestAPI_CommonInterface._TestAsyncFunctionsConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9615,8 +10655,8 @@ public func __iota_TestAPI_TestAsyncSwiftSideFunctionsClass_witness(
 @_cdecl("TestAPI_TestAsyncSwiftSideFunctionsClass_setup")
 public func TestAPI_TestAsyncSwiftSideFunctionsClass_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.TestAsyncSwiftSideFunctionsClass._constructorMethod.isInitialized(env) { return }
@@ -9624,13 +10664,13 @@ public func TestAPI_TestAsyncSwiftSideFunctionsClass_setup(
 }
 
 extension TestAPI.TestAsyncSwiftSideFunctionsClass: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.TestAsyncSwiftSideFunctionsClass {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.TestAsyncSwiftSideFunctionsClass {
         try Box<TestAPI.TestAsyncSwiftSideFunctionsClass>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.TestAsyncSwiftSideFunctionsClass, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.TestAsyncSwiftSideFunctionsClass, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
@@ -9642,8 +10682,8 @@ extension TestAPI.TestAsyncSwiftSideFunctionsClass: FishyJoesIotaRuntime.IotaRef
 @_cdecl("__iota__default_TestAPI_TestDefaultComputedProperties_noot")
 public func __iota__default_TestAPI_TestDefaultComputedProperties_noot(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9657,8 +10697,8 @@ public func __iota__default_TestAPI_TestDefaultComputedProperties_noot(
 @_cdecl("__iota__default_TestAPI_TestDefaultComputedProperties_plutonic")
 public func __iota__default_TestAPI_TestDefaultComputedProperties_plutonic(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9697,10 +10737,10 @@ struct _IotaTestDefaultComputedProperties: TestAPI.TestDefaultComputedProperties
 @_cdecl("TestAPI_CommonInterface__TestDefaultComputedPropertiesConverter_setup")
 public func TestAPI_CommonInterface__TestDefaultComputedPropertiesConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestDefaultComputedPropertiesConverter._ConstructorMethod,
-    _ nootGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ plutoGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestDefaultComputedPropertiesConverter._ConstructorMethod,
+    nootGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.Int.CType,
+    plutoGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestDefaultComputedPropertiesConverter._constructorMethod.isInitialized(env) { return }
@@ -9710,16 +10750,16 @@ public func TestAPI_CommonInterface__TestDefaultComputedPropertiesConverter_setu
 }
 
 extension TestAPI_CommonInterface._TestDefaultComputedPropertiesConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _nootGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
-    fileprivate static let _plutoGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
+    fileprivate static let _nootGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.Int.CType>()
+    fileprivate static let _plutoGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -9729,7 +10769,7 @@ extension TestAPI_CommonInterface._TestDefaultComputedPropertiesConverter: Fishy
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -9747,7 +10787,7 @@ public func __iota_TestAPI_TestDefaultComputedPropertiesClass_init(
     envRef: EnvRef,
     spam: Swift.Bool.CType,
     noot: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.TestDefaultComputedPropertiesClass.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9767,8 +10807,8 @@ public func __iota_TestAPI_TestDefaultComputedPropertiesClass_init(
 @_cdecl("__iota_get_TestAPI_TestDefaultComputedPropertiesClass_noot")
 public func __iota_get_TestAPI_TestDefaultComputedPropertiesClass_noot(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9778,9 +10818,9 @@ public func __iota_get_TestAPI_TestDefaultComputedPropertiesClass_noot(
 @_cdecl("__iota_set_TestAPI_TestDefaultComputedPropertiesClass_noot")
 public func __iota_set_TestAPI_TestDefaultComputedPropertiesClass_noot(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.Int.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -9796,8 +10836,8 @@ public func __iota_set_TestAPI_TestDefaultComputedPropertiesClass_noot(
 @_cdecl("__iota__default_TestAPI_TestDefaultComputedPropertiesClass_plutonic")
 public func __iota__default_TestAPI_TestDefaultComputedPropertiesClass_plutonic(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9811,8 +10851,8 @@ public func __iota__default_TestAPI_TestDefaultComputedPropertiesClass_plutonic(
 @_cdecl("__iota_get_TestAPI_TestDefaultComputedPropertiesClass_spam")
 public func __iota_get_TestAPI_TestDefaultComputedPropertiesClass_spam(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9822,9 +10862,9 @@ public func __iota_get_TestAPI_TestDefaultComputedPropertiesClass_spam(
 @_cdecl("__iota_set_TestAPI_TestDefaultComputedPropertiesClass_spam")
 public func __iota_set_TestAPI_TestDefaultComputedPropertiesClass_spam(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -9839,8 +10879,8 @@ public func __iota_set_TestAPI_TestDefaultComputedPropertiesClass_spam(
 @_cdecl("TestAPI_TestDefaultComputedPropertiesClass_setup")
 public func TestAPI_TestDefaultComputedPropertiesClass_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.TestDefaultComputedPropertiesClass._constructorMethod.isInitialized(env) { return }
@@ -9848,13 +10888,13 @@ public func TestAPI_TestDefaultComputedPropertiesClass_setup(
 }
 
 extension TestAPI.TestDefaultComputedPropertiesClass: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.TestDefaultComputedPropertiesClass {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.TestDefaultComputedPropertiesClass {
         try Box<TestAPI.TestDefaultComputedPropertiesClass>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.TestDefaultComputedPropertiesClass, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.TestDefaultComputedPropertiesClass, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
@@ -9866,8 +10906,8 @@ extension TestAPI.TestDefaultComputedPropertiesClass: FishyJoesIotaRuntime.IotaR
 @_cdecl("__iota_get_TestAPI_TestDefaultComputedPropertiesEnum_noot")
 public func __iota_get_TestAPI_TestDefaultComputedPropertiesEnum_noot(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9881,8 +10921,8 @@ public func __iota_get_TestAPI_TestDefaultComputedPropertiesEnum_noot(
 @_cdecl("__iota__default_TestAPI_TestDefaultComputedPropertiesEnum_plutonic")
 public func __iota__default_TestAPI_TestDefaultComputedPropertiesEnum_plutonic(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9896,8 +10936,8 @@ public func __iota__default_TestAPI_TestDefaultComputedPropertiesEnum_plutonic(
 @_cdecl("__iota_get_TestAPI_TestDefaultComputedPropertiesEnum_spam")
 public func __iota_get_TestAPI_TestDefaultComputedPropertiesEnum_spam(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9911,46 +10951,48 @@ public func __iota_get_TestAPI_TestDefaultComputedPropertiesEnum_spam(
 public func TestAPI_TestDefaultComputedPropertiesEnum_setup(
     envRef: EnvRef,
     discriminator: @escaping TestAPI.TestDefaultComputedPropertiesEnum.Discriminator,
-    qux_constructor: @escaping TestAPI.TestDefaultComputedPropertiesEnum.Qux_constructor,
-    qux_extractor: @escaping TestAPI.TestDefaultComputedPropertiesEnum.Qux_extractor
+    quxConstructor: @escaping TestAPI.TestDefaultComputedPropertiesEnum.QuxConstructor,
+    quxExtractor: @escaping TestAPI.TestDefaultComputedPropertiesEnum.QuxExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     TestAPI.TestDefaultComputedPropertiesEnum.discriminator[env] = discriminator
-    TestAPI.TestDefaultComputedPropertiesEnum.qux_constructor[env] = qux_constructor
-    TestAPI.TestDefaultComputedPropertiesEnum.qux_extractor[env] = qux_extractor
+    TestAPI.TestDefaultComputedPropertiesEnum.quxConstructor[env] = quxConstructor
+    TestAPI.TestDefaultComputedPropertiesEnum.quxExtractor[env] = quxExtractor
+    outExn.pointee = nil
 }
 
 extension TestAPI.TestDefaultComputedPropertiesEnum: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Qux_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let qux_constructor = Env.CallbackMap<Qux_constructor>()
-    public typealias Qux_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    public typealias QuxConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let quxConstructor = Env.CallbackMap<QuxConstructor>()
+    public typealias QuxExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let qux_extractor = Env.CallbackMap<Qux_extractor>()
+    fileprivate static let quxExtractor = Env.CallbackMap<QuxExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
-            try env.check { exn in qux_extractor[env](value, exn) }
+            try env.check { exn in quxExtractor[env](value, exn) }
             return Self.qux
         case let disc:
             fatalError("bad discriminator value \(disc) encountered for type \(self)")
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case qux:
             return try env.check { exn in
-                return qux_constructor[env](
+                return quxConstructor[env](
                     exn
                 )
             }
@@ -9964,8 +11006,8 @@ extension TestAPI.TestDefaultComputedPropertiesEnum: FishyJoesIotaRuntime.IotaCo
 @_cdecl("__iota__default_TestAPI_TestDefaultComputedPropertiesStruct_plutonic")
 public func __iota__default_TestAPI_TestDefaultComputedPropertiesStruct_plutonic(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -9978,16 +11020,16 @@ public func __iota__default_TestAPI_TestDefaultComputedPropertiesStruct_plutonic
 @_cdecl("TestAPI_TestDefaultComputedPropertiesStruct_setup")
 public func TestAPI_TestDefaultComputedPropertiesStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.TestDefaultComputedPropertiesStruct._ConstructorMethod,
-    _ spamGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType,
-    _ spamSetter: @escaping @convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void,
-    _ nootGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ nootSetter: @escaping @convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.TestDefaultComputedPropertiesStruct._ConstructorFn,
+    spamGetter: @escaping TestAPI.TestDefaultComputedPropertiesStruct._SpamGetterFn,
+    spamSetter: @escaping TestAPI.TestDefaultComputedPropertiesStruct._SpamSetterFn,
+    nootGetter: @escaping TestAPI.TestDefaultComputedPropertiesStruct._NootGetterFn,
+    nootSetter: @escaping TestAPI.TestDefaultComputedPropertiesStruct._NootSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.TestDefaultComputedPropertiesStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.TestDefaultComputedPropertiesStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.TestDefaultComputedPropertiesStruct._constructor.isInitialized(env) { return }
+    TestAPI.TestDefaultComputedPropertiesStruct._constructor[env] = constructor
     TestAPI.TestDefaultComputedPropertiesStruct._spamGetter[env] = spamGetter
     TestAPI.TestDefaultComputedPropertiesStruct._spamSetter[env] = spamSetter
     TestAPI.TestDefaultComputedPropertiesStruct._nootGetter[env] = nootGetter
@@ -9995,18 +11037,36 @@ public func TestAPI_TestDefaultComputedPropertiesStruct_setup(
 }
 
 extension TestAPI.TestDefaultComputedPropertiesStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _spamGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Bool.CType>()
-    fileprivate static let _spamSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Bool.CType, _ exn: foreignOutExn) -> Void>()
-    fileprivate static let _nootGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
-    fileprivate static let _nootSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.Bool.CType,
         Swift.Int.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _SpamGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Bool.CType
+    fileprivate static let _spamGetter = Env.CallbackMap<_SpamGetterFn>()
+    public typealias _SpamSetterFn = @convention(c) (
+        HostObject,
+        Swift.Bool.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _spamSetter = Env.CallbackMap<_SpamSetterFn>()
+    public typealias _NootGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int.CType
+    fileprivate static let _nootGetter = Env.CallbackMap<_NootGetterFn>()
+    public typealias _NootSetterFn = @convention(c) (
+        HostObject,
+        Swift.Int.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _nootSetter = Env.CallbackMap<_NootSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             spam: try Swift.Bool.consumeIota(
                 try env.check { exn in _spamGetter[env](value, exn) },
@@ -10019,9 +11079,9 @@ extension TestAPI.TestDefaultComputedPropertiesStruct: FishyJoesIotaRuntime.Iota
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.Bool.toIota(value.spam, env: env),
                 try Swift.Int.toIota(value.noot, env: env),
                 exn
@@ -10029,7 +11089,7 @@ extension TestAPI.TestDefaultComputedPropertiesStruct: FishyJoesIotaRuntime.Iota
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _spamSetter[env](
             this,
             try Swift.Bool.toIota(value.spam, env: env),
@@ -10049,8 +11109,8 @@ extension TestAPI.TestDefaultComputedPropertiesStruct: FishyJoesIotaRuntime.Iota
 @_cdecl("__iota_get_TestAPI_TestDifferingExportNameProtocol_tata")
 public func __iota_get_TestAPI_TestDifferingExportNameProtocol_tata(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10078,9 +11138,9 @@ struct _IotaTestDifferingExportNameProtocol: TestAPI.TestDifferingExportNameProt
 @_cdecl("TestAPI_CommonInterface__TestDifferingExportNameProtocolConverter_setup")
 public func TestAPI_CommonInterface__TestDifferingExportNameProtocolConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter._ConstructorMethod,
-    _ tataGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter._ConstructorMethod,
+    tataGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.Int.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter._constructorMethod.isInitialized(env) { return }
@@ -10089,15 +11149,15 @@ public func TestAPI_CommonInterface__TestDifferingExportNameProtocolConverter_se
 }
 
 extension TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _tataGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
+    fileprivate static let _tataGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.Int.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -10107,7 +11167,7 @@ extension TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter: Fis
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -10122,28 +11182,37 @@ extension TestAPI_CommonInterface._TestDifferingExportNameProtocolConverter: Fis
 @_cdecl("TestAPI_TestDifferingExportNameStruct_setup")
 public func TestAPI_TestDifferingExportNameStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.TestDifferingExportNameStruct._ConstructorMethod,
-    _ tataGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType,
-    _ tataSetter: @escaping @convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.TestDifferingExportNameStruct._ConstructorFn,
+    tataGetter: @escaping TestAPI.TestDifferingExportNameStruct._TataGetterFn,
+    tataSetter: @escaping TestAPI.TestDifferingExportNameStruct._TataSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.TestDifferingExportNameStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.TestDifferingExportNameStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.TestDifferingExportNameStruct._constructor.isInitialized(env) { return }
+    TestAPI.TestDifferingExportNameStruct._constructor[env] = constructor
     TestAPI.TestDifferingExportNameStruct._tataGetter[env] = tataGetter
     TestAPI.TestDifferingExportNameStruct._tataSetter[env] = tataSetter
 }
 
 extension TestAPI.TestDifferingExportNameStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _tataGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.Int.CType>()
-    fileprivate static let _tataSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.Int.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.Int.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _TataGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int.CType
+    fileprivate static let _tataGetter = Env.CallbackMap<_TataGetterFn>()
+    public typealias _TataSetterFn = @convention(c) (
+        HostObject,
+        Swift.Int.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _tataSetter = Env.CallbackMap<_TataSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             tata: try Swift.Int.consumeIota(
                 try env.check { exn in _tataGetter[env](value, exn) },
@@ -10152,16 +11221,16 @@ extension TestAPI.TestDifferingExportNameStruct: FishyJoesIotaRuntime.IotaMutato
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.Int.toIota(value.tata, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _tataSetter[env](
             this,
             try Swift.Int.toIota(value.tata, env: env),
@@ -10176,8 +11245,8 @@ extension TestAPI.TestDifferingExportNameStruct: FishyJoesIotaRuntime.IotaMutato
 @_cdecl("__iota_get_TestAPI_TestLeadingUnderscoredProp__leadingUnderscoreProp")
 public func __iota_get_TestAPI_TestLeadingUnderscoredProp__leadingUnderscoreProp(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10205,9 +11274,9 @@ struct _IotaTestLeadingUnderscoredProp: TestAPI.TestLeadingUnderscoredProp {
 @_cdecl("TestAPI_CommonInterface__TestLeadingUnderscoredPropConverter_setup")
 public func TestAPI_CommonInterface__TestLeadingUnderscoredPropConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter._ConstructorMethod,
-    _ _leadingUnderscorePropGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter._ConstructorMethod,
+    _leadingUnderscorePropGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter._constructorMethod.isInitialized(env) { return }
@@ -10216,15 +11285,15 @@ public func TestAPI_CommonInterface__TestLeadingUnderscoredPropConverter_setup(
 }
 
 extension TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let __leadingUnderscorePropGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
+    fileprivate static let __leadingUnderscorePropGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -10234,7 +11303,7 @@ extension TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter: FishyJoe
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -10249,28 +11318,37 @@ extension TestAPI_CommonInterface._TestLeadingUnderscoredPropConverter: FishyJoe
 @_cdecl("TestAPI_TestLeadingUnderscoredPropStruct_setup")
 public func TestAPI_TestLeadingUnderscoredPropStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.TestLeadingUnderscoredPropStruct._ConstructorMethod,
-    _ _leadingUnderscorePropGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ _leadingUnderscorePropSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.TestLeadingUnderscoredPropStruct._ConstructorFn,
+    _leadingUnderscorePropGetter: @escaping TestAPI.TestLeadingUnderscoredPropStruct.__leadingUnderscorePropGetterFn,
+    _leadingUnderscorePropSetter: @escaping TestAPI.TestLeadingUnderscoredPropStruct.__leadingUnderscorePropSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.TestLeadingUnderscoredPropStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.TestLeadingUnderscoredPropStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.TestLeadingUnderscoredPropStruct._constructor.isInitialized(env) { return }
+    TestAPI.TestLeadingUnderscoredPropStruct._constructor[env] = constructor
     TestAPI.TestLeadingUnderscoredPropStruct.__leadingUnderscorePropGetter[env] = _leadingUnderscorePropGetter
     TestAPI.TestLeadingUnderscoredPropStruct.__leadingUnderscorePropSetter[env] = _leadingUnderscorePropSetter
 }
 
 extension TestAPI.TestLeadingUnderscoredPropStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let __leadingUnderscorePropGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let __leadingUnderscorePropSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias __leadingUnderscorePropGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let __leadingUnderscorePropGetter = Env.CallbackMap<__leadingUnderscorePropGetterFn>()
+    public typealias __leadingUnderscorePropSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let __leadingUnderscorePropSetter = Env.CallbackMap<__leadingUnderscorePropSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             _leadingUnderscoreProp: try Swift.String.consumeIota(
                 try env.check { exn in __leadingUnderscorePropGetter[env](value, exn) },
@@ -10279,16 +11357,16 @@ extension TestAPI.TestLeadingUnderscoredPropStruct: FishyJoesIotaRuntime.IotaMut
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value._leadingUnderscoreProp, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in __leadingUnderscorePropSetter[env](
             this,
             try Swift.String.toIota(value._leadingUnderscoreProp, env: env),
@@ -10303,8 +11381,8 @@ extension TestAPI.TestLeadingUnderscoredPropStruct: FishyJoesIotaRuntime.IotaMut
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_bar")
 public func __iota_TestAPI_TestMethodsProtocol_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10322,9 +11400,9 @@ public func __iota_TestAPI_TestMethodsProtocol_bar(
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_baz")
 public func __iota_TestAPI_TestMethodsProtocol_baz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     qux: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10343,8 +11421,8 @@ public func __iota_TestAPI_TestMethodsProtocol_baz(
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_foo")
 public func __iota_TestAPI_TestMethodsProtocol_foo(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10362,9 +11440,9 @@ public func __iota_TestAPI_TestMethodsProtocol_foo(
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_garply")
 public func __iota_TestAPI_TestMethodsProtocol_garply(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     _0: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10383,9 +11461,9 @@ public func __iota_TestAPI_TestMethodsProtocol_garply(
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_plugh")
 public func __iota_TestAPI_TestMethodsProtocol_plugh(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fred: Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10404,10 +11482,10 @@ public func __iota_TestAPI_TestMethodsProtocol_plugh(
 @_cdecl("__iota_TestAPI_TestMethodsProtocol_xyzzy")
 public func __iota_TestAPI_TestMethodsProtocol_xyzzy(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thud: Swift.Int.CType,
     grault: ArrayConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10507,37 +11585,14 @@ struct _IotaTestMethodsProtocol: TestAPI.TestMethodsProtocol {
 @_cdecl("TestAPI_CommonInterface__TestMethodsProtocolConverter_setup")
 public func TestAPI_CommonInterface__TestMethodsProtocolConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestMethodsProtocolConverter._ConstructorMethod,
-    _ foo: @escaping @convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
-    ) -> FishyJoesCommonRuntime.VoidConverter.CType,
-    _ bar: @escaping @convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
-    ) -> Swift.Bool.CType,
-    _ baz: @escaping @convention(c) (
-        foreignObject,
-        Swift.Bool.CType,
-        _ exn: foreignOutExn
-    ) -> FishyJoesCommonRuntime.VoidConverter.CType,
-    _ garply: @escaping @convention(c) (
-        foreignObject,
-        Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ xyzzy: @escaping @convention(c) (
-        foreignObject,
-        Swift.Int.CType,
-        ArrayConverter<Swift.Double>.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.String.CType,
-    _ plugh: @escaping @convention(c) (
-        foreignObject,
-        Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-        _ exn: foreignOutExn
-    ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestMethodsProtocolConverter._ConstructorMethod,
+    foo: @escaping @convention(c) (HostObject, OutHostException) -> FishyJoesCommonRuntime.VoidConverter.CType,
+    bar: @escaping @convention(c) (HostObject, OutHostException) -> Swift.Bool.CType,
+    baz: @escaping @convention(c) (HostObject, Swift.Bool.CType, OutHostException) -> FishyJoesCommonRuntime.VoidConverter.CType,
+    garply: @escaping @convention(c) (HostObject, Swift.String.CType, OutHostException) -> Swift.String.CType,
+    xyzzy: @escaping @convention(c) (HostObject, Swift.Int.CType, ArrayConverter<Swift.Double>.CType, OutHostException) -> Swift.String.CType,
+    plugh: @escaping @convention(c) (HostObject, Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType, OutHostException) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestMethodsProtocolConverter._constructorMethod.isInitialized(env) { return }
@@ -10551,43 +11606,43 @@ public func TestAPI_CommonInterface__TestMethodsProtocolConverter_setup(
 }
 
 extension TestAPI_CommonInterface._TestMethodsProtocolConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
     fileprivate static let _foo = Env.CallbackMap<@convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
+        HostObject,
+        _ exn: OutHostException
     ) -> FishyJoesCommonRuntime.VoidConverter.CType>()
     fileprivate static let _bar = Env.CallbackMap<@convention(c) (
-        foreignObject,
-        _ exn: foreignOutExn
+        HostObject,
+        _ exn: OutHostException
     ) -> Swift.Bool.CType>()
     fileprivate static let _baz = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.Bool.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> FishyJoesCommonRuntime.VoidConverter.CType>()
     fileprivate static let _garply = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.String.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _xyzzy = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Swift.Int.CType,
         ArrayConverter<Swift.Double>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.String.CType>()
     fileprivate static let _plugh = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -10597,7 +11652,7 @@ extension TestAPI_CommonInterface._TestMethodsProtocolConverter: FishyJoesIotaRu
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -10613,8 +11668,8 @@ extension TestAPI_CommonInterface._TestMethodsProtocolConverter: FishyJoesIotaRu
 @_cdecl("__iota_get_TestAPI_TestNonExportedProtocolEnum_fuga")
 public func __iota_get_TestAPI_TestNonExportedProtocolEnum_fuga(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10628,8 +11683,8 @@ public func __iota_get_TestAPI_TestNonExportedProtocolEnum_fuga(
 @_cdecl("__iota_TestAPI_TestNonExportedProtocolEnum_hoge")
 public func __iota_TestAPI_TestNonExportedProtocolEnum_hoge(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Double.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10647,46 +11702,48 @@ public func __iota_TestAPI_TestNonExportedProtocolEnum_hoge(
 public func TestAPI_TestNonExportedProtocolEnum_setup(
     envRef: EnvRef,
     discriminator: @escaping TestAPI.TestNonExportedProtocolEnum.Discriminator,
-    hogehoge_constructor: @escaping TestAPI.TestNonExportedProtocolEnum.Hogehoge_constructor,
-    hogehoge_extractor: @escaping TestAPI.TestNonExportedProtocolEnum.Hogehoge_extractor
+    hogehogeConstructor: @escaping TestAPI.TestNonExportedProtocolEnum.HogehogeConstructor,
+    hogehogeExtractor: @escaping TestAPI.TestNonExportedProtocolEnum.HogehogeExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     TestAPI.TestNonExportedProtocolEnum.discriminator[env] = discriminator
-    TestAPI.TestNonExportedProtocolEnum.hogehoge_constructor[env] = hogehoge_constructor
-    TestAPI.TestNonExportedProtocolEnum.hogehoge_extractor[env] = hogehoge_extractor
+    TestAPI.TestNonExportedProtocolEnum.hogehogeConstructor[env] = hogehogeConstructor
+    TestAPI.TestNonExportedProtocolEnum.hogehogeExtractor[env] = hogehogeExtractor
+    outExn.pointee = nil
 }
 
 extension TestAPI.TestNonExportedProtocolEnum: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Hogehoge_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let hogehoge_constructor = Env.CallbackMap<Hogehoge_constructor>()
-    public typealias Hogehoge_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    public typealias HogehogeConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let hogehogeConstructor = Env.CallbackMap<HogehogeConstructor>()
+    public typealias HogehogeExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let hogehoge_extractor = Env.CallbackMap<Hogehoge_extractor>()
+    fileprivate static let hogehogeExtractor = Env.CallbackMap<HogehogeExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
-            try env.check { exn in hogehoge_extractor[env](value, exn) }
+            try env.check { exn in hogehogeExtractor[env](value, exn) }
             return Self.hogehoge
         case let disc:
             fatalError("bad discriminator value \(disc) encountered for type \(self)")
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case hogehoge:
             return try env.check { exn in
-                return hogehoge_constructor[env](
+                return hogehogeConstructor[env](
                     exn
                 )
             }
@@ -10700,8 +11757,8 @@ extension TestAPI.TestNonExportedProtocolEnum: FishyJoesIotaRuntime.IotaConverte
 @_cdecl("__iota_get_TestAPI_TestOptionalsProtocol_flarp")
 public func __iota_get_TestAPI_TestOptionalsProtocol_flarp(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10715,9 +11772,9 @@ public func __iota_get_TestAPI_TestOptionalsProtocol_flarp(
 @_cdecl("__iota_TestAPI_TestOptionalsProtocol_spqr")
 public func __iota_TestAPI_TestOptionalsProtocol_spqr(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     pippo: TestAPI.AssociatedDataEnum.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10736,9 +11793,9 @@ public func __iota_TestAPI_TestOptionalsProtocol_spqr(
 @_cdecl("__iota_TestAPI_TestOptionalsProtocol_wombat")
 public func __iota_TestAPI_TestOptionalsProtocol_wombat(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     zxc: OptionalConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10797,19 +11854,11 @@ struct _IotaTestOptionalsProtocol: TestAPI.TestOptionalsProtocol {
 @_cdecl("TestAPI_CommonInterface__TestOptionalsProtocolConverter_setup")
 public func TestAPI_CommonInterface__TestOptionalsProtocolConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestOptionalsProtocolConverter._ConstructorMethod,
-    _ flarpGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.String>.CType,
-    _ wombat: @escaping @convention(c) (
-        foreignObject,
-        OptionalConverter<Swift.Int>.CType,
-        _ exn: foreignOutExn
-    ) -> OptionalConverter<Swift.Double>.CType,
-    _ spqr: @escaping @convention(c) (
-        foreignObject,
-        TestAPI.AssociatedDataEnum.CType,
-        _ exn: foreignOutExn
-    ) -> Swift.Int.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestOptionalsProtocolConverter._ConstructorMethod,
+    flarpGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> OptionalConverter<Swift.String>.CType,
+    wombat: @escaping @convention(c) (HostObject, OptionalConverter<Swift.Int>.CType, OutHostException) -> OptionalConverter<Swift.Double>.CType,
+    spqr: @escaping @convention(c) (HostObject, TestAPI.AssociatedDataEnum.CType, OutHostException) -> Swift.Int.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestOptionalsProtocolConverter._constructorMethod.isInitialized(env) { return }
@@ -10820,25 +11869,25 @@ public func TestAPI_CommonInterface__TestOptionalsProtocolConverter_setup(
 }
 
 extension TestAPI_CommonInterface._TestOptionalsProtocolConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _flarpGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> OptionalConverter<Swift.String>.CType>()
+    fileprivate static let _flarpGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> OptionalConverter<Swift.String>.CType>()
     fileprivate static let _wombat = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         OptionalConverter<Swift.Int>.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> OptionalConverter<Swift.Double>.CType>()
     fileprivate static let _spqr = Env.CallbackMap<@convention(c) (
-        foreignObject,
+        HostObject,
         TestAPI.AssociatedDataEnum.CType,
-        _ exn: foreignOutExn
+        _ exn: OutHostException
     ) -> Swift.Int.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -10848,7 +11897,7 @@ extension TestAPI_CommonInterface._TestOptionalsProtocolConverter: FishyJoesIota
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -10864,8 +11913,8 @@ extension TestAPI_CommonInterface._TestOptionalsProtocolConverter: FishyJoesIota
 @_cdecl("__iota_get_TestAPI_TestPropertiesProtocol_corge")
 public func __iota_get_TestAPI_TestPropertiesProtocol_corge(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10879,8 +11928,8 @@ public func __iota_get_TestAPI_TestPropertiesProtocol_corge(
 @_cdecl("__iota_get_TestAPI_TestPropertiesProtocol_frobby")
 public func __iota_get_TestAPI_TestPropertiesProtocol_frobby(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10919,10 +11968,10 @@ struct _IotaTestPropertiesProtocol: TestAPI.TestPropertiesProtocol {
 @_cdecl("TestAPI_CommonInterface__TestPropertiesProtocolConverter_setup")
 public func TestAPI_CommonInterface__TestPropertiesProtocolConverter_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI_CommonInterface._TestPropertiesProtocolConverter._ConstructorMethod,
-    _ corgeGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ frobGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Int>.CType,
-    _ exn: foreignOutExn
+    constructorMethod: TestAPI_CommonInterface._TestPropertiesProtocolConverter._ConstructorMethod,
+    corgeGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType,
+    frobGetter: @escaping @convention(c) (HostObject, _ exn: OutHostException) -> ArrayConverter<Swift.Int>.CType,
+    exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI_CommonInterface._TestPropertiesProtocolConverter._constructorMethod.isInitialized(env) { return }
@@ -10932,16 +11981,16 @@ public func TestAPI_CommonInterface__TestPropertiesProtocolConverter_setup(
 }
 
 extension TestAPI_CommonInterface._TestPropertiesProtocolConverter: FishyJoesIotaRuntime.IotaConverter {
-    public typealias CType = foreignObject
+    public typealias CType = HostObject
     public typealias _ConstructorMethod = @convention(c) (
         _ ref: UnsafeMutableRawPointer,
-        _ exn: foreignOutExn
-    ) -> foreignObject
+        _ exn: OutHostException
+    ) -> HostObject
     fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
-    fileprivate static let _corgeGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _frobGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> ArrayConverter<Swift.Int>.CType>()
+    fileprivate static let _corgeGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> Swift.String.CType>()
+    fileprivate static let _frobGetter = Env.CallbackMap<@convention(c) (HostObject, _ exn: OutHostException) -> ArrayConverter<Swift.Int>.CType>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> SwiftType {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> SwiftType {
         do {
             let box = try Box<SwiftType>.peekIota(value, env: env)
             return box.value
@@ -10951,7 +12000,7 @@ extension TestAPI_CommonInterface._TestPropertiesProtocolConverter: FishyJoesIot
         }
     }
 
-    public static func toIota(_ value: SwiftType, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: SwiftType, env: Env) throws -> HostObject {
         try env.check { exn in
             _constructorMethod[env](
                 Box(value).retainedOpaque(),
@@ -10967,8 +12016,8 @@ extension TestAPI_CommonInterface._TestPropertiesProtocolConverter: FishyJoesIot
 @_cdecl("__iota_TestAPI_TestProtocolClass_bar")
 public func __iota_TestAPI_TestProtocolClass_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -10986,9 +12035,9 @@ public func __iota_TestAPI_TestProtocolClass_bar(
 @_cdecl("__iota_TestAPI_TestProtocolClass_baz")
 public func __iota_TestAPI_TestProtocolClass_baz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     qux: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11007,8 +12056,8 @@ public func __iota_TestAPI_TestProtocolClass_baz(
 @_cdecl("__iota_get_TestAPI_TestProtocolClass_corge")
 public func __iota_get_TestAPI_TestProtocolClass_corge(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11018,9 +12067,9 @@ public func __iota_get_TestAPI_TestProtocolClass_corge(
 @_cdecl("__iota_set_TestAPI_TestProtocolClass_corge")
 public func __iota_set_TestAPI_TestProtocolClass_corge(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -11036,8 +12085,8 @@ public func __iota_set_TestAPI_TestProtocolClass_corge(
 @_cdecl("__iota_get_TestAPI_TestProtocolClass_flarp")
 public func __iota_get_TestAPI_TestProtocolClass_flarp(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11047,9 +12096,9 @@ public func __iota_get_TestAPI_TestProtocolClass_flarp(
 @_cdecl("__iota_set_TestAPI_TestProtocolClass_flarp")
 public func __iota_set_TestAPI_TestProtocolClass_flarp(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     newValue: OptionalConverter<Swift.String>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) {
     let env = Env(envRef)
     env.catching(to: _exn) {
@@ -11065,8 +12114,8 @@ public func __iota_set_TestAPI_TestProtocolClass_flarp(
 @_cdecl("__iota_TestAPI_TestProtocolClass_foo")
 public func __iota_TestAPI_TestProtocolClass_foo(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11084,8 +12133,8 @@ public func __iota_TestAPI_TestProtocolClass_foo(
 @_cdecl("__iota_get_TestAPI_TestProtocolClass_frobby")
 public func __iota_get_TestAPI_TestProtocolClass_frobby(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11099,9 +12148,9 @@ public func __iota_get_TestAPI_TestProtocolClass_frobby(
 @_cdecl("__iota_TestAPI_TestProtocolClass_garply")
 public func __iota_TestAPI_TestProtocolClass_garply(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     str: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11122,7 +12171,7 @@ public func __iota_TestAPI_TestProtocolClass_init(
     envRef: EnvRef,
     corge: Swift.String.CType,
     flarp: OptionalConverter<Swift.String>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> TestAPI.TestProtocolClass.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11142,9 +12191,9 @@ public func __iota_TestAPI_TestProtocolClass_init(
 @_cdecl("__iota_TestAPI_TestProtocolClass_plugh")
 public func __iota_TestAPI_TestProtocolClass_plugh(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fred: Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11163,9 +12212,9 @@ public func __iota_TestAPI_TestProtocolClass_plugh(
 @_cdecl("__iota_TestAPI_TestProtocolClass_spqr")
 public func __iota_TestAPI_TestProtocolClass_spqr(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     pippo: TestAPI.AssociatedDataEnum.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Int.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11184,9 +12233,9 @@ public func __iota_TestAPI_TestProtocolClass_spqr(
 @_cdecl("__iota_TestAPI_TestProtocolClass_wombat")
 public func __iota_TestAPI_TestProtocolClass_wombat(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     zxc: OptionalConverter<Swift.Int>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> OptionalConverter<Swift.Double>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11205,10 +12254,10 @@ public func __iota_TestAPI_TestProtocolClass_wombat(
 @_cdecl("__iota_TestAPI_TestProtocolClass_xyzzy")
 public func __iota_TestAPI_TestProtocolClass_xyzzy(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thud: Swift.Int.CType,
     grault: ArrayConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11227,8 +12276,8 @@ public func __iota_TestAPI_TestProtocolClass_xyzzy(
 @_cdecl("TestAPI_TestProtocolClass_setup")
 public func TestAPI_TestProtocolClass_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject,
-    _ exn: foreignOutExn
+    constructorMethod: @escaping @convention(c) (UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if TestAPI.TestProtocolClass._constructorMethod.isInitialized(env) { return }
@@ -11236,19 +12285,19 @@ public func TestAPI_TestProtocolClass_setup(
 }
 
 extension TestAPI.TestProtocolClass: FishyJoesIotaRuntime.IotaReferenceMutator {
-    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject>()
+    fileprivate static var _constructorMethod = Env.CallbackMap<(UnsafeMutableRawPointer, _ exn: OutHostException) -> HostObject>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> TestAPI.TestProtocolClass {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> TestAPI.TestProtocolClass {
         try Box<TestAPI.TestProtocolClass>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: TestAPI.TestProtocolClass, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: TestAPI.TestProtocolClass, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in _constructorMethod[env](ptr, exn) }
     }
 }
 @_cdecl("__iota_TestAPI_TestProtocolClass_equals")
-public func TestAPI_TestProtocolClass_iotaEquals(envRef: EnvRef, lhs: foreignObject, rhs: foreignObject, exn: foreignOutExn) -> Bool.CType {
+public func TestAPI_TestProtocolClass_iotaEquals(envRef: EnvRef, lhs: HostObject, rhs: HostObject, exn: OutHostException) -> Bool.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Bool.toIota(
@@ -11258,7 +12307,7 @@ public func TestAPI_TestProtocolClass_iotaEquals(envRef: EnvRef, lhs: foreignObj
     }
 }
 @_cdecl("__iota_get_TestAPI_TestProtocolClass_hash")
-public func TestAPI_TestProtocolClass_iotaHash(envRef: EnvRef, this: foreignObject, exn: foreignOutExn) -> Int32.CType {
+public func TestAPI_TestProtocolClass_iotaHash(envRef: EnvRef, this: HostObject, exn: OutHostException) -> Int32.CType {
     let env = Env(envRef)
     return env.catching(to: exn) {
         try Int32.toIota(
@@ -11274,8 +12323,8 @@ public func TestAPI_TestProtocolClass_iotaHash(envRef: EnvRef, this: foreignObje
 @_cdecl("__iota_TestAPI_TestProtocolEnum_bar")
 public func __iota_TestAPI_TestProtocolEnum_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11293,9 +12342,9 @@ public func __iota_TestAPI_TestProtocolEnum_bar(
 @_cdecl("__iota_TestAPI_TestProtocolEnum_baz")
 public func __iota_TestAPI_TestProtocolEnum_baz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     qux: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11314,8 +12363,8 @@ public func __iota_TestAPI_TestProtocolEnum_baz(
 @_cdecl("__iota_TestAPI_TestProtocolEnum_foo")
 public func __iota_TestAPI_TestProtocolEnum_foo(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11333,9 +12382,9 @@ public func __iota_TestAPI_TestProtocolEnum_foo(
 @_cdecl("__iota_TestAPI_TestProtocolEnum_garply")
 public func __iota_TestAPI_TestProtocolEnum_garply(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     str: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11354,9 +12403,9 @@ public func __iota_TestAPI_TestProtocolEnum_garply(
 @_cdecl("__iota_TestAPI_TestProtocolEnum_plugh")
 public func __iota_TestAPI_TestProtocolEnum_plugh(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fred: Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11375,10 +12424,10 @@ public func __iota_TestAPI_TestProtocolEnum_plugh(
 @_cdecl("__iota_TestAPI_TestProtocolEnum_xyzzy")
 public func __iota_TestAPI_TestProtocolEnum_xyzzy(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thud: Swift.Int.CType,
     grault: ArrayConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11398,46 +12447,48 @@ public func __iota_TestAPI_TestProtocolEnum_xyzzy(
 public func TestAPI_TestProtocolEnum_setup(
     envRef: EnvRef,
     discriminator: @escaping TestAPI.TestProtocolEnum.Discriminator,
-    qux_constructor: @escaping TestAPI.TestProtocolEnum.Qux_constructor,
-    qux_extractor: @escaping TestAPI.TestProtocolEnum.Qux_extractor
+    quxConstructor: @escaping TestAPI.TestProtocolEnum.QuxConstructor,
+    quxExtractor: @escaping TestAPI.TestProtocolEnum.QuxExtractor,
+    outExn: OutHostException
 ) {
     let env = Env(envRef)
     TestAPI.TestProtocolEnum.discriminator[env] = discriminator
-    TestAPI.TestProtocolEnum.qux_constructor[env] = qux_constructor
-    TestAPI.TestProtocolEnum.qux_extractor[env] = qux_extractor
+    TestAPI.TestProtocolEnum.quxConstructor[env] = quxConstructor
+    TestAPI.TestProtocolEnum.quxExtractor[env] = quxExtractor
+    outExn.pointee = nil
 }
 
 extension TestAPI.TestProtocolEnum: FishyJoesIotaRuntime.IotaConverter {
     public typealias Discriminator = @convention(c) (
-        foreignObject,
-        foreignOutExn
+        HostObject,
+        OutHostException
     ) -> Int
     fileprivate static let discriminator = Env.CallbackMap<Discriminator>()
-    public typealias Qux_constructor = @convention(c) (
-        foreignOutExn
-    ) -> foreignObject
-    fileprivate static let qux_constructor = Env.CallbackMap<Qux_constructor>()
-    public typealias Qux_extractor = @convention(c) (
-        foreignObject,
-        foreignOutExn
+    public typealias QuxConstructor = @convention(c) (
+        OutHostException
+    ) -> HostObject
+    fileprivate static let quxConstructor = Env.CallbackMap<QuxConstructor>()
+    public typealias QuxExtractor = @convention(c) (
+        HostObject,
+        OutHostException
     ) -> Void
-    fileprivate static let qux_extractor = Env.CallbackMap<Qux_extractor>()
+    fileprivate static let quxExtractor = Env.CallbackMap<QuxExtractor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         switch try env.check({ exn in discriminator[env](value, exn) }) {
         case 0:
-            try env.check { exn in qux_extractor[env](value, exn) }
+            try env.check { exn in quxExtractor[env](value, exn) }
             return Self.qux
         case let disc:
             fatalError("bad discriminator value \(disc) encountered for type \(self)")
         }
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         switch value {
         case qux:
             return try env.check { exn in
-                return qux_constructor[env](
+                return quxConstructor[env](
                     exn
                 )
             }
@@ -11451,8 +12502,8 @@ extension TestAPI.TestProtocolEnum: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_TestAPI_TestProtocolStruct_bar")
 public func __iota_TestAPI_TestProtocolStruct_bar(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11470,9 +12521,9 @@ public func __iota_TestAPI_TestProtocolStruct_bar(
 @_cdecl("__iota_TestAPI_TestProtocolStruct_baz")
 public func __iota_TestAPI_TestProtocolStruct_baz(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     qux: Swift.Bool.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11491,8 +12542,8 @@ public func __iota_TestAPI_TestProtocolStruct_baz(
 @_cdecl("__iota_TestAPI_TestProtocolStruct_foo")
 public func __iota_TestAPI_TestProtocolStruct_foo(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.VoidConverter.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11510,8 +12561,8 @@ public func __iota_TestAPI_TestProtocolStruct_foo(
 @_cdecl("__iota_get_TestAPI_TestProtocolStruct_frobby")
 public func __iota_get_TestAPI_TestProtocolStruct_frobby(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> ArrayConverter<Swift.Int>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11525,9 +12576,9 @@ public func __iota_get_TestAPI_TestProtocolStruct_frobby(
 @_cdecl("__iota_TestAPI_TestProtocolStruct_garply")
 public func __iota_TestAPI_TestProtocolStruct_garply(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     str: Swift.String.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11546,9 +12597,9 @@ public func __iota_TestAPI_TestProtocolStruct_garply(
 @_cdecl("__iota_TestAPI_TestProtocolStruct_plugh")
 public func __iota_TestAPI_TestProtocolStruct_plugh(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     fred: Tuple3Converter<Swift.Bool, Swift.Double, ArrayConverter<Swift.String>>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple3Converter<Swift.Bool, Swift.Int, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11567,10 +12618,10 @@ public func __iota_TestAPI_TestProtocolStruct_plugh(
 @_cdecl("__iota_TestAPI_TestProtocolStruct_xyzzy")
 public func __iota_TestAPI_TestProtocolStruct_xyzzy(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     thud: Swift.Int.CType,
     grault: ArrayConverter<Swift.Double>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11589,28 +12640,37 @@ public func __iota_TestAPI_TestProtocolStruct_xyzzy(
 @_cdecl("TestAPI_TestProtocolStruct_setup")
 public func TestAPI_TestProtocolStruct_setup(
     envRef: EnvRef,
-    constructorMethod: @escaping TestAPI.TestProtocolStruct._ConstructorMethod,
-    _ corgeGetter: @escaping @convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType,
-    _ corgeSetter: @escaping @convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void,
-    _ exn: foreignOutExn
+    constructor: @escaping TestAPI.TestProtocolStruct._ConstructorFn,
+    corgeGetter: @escaping TestAPI.TestProtocolStruct._CorgeGetterFn,
+    corgeSetter: @escaping TestAPI.TestProtocolStruct._CorgeSetterFn,
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
-    if TestAPI.TestProtocolStruct._constructorMethod.isInitialized(env) { return }
-    TestAPI.TestProtocolStruct._constructorMethod[env] = constructorMethod
+    if TestAPI.TestProtocolStruct._constructor.isInitialized(env) { return }
+    TestAPI.TestProtocolStruct._constructor[env] = constructor
     TestAPI.TestProtocolStruct._corgeGetter[env] = corgeGetter
     TestAPI.TestProtocolStruct._corgeSetter[env] = corgeSetter
 }
 
 extension TestAPI.TestProtocolStruct: FishyJoesIotaRuntime.IotaMutator {
-    fileprivate static let _corgeGetter = Env.CallbackMap<@convention(c) (foreignObject, _ exn: foreignOutExn) -> Swift.String.CType>()
-    fileprivate static let _corgeSetter = Env.CallbackMap<@convention(c) (foreignObject, Swift.String.CType, _ exn: foreignOutExn) -> Void>()
-    public typealias _ConstructorMethod = @convention(c) (
+    public typealias _ConstructorFn = @convention(c) (
         Swift.String.CType,
-        _ exn: foreignOutExn
-    ) -> foreignObject
-    fileprivate static let _constructorMethod = Env.CallbackMap<_ConstructorMethod>()
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _CorgeGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.String.CType
+    fileprivate static let _corgeGetter = Env.CallbackMap<_CorgeGetterFn>()
+    public typealias _CorgeSetterFn = @convention(c) (
+        HostObject,
+        Swift.String.CType,
+        OutHostException
+    ) -> Void
+    fileprivate static let _corgeSetter = Env.CallbackMap<_CorgeSetterFn>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         Self(
             corge: try Swift.String.consumeIota(
                 try env.check { exn in _corgeGetter[env](value, exn) },
@@ -11619,21 +12679,83 @@ extension TestAPI.TestProtocolStruct: FishyJoesIotaRuntime.IotaMutator {
         )
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
         try env.check { exn in
-            _constructorMethod[env](
+            _constructor[env](
                 try Swift.String.toIota(value.corge, env: env),
                 exn
             )
         }
     }
 
-    public static func mutateIota(_ this: foreignObject, to value: Self, env: Env) throws {
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
         try env.check { exn in _corgeSetter[env](
             this,
             try Swift.String.toIota(value.corge, env: env),
             exn
         )}
+    }
+}
+
+// MARK: - IotaInterface/TestAPI.Tree+iota-type.swift
+
+@_cdecl("TestAPI_Tree_setup")
+public func TestAPI_Tree_setup(
+    envRef: EnvRef,
+    constructor: @escaping TestAPI.Tree._ConstructorFn,
+    valueGetter: @escaping TestAPI.Tree._ValueGetterFn,
+    childrenGetter: @escaping TestAPI.Tree._ChildrenGetterFn,
+    _ exn: OutHostException
+) {
+    let env = Env(envRef)
+    if TestAPI.Tree._constructor.isInitialized(env) { return }
+    TestAPI.Tree._constructor[env] = constructor
+    TestAPI.Tree._valueGetter[env] = valueGetter
+    TestAPI.Tree._childrenGetter[env] = childrenGetter
+}
+
+extension TestAPI.Tree: FishyJoesIotaRuntime.IotaMutator {
+    public typealias _ConstructorFn = @convention(c) (
+        Swift.Int.CType,
+        ArrayConverter<TestAPI.Tree>.CType,
+        OutHostException
+    ) -> HostObject
+    fileprivate static let _constructor = Env.CallbackMap<_ConstructorFn>()
+    public typealias _ValueGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> Swift.Int.CType
+    fileprivate static let _valueGetter = Env.CallbackMap<_ValueGetterFn>()
+    public typealias _ChildrenGetterFn = @convention(c) (
+        HostObject,
+        OutHostException
+    ) -> ArrayConverter<TestAPI.Tree>.CType
+    fileprivate static let _childrenGetter = Env.CallbackMap<_ChildrenGetterFn>()
+
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
+        Self(
+            value: try Swift.Int.consumeIota(
+                try env.check { exn in _valueGetter[env](value, exn) },
+                env: env
+            ),
+            children: try ArrayConverter<TestAPI.Tree>.consumeIota(
+                try env.check { exn in _childrenGetter[env](value, exn) },
+                env: env
+            )
+        )
+    }
+
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
+        try env.check { exn in
+            _constructor[env](
+                try Swift.Int.toIota(value.value, env: env),
+                try ArrayConverter<TestAPI.Tree>.toIota(value.children, env: env),
+                exn
+            )
+        }
+    }
+
+    public static func mutateIota(_ this: HostObject, to value: Self, env: Env) throws {
     }
 }
 
@@ -11648,7 +12770,7 @@ public func __iota_TestAPI_Tuples_checkTuples(
     t4: Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>.CType,
     t5: Tuple5Converter<Swift.String, Swift.UInt8, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Tuple2Converter<Swift.Int, Swift.String>>.CType,
     t6: Tuple6Converter<Swift.String, Swift.Int, Swift.Double, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple5Converter<Swift.String, Swift.UInt8, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Tuple2Converter<Swift.Int, Swift.String>>, Swift.Bool>.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.Bool.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11671,7 +12793,7 @@ public func __iota_TestAPI_Tuples_checkTuples(
 @_cdecl("__iota_get_TestAPI_Tuples_tuple2")
 public func __iota_get_TestAPI_Tuples_tuple2(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple2Converter<Swift.Int, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11685,7 +12807,7 @@ public func __iota_get_TestAPI_Tuples_tuple2(
 @_cdecl("__iota_get_TestAPI_Tuples_tuple3")
 public func __iota_get_TestAPI_Tuples_tuple3(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple3Converter<Swift.String, Swift.Double, Swift.String>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11699,7 +12821,7 @@ public func __iota_get_TestAPI_Tuples_tuple3(
 @_cdecl("__iota_get_TestAPI_Tuples_tuple4")
 public func __iota_get_TestAPI_Tuples_tuple4(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11713,7 +12835,7 @@ public func __iota_get_TestAPI_Tuples_tuple4(
 @_cdecl("__iota_get_TestAPI_Tuples_tuple5")
 public func __iota_get_TestAPI_Tuples_tuple5(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple5Converter<Swift.String, Swift.UInt8, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Tuple2Converter<Swift.Int, Swift.String>>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11727,7 +12849,7 @@ public func __iota_get_TestAPI_Tuples_tuple5(
 @_cdecl("__iota_get_TestAPI_Tuples_tuple6")
 public func __iota_get_TestAPI_Tuples_tuple6(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Tuple6Converter<Swift.String, Swift.Int, Swift.Double, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple5Converter<Swift.String, Swift.UInt8, Tuple4Converter<Tuple2Converter<Swift.Int, Swift.String>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Swift.String, Swift.Bool>, Tuple3Converter<Swift.String, Swift.Double, Swift.String>, Tuple2Converter<Swift.Int, Swift.String>>, Swift.Bool>.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11739,16 +12861,18 @@ public func __iota_get_TestAPI_Tuples_tuple6(
 
 @_cdecl("TestAPI_Tuples_setup")
 public func TestAPI_Tuples_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.Tuples: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }
 
@@ -11758,7 +12882,7 @@ extension TestAPI.Tuples: FishyJoesIotaRuntime.IotaConverter {
 @_cdecl("__iota_get_TestAPI_URLs_dataImage")
 public func __iota_get_TestAPI_URLs_dataImage(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.URL.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11773,7 +12897,7 @@ public func __iota_get_TestAPI_URLs_dataImage(
 public func __iota_TestAPI_URLs_echo(
     envRef: EnvRef,
     url: FishyJoesCommonRuntime.URL.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.URL.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11792,7 +12916,7 @@ public func __iota_TestAPI_URLs_echo(
 @_cdecl("__iota_get_TestAPI_URLs_localFile")
 public func __iota_get_TestAPI_URLs_localFile(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.URL.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11806,7 +12930,7 @@ public func __iota_get_TestAPI_URLs_localFile(
 @_cdecl("__iota_get_TestAPI_URLs_remoteFile")
 public func __iota_get_TestAPI_URLs_remoteFile(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.URL.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11820,7 +12944,7 @@ public func __iota_get_TestAPI_URLs_remoteFile(
 @_cdecl("__iota_get_TestAPI_URLs_simple")
 public func __iota_get_TestAPI_URLs_simple(
     envRef: EnvRef,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> FishyJoesCommonRuntime.URL.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -11832,15 +12956,17 @@ public func __iota_get_TestAPI_URLs_simple(
 
 @_cdecl("TestAPI_URLs_setup")
 public func TestAPI_URLs_setup(
-    envRef: EnvRef
+    envRef: EnvRef,
+    outExn: OutHostException
 ) {
+    outExn.pointee = nil
 }
 
 extension TestAPI.URLs: FishyJoesIotaRuntime.IotaConverter {
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> Self {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> Self {
         throw UninhabitedTypeCreationError(self)
     }
 
-    public static func toIota(_ value: Self, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: Self, env: Env) throws -> HostObject {
     }
 }

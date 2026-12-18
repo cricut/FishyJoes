@@ -1,0 +1,7 @@
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+src/fishyjoes_python/
+dist/
+uv.lock

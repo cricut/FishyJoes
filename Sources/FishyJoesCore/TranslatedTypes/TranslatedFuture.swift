@@ -7,8 +7,10 @@ struct TranslatedFuture: TranslatedType {
     let containedNamedTypes: [TranslatedType]
     let kotlinPackage: String? = "kotlinx.coroutines"
     let jniType = JNIType.object("kotlinx/coroutines/Deferred")
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingModule = Module.runtime
 
     init(output: TranslatedType) {
@@ -18,6 +20,7 @@ struct TranslatedFuture: TranslatedType {
         self.containedNamedTypes = [output]
         self.cSharpType = .task(output.cSharpType)
         self.dartType = .future(output.dartType)
+        self.pythonType = .future(output.pythonType.static)
     }
 
     var sourceType: BetterType {
@@ -45,6 +48,17 @@ struct TranslatedFuture: TranslatedType {
             .type(typeValue: output.dartType),
             .value(name: "typeName", type: .string) { fragment in
                 fragment.output("\"\(converterType.name)\",")
+            },
+        ]
+    }
+
+    func pythonSetupParameters(in context: FishyJoesContext) -> [ForeignSetupParameter<PythonType>] {
+        return [
+            .value(name: "type_name", type: .str) { fragment in
+                fragment.output("string_bag.utf16(\"\(converterType.name)\"),")
+            },
+            .value(name: "output_dyn_types", type: output.pythonType.metaTypeTuple) { fragment in
+                fragment.output("\(output.pythonType.dynamicsStringAsTuple),")
             },
         ]
     }

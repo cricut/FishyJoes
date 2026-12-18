@@ -1,0 +1,9 @@
+- Extract "PythonClass" and similar into multiple, focused files.
+- Use new helper `conditionalWrap` to simplify logic throughout codebase
+- per-file separation of generated public methods from private internals for cleaner PRs
+- _iota__default_get_thing -> _iota_get_thing for consistency
+
+
+# Terminology
+- deprecate "formal", prefer "parameter"
+- "deforbidify" is too cute. Replace with something more readable. (escapeKeywords? deconflict? ...)

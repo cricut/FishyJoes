@@ -5,8 +5,10 @@ struct TranslatedOptional: TranslatedType {
     let containedNamedTypes: [TranslatedType]
     let kotlinPackage: String?
     let jniType: JNIType
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let definingModule = Module.runtime
 
     init(wrapped: TranslatedType) {
@@ -18,6 +20,7 @@ struct TranslatedOptional: TranslatedType {
         self.jniType = wrapped.jniObjectType
         self.cSharpType = .optional(wrapped.cSharpType)
         self.dartType = .optional(wrapped.dartType)
+        self.pythonType = .optional(wrapped.pythonType)
     }
 
     var sourceType: BetterType {

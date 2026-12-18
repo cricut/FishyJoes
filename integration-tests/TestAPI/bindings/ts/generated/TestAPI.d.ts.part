@@ -184,7 +184,7 @@ export declare namespace TestAPI {
     /**
      * <!-- FishyJoes.export(AssociatedDataEnum) -->
      */
-    export type AssociatedDataEnum = AssociatedDataEnum.Thing | AssociatedDataEnum.Other | AssociatedDataEnum.Bar | AssociatedDataEnum.NoValue | AssociatedDataEnum.SimpleEnum;
+    export type AssociatedDataEnum = AssociatedDataEnum.Thing | AssociatedDataEnum.Other | AssociatedDataEnum.Bar | AssociatedDataEnum.NoValue | AssociatedDataEnum.None | AssociatedDataEnum.SimpleEnum;
     export namespace AssociatedDataEnum {
         interface Bar extends AssociatedDataEnum_Common {}
         /**
@@ -205,6 +205,11 @@ export declare namespace TestAPI {
          * Documentation about noValue
          */
         export class NoValue {
+            constructor()
+        }
+
+        interface None extends AssociatedDataEnum_Common {}
+        export class None {
             constructor()
         }
 
@@ -273,6 +278,13 @@ export declare namespace TestAPI {
          * <!-- FishyJoes.export(const42) -->
          */
         const const42: () => Promise<number>;
+
+        /**
+         * <!-- FishyJoes.export(delayedConst) -->
+         */
+        function delayedConst(
+            nanoseconds: number
+        ): Promise<number>;
 
         /**
          * <!-- FishyJoes.export(exercise0) -->
@@ -568,35 +580,35 @@ export declare namespace TestAPI {
         ): Runtime.SwiftClosedRange<string>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt16Range) -->
+         * <!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->
          */
         function echoUInt16Range(
             range: Runtime.SwiftClosedRange<number>
         ): Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt32Range) -->
+         * <!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->
          */
         function echoUInt32Range(
             range: Runtime.SwiftClosedRange<number>
         ): Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt64Range) -->
+         * <!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->
          */
         function echoUInt64Range(
             range: Runtime.SwiftClosedRange<bigint>
         ): Runtime.SwiftClosedRange<bigint>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt8Range) -->
+         * <!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->
          */
         function echoUInt8Range(
             range: Runtime.SwiftClosedRange<number>
         ): Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUIntRange) -->
+         * <!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->
          */
         function echoUIntRange(
             range: Runtime.SwiftClosedRange<number>
@@ -638,27 +650,27 @@ export declare namespace TestAPI {
         const stringRange: Runtime.SwiftClosedRange<string>;
 
         /**
-         * <!-- FishyJoes.export(uInt16Range) -->
+         * <!-- FishyJoes.export(uInt16Range, python: uint16_range) -->
          */
         const uInt16Range: Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uInt32Range) -->
+         * <!-- FishyJoes.export(uInt32Range, python: uint32_range) -->
          */
         const uInt32Range: Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uInt64Range) -->
+         * <!-- FishyJoes.export(uInt64Range, python: uint64_range) -->
          */
         const uInt64Range: Runtime.SwiftClosedRange<bigint>;
 
         /**
-         * <!-- FishyJoes.export(uInt8Range) -->
+         * <!-- FishyJoes.export(uInt8Range, python: uint8_range) -->
          */
         const uInt8Range: Runtime.SwiftClosedRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uIntRange) -->
+         * <!-- FishyJoes.export(uIntRange, python: uint_range) -->
          */
         const uIntRange: Runtime.SwiftClosedRange<number>;
     }
@@ -815,6 +827,25 @@ export declare namespace TestAPI {
     export type DefaultArguments = never;
     export namespace DefaultArguments {
         /**
+         * <!-- FishyJoes.export(describeEnumDefault) -->
+         */
+        function describeEnumDefault(
+            value: number,
+            options?: {
+                "color"?: TestAPI.SimpleEnum /* defaults to `.blue` */,
+            }
+        ): string;
+
+        /**
+         * <!-- FishyJoes.export(echoDefaultTolerance) -->
+         */
+        function echoDefaultTolerance(
+            options?: {
+                "tolerance"?: number /* defaults to `Double.ulpOfOne.squareRoot()` */,
+            }
+        ): number;
+
+        /**
          * <!-- FishyJoes.export(echoDefaults, compatibilityOrder: [z, y]) -->
          */
         function echoDefaults(
@@ -853,6 +884,7 @@ export declare namespace TestAPI {
         private _inhibitStructuralTyping: any
 
         /**
+         * A cheerful nonsense string.
          * <!-- FishyJoes.export(blarg) -->
          */
         readonly blarg: string;
@@ -869,6 +901,7 @@ export declare namespace TestAPI {
         ): TestAPI.EmptyClass1;
 
         /**
+         * Returns a short pirate greeting.
          * <!-- FishyJoes.export(shme) -->
          */
         shme(
@@ -1566,6 +1599,65 @@ export declare namespace TestAPI {
     }
 
     /**
+     * <!-- FishyJoes.export(NamingCornerCases) -->
+     */
+    export type NamingCornerCases = never;
+    export namespace NamingCornerCases {
+        /**
+         * A type to test name shadowing
+         * <!-- FishyJoes.export(NamingCornerCases.Shade) -->
+         */
+        export class Shade {
+            constructor()
+        }
+
+        /**
+         * <!-- FishyJoes.export(NamingCornerCases.ShadowBox) -->
+         */
+        export type ShadowBox = NamingCornerCases.ShadowBox.Shade;
+        export namespace ShadowBox {
+            interface Shade extends NamingCornerCases.ShadowBox_Common {}
+            export class Shade {
+                constructor(shadeValue: NamingCornerCases.Shade)
+
+                readonly shadeValue: NamingCornerCases.Shade;
+            }
+        }
+
+        interface ShadowBox_Common {
+        }
+
+        /**
+         * <!-- FishyJoes.export(__dunder__) -->
+         */
+        const __dunder__: number;
+
+        /**
+         * <!-- FishyJoes.export(_leadingUnderscore) -->
+         */
+        const _leadingUnderscore: number;
+
+        /**
+         * <!-- FishyJoes.export(class) -->
+         */
+        const class: number;
+
+        /**
+         * <!-- FishyJoes.export(from) -->
+         */
+        function from(
+        ): string;
+
+        /**
+         * <!-- FishyJoes.export(keywordArgs) -->
+         */
+        function keywordArgs(
+            `class`: number,
+            list: number
+        ): number;
+    }
+
+    /**
      * <!-- FishyJoes.export(Primitives) -->
      */
     export type Primitives = never;
@@ -1733,35 +1825,35 @@ export declare namespace TestAPI {
         ): number;
 
         /**
-         * <!-- FishyJoes.export(echoUInt) -->
+         * <!-- FishyJoes.export(echoUInt, python: echo_uint) -->
          */
         function echoUInt(
             value: number
         ): number;
 
         /**
-         * <!-- FishyJoes.export(echoUInt16) -->
+         * <!-- FishyJoes.export(echoUInt16, python: echo_uint16) -->
          */
         function echoUInt16(
             value: number
         ): number;
 
         /**
-         * <!-- FishyJoes.export(echoUInt32) -->
+         * <!-- FishyJoes.export(echoUInt32, python: echo_uint32) -->
          */
         function echoUInt32(
             value: number
         ): number;
 
         /**
-         * <!-- FishyJoes.export(echoUInt64) -->
+         * <!-- FishyJoes.export(echoUInt64, python: echo_uint64) -->
          */
         function echoUInt64(
             value: bigint
         ): bigint;
 
         /**
-         * <!-- FishyJoes.export(echoUInt8) -->
+         * <!-- FishyJoes.export(echoUInt8, python: echo_uint8) -->
          */
         function echoUInt8(
             value: number
@@ -1853,52 +1945,52 @@ export declare namespace TestAPI {
         const manyMaybeInt8: Optional<number>[];
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt) -->
+         * <!-- FishyJoes.export(manyMaybeUInt, python: many_maybe_uint) -->
          */
         const manyMaybeUInt: Optional<number>[];
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt16) -->
+         * <!-- FishyJoes.export(manyMaybeUInt16, python: many_maybe_uint16) -->
          */
         const manyMaybeUInt16: Optional<number>[];
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt32) -->
+         * <!-- FishyJoes.export(manyMaybeUInt32, python: many_maybe_uint32) -->
          */
         const manyMaybeUInt32: Optional<number>[];
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt64) -->
+         * <!-- FishyJoes.export(manyMaybeUInt64, python: many_maybe_uint64) -->
          */
         const manyMaybeUInt64: Optional<bigint>[];
 
         /**
-         * <!-- FishyJoes.export(manyMaybeUInt8) -->
+         * <!-- FishyJoes.export(manyMaybeUInt8, python: many_maybe_uint8) -->
          */
         const manyMaybeUInt8: Optional<number>[];
 
         /**
-         * <!-- FishyJoes.export(manyUInt) -->
+         * <!-- FishyJoes.export(manyUInt, python: many_uint) -->
          */
         const manyUInt: number[];
 
         /**
-         * <!-- FishyJoes.export(manyUInt16) -->
+         * <!-- FishyJoes.export(manyUInt16, python: many_uint16) -->
          */
         const manyUInt16: number[];
 
         /**
-         * <!-- FishyJoes.export(manyUInt32) -->
+         * <!-- FishyJoes.export(manyUInt32, python: many_uint32) -->
          */
         const manyUInt32: number[];
 
         /**
-         * <!-- FishyJoes.export(manyUInt64) -->
+         * <!-- FishyJoes.export(manyUInt64, python: many_uint64) -->
          */
         const manyUInt64: bigint[];
 
         /**
-         * <!-- FishyJoes.export(manyUInt8) -->
+         * <!-- FishyJoes.export(manyUInt8, python: many_uint8) -->
          */
         const manyUInt8: number[];
 
@@ -1938,27 +2030,27 @@ export declare namespace TestAPI {
         const maxInt8: number;
 
         /**
-         * <!-- FishyJoes.export(maxUInt) -->
+         * <!-- FishyJoes.export(maxUInt, python: max_uint) -->
          */
         const maxUInt: number;
 
         /**
-         * <!-- FishyJoes.export(maxUInt16) -->
+         * <!-- FishyJoes.export(maxUInt16, python: max_uint16) -->
          */
         const maxUInt16: number;
 
         /**
-         * <!-- FishyJoes.export(maxUInt32) -->
+         * <!-- FishyJoes.export(maxUInt32, python: max_uint32) -->
          */
         const maxUInt32: number;
 
         /**
-         * <!-- FishyJoes.export(maxUInt64) -->
+         * <!-- FishyJoes.export(maxUInt64, python: max_uint64) -->
          */
         const maxUInt64: bigint;
 
         /**
-         * <!-- FishyJoes.export(maxUInt8) -->
+         * <!-- FishyJoes.export(maxUInt8, python: max_uint8) -->
          */
         const maxUInt8: number;
 
@@ -2019,35 +2111,35 @@ export declare namespace TestAPI {
         ): Optional<number>;
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt) -->
+         * <!-- FishyJoes.export(maybeEchoUInt, python: maybe_echo_uint) -->
          */
         function maybeEchoUInt(
             value: Optional<number>
         ): Optional<number>;
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt16) -->
+         * <!-- FishyJoes.export(maybeEchoUInt16, python: maybe_echo_uint16) -->
          */
         function maybeEchoUInt16(
             value: Optional<number>
         ): Optional<number>;
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt32) -->
+         * <!-- FishyJoes.export(maybeEchoUInt32, python: maybe_echo_uint32) -->
          */
         function maybeEchoUInt32(
             value: Optional<number>
         ): Optional<number>;
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt64) -->
+         * <!-- FishyJoes.export(maybeEchoUInt64, python: maybe_echo_uint64) -->
          */
         function maybeEchoUInt64(
             value: Optional<bigint>
         ): Optional<bigint>;
 
         /**
-         * <!-- FishyJoes.export(maybeEchoUInt8) -->
+         * <!-- FishyJoes.export(maybeEchoUInt8, python: maybe_echo_uint8) -->
          */
         function maybeEchoUInt8(
             value: Optional<number>
@@ -2089,27 +2181,27 @@ export declare namespace TestAPI {
         const minInt8: number;
 
         /**
-         * <!-- FishyJoes.export(minUInt) -->
+         * <!-- FishyJoes.export(minUInt, python: min_uint) -->
          */
         const minUInt: number;
 
         /**
-         * <!-- FishyJoes.export(minUInt16) -->
+         * <!-- FishyJoes.export(minUInt16, python: min_uint16) -->
          */
         const minUInt16: number;
 
         /**
-         * <!-- FishyJoes.export(minUInt32) -->
+         * <!-- FishyJoes.export(minUInt32, python: min_uint32) -->
          */
         const minUInt32: number;
 
         /**
-         * <!-- FishyJoes.export(minUInt64) -->
+         * <!-- FishyJoes.export(minUInt64, python: min_uint64) -->
          */
         const minUInt64: bigint;
 
         /**
-         * <!-- FishyJoes.export(minUInt8) -->
+         * <!-- FishyJoes.export(minUInt8, python: min_uint8) -->
          */
         const minUInt8: number;
 
@@ -2162,29 +2254,51 @@ export declare namespace TestAPI {
         const zeroInt8: number;
 
         /**
-         * <!-- FishyJoes.export(zeroUInt) -->
+         * <!-- FishyJoes.export(zeroUInt, python: zero_uint) -->
          */
         const zeroUInt: number;
 
         /**
-         * <!-- FishyJoes.export(zeroUInt16) -->
+         * <!-- FishyJoes.export(zeroUInt16, python: zero_uint16) -->
          */
         const zeroUInt16: number;
 
         /**
-         * <!-- FishyJoes.export(zeroUInt32) -->
+         * <!-- FishyJoes.export(zeroUInt32, python: zero_uint32) -->
          */
         const zeroUInt32: number;
 
         /**
-         * <!-- FishyJoes.export(zeroUInt64) -->
+         * <!-- FishyJoes.export(zeroUInt64, python: zero_uint64) -->
          */
         const zeroUInt64: bigint;
 
         /**
-         * <!-- FishyJoes.export(zeroUInt8) -->
+         * <!-- FishyJoes.export(zeroUInt8, python: zero_uint8) -->
          */
         const zeroUInt8: number;
+    }
+
+    /**
+     * <!-- FishyJoes.export(ProtocolFixtures) -->
+     */
+    export type ProtocolFixtures = never;
+    export namespace ProtocolFixtures {
+        /**
+         * <!-- FishyJoes.export(describeAProtocol) -->
+         */
+        function describeAProtocol(
+            value: TestAPI.AProtocol,
+            x: number,
+            y: number
+        ): string;
+
+        /**
+         * <!-- FishyJoes.export(returnAProtocol) -->
+         */
+        function returnAProtocol(
+            value: TestAPI.AProtocol
+        ): TestAPI.AProtocol;
     }
 
     /**
@@ -2228,35 +2342,35 @@ export declare namespace TestAPI {
         ): Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt16Range) -->
+         * <!-- FishyJoes.export(echoUInt16Range, python: echo_uint16_range) -->
          */
         function echoUInt16Range(
             range: Runtime.SwiftRange<number>
         ): Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt32Range) -->
+         * <!-- FishyJoes.export(echoUInt32Range, python: echo_uint32_range) -->
          */
         function echoUInt32Range(
             range: Runtime.SwiftRange<number>
         ): Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt64Range) -->
+         * <!-- FishyJoes.export(echoUInt64Range, python: echo_uint64_range) -->
          */
         function echoUInt64Range(
             range: Runtime.SwiftRange<bigint>
         ): Runtime.SwiftRange<bigint>;
 
         /**
-         * <!-- FishyJoes.export(echoUInt8Range) -->
+         * <!-- FishyJoes.export(echoUInt8Range, python: echo_uint8_range) -->
          */
         function echoUInt8Range(
             range: Runtime.SwiftRange<number>
         ): Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(echoUIntRange) -->
+         * <!-- FishyJoes.export(echoUIntRange, python: echo_uint_range) -->
          */
         function echoUIntRange(
             range: Runtime.SwiftRange<number>
@@ -2288,27 +2402,27 @@ export declare namespace TestAPI {
         const intRange: Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uInt16Range) -->
+         * <!-- FishyJoes.export(uInt16Range, python: uint16_range) -->
          */
         const uInt16Range: Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uInt32Range) -->
+         * <!-- FishyJoes.export(uInt32Range, python: uint32_range) -->
          */
         const uInt32Range: Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uInt64Range) -->
+         * <!-- FishyJoes.export(uInt64Range, python: uint64_range) -->
          */
         const uInt64Range: Runtime.SwiftRange<bigint>;
 
         /**
-         * <!-- FishyJoes.export(uInt8Range) -->
+         * <!-- FishyJoes.export(uInt8Range, python: uint8_range) -->
          */
         const uInt8Range: Runtime.SwiftRange<number>;
 
         /**
-         * <!-- FishyJoes.export(uIntRange) -->
+         * <!-- FishyJoes.export(uIntRange, python: uint_range) -->
          */
         const uIntRange: Runtime.SwiftRange<number>;
     }
@@ -2334,6 +2448,26 @@ export declare namespace TestAPI {
          */
         function notGoingToHappen(
         ): TestAPI.ReferenceEmptyEnum;
+    }
+
+    /**
+     * <!-- FishyJoes.export(ReferenceOnlyTypes) -->
+     */
+    export type ReferenceOnlyTypes = never;
+    export namespace ReferenceOnlyTypes {
+        /**
+         * <!-- FishyJoes.exportReference(ReferenceOnlyTypes.Marker) -->
+         */
+        export class Marker {
+            private constructor()
+            private _inhibitStructuralTyping: any
+        }
+
+        /**
+         * <!-- FishyJoes.export(marker, cSharp: MakeMarker) -->
+         */
+        function marker(
+        ): TestAPI.ReferenceOnlyTypes.Marker;
     }
 
     /**
@@ -2427,6 +2561,7 @@ export declare namespace TestAPI {
     }
 
     /**
+     * Sample strings and string operations for Unicode round-trips.
      * <!-- FishyJoes.export(Strings) -->
      */
     export type Strings = never;
@@ -2452,6 +2587,7 @@ export declare namespace TestAPI {
         const chineseSIP: string;
 
         /**
+         * Returns the given string unchanged.
          * <!-- FishyJoes.export(echo) -->
          */
         function echo(
@@ -2474,11 +2610,14 @@ export declare namespace TestAPI {
         const script: string;
 
         /**
+         * A simple ASCII greeting.
          * <!-- FishyJoes.export(simple) -->
          */
         const simple: string;
 
         /**
+         * Splits the string on each occurrence of the separator.
+         * Returns the pieces in order without the separator.
          * <!-- FishyJoes.export(split) -->
          */
         function split(
@@ -2493,6 +2632,7 @@ export declare namespace TestAPI {
     export type Structs = never;
     export namespace Structs {
         /**
+         * A plain value type with one immutable and one mutable field.
          * <!-- FishyJoes.export(Structs.MemberwiseStruct) -->
          */
         export class MemberwiseStruct {
@@ -2649,7 +2789,7 @@ export declare namespace TestAPI {
     }
 
     /**
-     * <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct) -->
+     * <!-- FishyJoes.export(TestAsyncForeignSideFunctionsStruct, python: ExampleAsyncForeignSideFunctionsStruct) -->
      */
     export class TestAsyncForeignSideFunctionsStruct implements TestAPI.TestAsyncFunctions {
         constructor(const42: () => Promise<number>, iabs: (_0: number) => Promise<number>, intCompose: (_0: (_0: number) => Promise<number>, _1: (_0: number) => Promise<number>) => (_0: number) => Promise<number>, add3Things: (_0: number, _1: number, _2: number) => Promise<number>, makeList: (_0: string, _1: string, _2: string, _3: string) => Promise<string[]>, fifthThing: (_0: string, _1: number, _2: number, _3: string, _4: () => Promise<number>) => Promise<() => Promise<number>>, six: (_0: string, _1: number, _2: number, _3: string, _4: () => Promise<number>, _5: number) => Promise<number>, willThrow: () => Promise<number>, exercise0Fun: (_0: () => Promise<number>) => Promise<string>, exercise1Fun: (_0: (_0: number) => Promise<number>) => Promise<string>, exercise2Fun: (_0: (_0: (_0: number) => Promise<number>, _1: (_0: number) => Promise<number>) => (_0: number) => Promise<number>) => Promise<string>, exercise3Fun: (_0: (_0: number, _1: number, _2: number) => Promise<number>) => Promise<string>, exercise4Fun: (_0: (_0: string, _1: string, _2: string, _3: string) => Promise<string[]>) => Promise<string>, exercise5Fun: (_0: (_0: string, _1: number, _2: number, _3: string, _4: () => Promise<number>) => Promise<() => Promise<number>>) => Promise<string>, exercise6Fun: (_0: (_0: string, _1: number, _2: number, _3: string, _4: () => Promise<number>, _5: number) => Promise<number>) => Promise<string>, thunkTwiceMakerFun: (_0: () => Promise<void>) => () => Promise<void>)
@@ -3571,6 +3711,17 @@ export declare namespace TestAPI {
     }
 
     /**
+     * <!-- FishyJoes.export(Tree) -->
+     */
+    export class Tree {
+        constructor(value: number, children: Tree[])
+
+        readonly value: number;
+
+        readonly children: Tree[];
+    }
+
+    /**
      * <!-- FishyJoes.export(Tuples) -->
      */
     export type Tuples = never;
@@ -3613,7 +3764,7 @@ export declare namespace TestAPI {
     }
 
     /**
-     * <!-- FishyJoes.export(URLs) -->
+     * <!-- FishyJoes.export(URLs, python: Urls) -->
      */
     export type URLs = never;
     export namespace URLs {

@@ -25,7 +25,7 @@ namespace Cricut.FishyJoesRuntime {
         unsafe delegate CreatedRef DataConstructor(byte* bytes, int length, out CreatedRef exn);
 
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        static extern void Foundation_Data_setup(
+        static extern void FishyJoesCommonRuntime_Data_setup(
             IntPtr envRef,
             DataLengthMethod getLength,
             DataGetBytesMethod bytesMethod,
@@ -36,7 +36,7 @@ namespace Cricut.FishyJoesRuntime {
         delegate CreatedRef URLAbsoluteURIMethod(UnownedRef obj, out CreatedRef exn);
         delegate CreatedRef URLConstructor(ConsumedRef urlString, out CreatedRef exn);
         [DllImport("FishyJoesIotaRuntime", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
-        static extern void Foundation_URL_setup(
+        static extern void FishyJoesCommonRuntime_URL_setup(
             IntPtr envRef,
             URLAbsoluteURIMethod absoluteURIMethod,
             URLConstructor constructor
@@ -61,7 +61,7 @@ namespace Cricut.FishyJoesRuntime {
                     }))
                 );
 
-                Foundation_Data_setup(
+                FishyJoesCommonRuntime_Data_setup(
                     env,
                     bag<DataLengthMethod>((UnownedRef obj, out CreatedRef exn) => Catching(out exn, () => {
                         return obj.Peek<byte[]>().Length;
@@ -81,7 +81,7 @@ namespace Cricut.FishyJoesRuntime {
                     }))
                 );
 
-                Foundation_URL_setup(
+                FishyJoesCommonRuntime_URL_setup(
                     env,
                     bag<URLAbsoluteURIMethod>((UnownedRef obj, out CreatedRef exn) => Catching(out exn, () => {
                         Uri uri = obj.Peek<Uri>();

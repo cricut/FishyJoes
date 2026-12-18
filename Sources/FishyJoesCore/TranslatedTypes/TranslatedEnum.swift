@@ -8,8 +8,10 @@ struct TranslatedEnum: TranslatedType {
     var containedNamedTypes: [TranslatedType] { [self] }
     let kotlinPackage: String?
     let jniType: JNIType
+    let iotaCTypes = IotaCTypes.hostRef
     let cSharpType: CSharpClass.CSType
     let dartType: DartClass.DartType
+    let pythonType: PythonType
     let cases: [Case]
     let documentation: [String]
     let methods: [Method]
@@ -59,7 +61,7 @@ struct TranslatedEnum: TranslatedType {
         self.definingTSNamespace = context.module.name
         self.kotlinName = name
         self.kotlinPackage = context.module.kotlinPackage
-        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName)
+        self.cSharpType = .named(package: context.module.cSharpNamespace, name: exportAnnotation.cSharpName ?? exportAnnotation.name)
         self.dartType = .named(package: context.module.dartNamespace, name: context.dartTranslator.fakeNamespace(name))
         self.cases = type.cases.map { enumCase in
             Case(
@@ -68,7 +70,7 @@ struct TranslatedEnum: TranslatedType {
                 associatedValues: enumCase.associatedValues.enumerated().map {
                     let (index, value) = $0
                     var label: String?
-                    // If externalName is "0" or "1", don't use it
+                    // If externalName is "0", "1", etc., don't use it
                     if let externalName = value.externalName, Int(externalName) == nil {
                         label = externalName
                     }
@@ -81,6 +83,17 @@ struct TranslatedEnum: TranslatedType {
                 }
             )
         }
+        let (pythonNamespace, pythonName) = PythonNamingConventions.splitIntoNamespaces(exportAnnotation.pythonName ?? name)
+        self.pythonType = .init(
+            static: .named(module: context.module.pythonPackageName, namespaces: pythonNamespace, name: pythonName),
+            dynamics: cases.flatMap {
+                $0.pythonType(
+                    inModule: context.module.pythonPackageName,
+                    enumNamespace: pythonNamespace,
+                    enumName: pythonName
+                ).dynamics
+            }
+        )
         self.jniType = .object(context.kotlinTranslator.javaClassName(nodeName, in: context))
         self.documentation = type.documentation
 
@@ -521,8 +534,7 @@ struct TranslatedEnum: TranslatedType {
                     }
                 },
                 fields: fields,
-                methods: methods,
-                conformances: Set(exportedConformances(in: context).map { $0.kotlinType })
+                methods: methods
             ).conforming(to: exportedConformances(in: context), context: context)
         )
 

@@ -1,35 +1,35 @@
 import Foundation
 
 extension AttributedString.CharacterView: IotaReferenceMutator {
-    public typealias Constructor = @convention(c) (_ ptr: UnsafeMutableRawPointer, _ exn: foreignOutExn) -> foreignObject
+    public typealias Constructor = IotaSwiftReferenceConstructor
     fileprivate static var constructor = Env.CallbackMap<Constructor>()
 
-    public static func peekIota(_ value: foreignObject, env: Env) throws -> AttributedString.CharacterView {
+    public static func peekIota(_ value: HostObject, env: Env) throws -> AttributedString.CharacterView {
         try Box<AttributedString.CharacterView>.peekIota(value, env: env).value
     }
 
-    public static func toIota(_ value: AttributedString.CharacterView, env: Env) throws -> foreignObject {
+    public static func toIota(_ value: AttributedString.CharacterView, env: Env) throws -> HostObject {
         let ptr = Box(value).retainedOpaque()
         return try env.check { exn in constructor[env](ptr, exn) }
     }
 }
 
-@_cdecl("Foundation_AttributedString_CharacterView_setup")
+@_cdecl("FishyJoesCommonRuntime_AttributedString_CharacterView_setup")
 public func FishyJoesRuntime_iota_AttributedString_CharacterView_setup(
     envRef: EnvRef,
     constructor: @escaping AttributedString.CharacterView.Constructor,
-    _ exn: foreignOutExn
+    _ exn: OutHostException
 ) {
     let env = Env(envRef)
     if AttributedString.CharacterView.constructor.isInitialized(env) { return }
     AttributedString.CharacterView.constructor[env] = constructor
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_CharacterView_startIndex")
-public func __iota_get_Foundation_AttributedString_CharacterView_startIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_startIndex(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -40,11 +40,11 @@ public func __iota_get_Foundation_AttributedString_CharacterView_startIndex(
     }
 }
 
-@_cdecl("__iota_get_Foundation_AttributedString_CharacterView_endIndex")
-public func __iota_get_Foundation_AttributedString_CharacterView_endIndex(
+@_cdecl("__iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex")
+public func __iota_get_FishyJoesCommonRuntime_AttributedString_CharacterView_endIndex(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
-    _exn: foreignOutExn
+    _iotaThis: HostObject,
+    _exn: OutHostException
 ) -> AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -55,12 +55,12 @@ public func __iota_get_Foundation_AttributedString_CharacterView_endIndex(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_CharacterView_indexBefore")
-public func __iota_Foundation_AttributedString_CharacterView_indexBefore(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore")
+public func __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexBefore(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     i: AttributedString.Index.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -73,12 +73,12 @@ public func __iota_Foundation_AttributedString_CharacterView_indexBefore(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_CharacterView_indexAfter")
-public func __iota_Foundation_AttributedString_CharacterView_indexAfter(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter")
+public func __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_indexAfter(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     i: AttributedString.Index.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> AttributedString.Index.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
@@ -91,12 +91,12 @@ public func __iota_Foundation_AttributedString_CharacterView_indexAfter(
     }
 }
 
-@_cdecl("__iota_Foundation_AttributedString_CharacterView_elementAt")
-public func __iota_Foundation_AttributedString_CharacterView_elementAt(
+@_cdecl("__iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt")
+public func __iota_FishyJoesCommonRuntime_AttributedString_CharacterView_elementAt(
     envRef: EnvRef,
-    _iotaThis: foreignObject,
+    _iotaThis: HostObject,
     index: AttributedString.Index.CType,
-    _exn: foreignOutExn
+    _exn: OutHostException
 ) -> Swift.String.CType {
     let env = Env(envRef)
     return env.catching(to: _exn) {
