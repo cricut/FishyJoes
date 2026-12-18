@@ -502,6 +502,58 @@ export declare namespace TestAPI {
     }
 
     /**
+     * <!-- FishyJoes.export(ClosedEnums) -->
+     */
+    export type ClosedEnums = never;
+    export namespace ClosedEnums {
+        /**
+         * The host closure returns the enum, so a host value crosses into Swift on the way out of the closure.
+         * <!-- FishyJoes.export(callClosure) -->
+         */
+        function callClosure(
+            closure: () => Promise<TestAPI.ClosedMode>
+        ): Promise<string>;
+
+        /**
+         * <!-- FishyJoes.export(takeAsync) -->
+         */
+        function takeAsync(
+            mode: TestAPI.ClosedMode
+        ): Promise<string>;
+
+        /**
+         * <!-- FishyJoes.export(takeHolder) -->
+         */
+        function takeHolder(
+            holder: ClosedModeHolder
+        ): string;
+
+        /**
+         * <!-- FishyJoes.export(takeSync) -->
+         */
+        function takeSync(
+            mode: TestAPI.ClosedMode
+        ): string;
+    }
+
+    /**
+     * A closed enum with no payload. The host sends it into Swift; Swift never sees a case it does not know.
+     * <!-- FishyJoes.export(ClosedMode) -->
+     */
+    export type ClosedMode = "a" | "b";
+    export namespace ClosedMode {
+    }
+
+    /**
+     * <!-- FishyJoes.export(ClosedModeHolder) -->
+     */
+    export class ClosedModeHolder {
+        constructor(mode: TestAPI.ClosedMode)
+
+        mode: TestAPI.ClosedMode;
+    }
+
+    /**
      * <!-- FishyJoes.export(ClosedRanges) -->
      */
     export type ClosedRanges = never;

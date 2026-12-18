@@ -291,6 +291,26 @@ typedef TestAPI_AssociatedDataEnum_extract_simpleEnum = ffi.Void Function(
     OutCreatedRef value,
     OutCreatedRef _exn
 );
+typedef TestAPI_ClosedMode_new_a = CreatedRef Function(
+    OutCreatedRef _exn
+);
+typedef TestAPI_ClosedMode_extract_a = ffi.Void Function(
+    UnownedRef obj,
+    OutCreatedRef _exn
+);
+typedef TestAPI_ClosedMode_new_b = CreatedRef Function(
+    OutCreatedRef _exn
+);
+typedef TestAPI_ClosedMode_extract_b = ffi.Void Function(
+    UnownedRef obj,
+    OutCreatedRef _exn
+);
+typedef _TestAPI_ClosedModeHolderConstructor = CreatedRef Function(
+    ConsumedRef mode,
+    OutCreatedRef exn
+);
+typedef _TestAPI_ClosedModeHolder_modeGetter = CreatedRef Function(UnownedRef obj, OutCreatedRef exn);
+typedef _TestAPI_ClosedModeHolder_modeSetter = ffi.Void Function(UnownedRef obj, ConsumedRef newValue, OutCreatedRef exn);
 typedef _TestAPI_EmptyStructConstructor = CreatedRef Function(
     OutCreatedRef exn
 );
@@ -987,6 +1007,52 @@ final ensureLoaded = (() {
             OutCreatedRef exn
         )
     >('TestAPI_Bytes_setup');
+    final TestAPI_ClosedEnums_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            OutCreatedRef exn
+        )
+    >('TestAPI_ClosedEnums_setup');
+    final TestAPI_ClosedMode_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_new_a>> a_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_extract_a>> a_extractor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_new_b>> b_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_extract_b>> b_extractor,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<EnumDiscriminatorTag>> discriminator,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_new_a>> a_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_extract_a>> a_extractor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_new_b>> b_constructor,
+            ffi.Pointer<ffi.NativeFunction<TestAPI_ClosedMode_extract_b>> b_extractor,
+            OutCreatedRef exn
+        )
+    >('TestAPI_ClosedMode_setup');
+    final TestAPI_ClosedModeHolder_setup = dylib.lookupFunction<
+        ffi.Void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolderConstructor>> constructor,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolder_modeGetter>> get_mode,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolder_modeSetter>> set_mode,
+            OutCreatedRef exn
+        ),
+        void Function(
+            Env env,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolderConstructor>> constructor,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolder_modeGetter>> get_mode,
+            ffi.Pointer<ffi.NativeFunction<_TestAPI_ClosedModeHolder_modeSetter>> set_mode,
+            OutCreatedRef exn
+        )
+    >('TestAPI_ClosedModeHolder_setup');
     final TestAPI_ClosedRanges_setup = dylib.lookupFunction<
         ffi.Void Function(
             Env env,
@@ -1975,6 +2041,54 @@ final ensureLoaded = (() {
             OutCreatedRef _exn
         )
     >("__iota_TestAPI_Bytes_echoData");
+    TestAPI.ClosedEnums.f__iota_TestAPI_ClosedEnums_callClosure = dylib.lookupFunction<
+        CreatedRef Function(
+            Env env,
+            UnownedRef closure,
+            OutCreatedRef _exn
+        ),
+        CreatedRef Function(
+            Env env,
+            UnownedRef closure,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_ClosedEnums_callClosure");
+    TestAPI.ClosedEnums.f__iota_TestAPI_ClosedEnums_takeAsync = dylib.lookupFunction<
+        CreatedRef Function(
+            Env env,
+            UnownedRef mode,
+            OutCreatedRef _exn
+        ),
+        CreatedRef Function(
+            Env env,
+            UnownedRef mode,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_ClosedEnums_takeAsync");
+    TestAPI.ClosedEnums.f__iota_TestAPI_ClosedEnums_takeHolder = dylib.lookupFunction<
+        CreatedRef Function(
+            Env env,
+            UnownedRef holder,
+            OutCreatedRef _exn
+        ),
+        CreatedRef Function(
+            Env env,
+            UnownedRef holder,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_ClosedEnums_takeHolder");
+    TestAPI.ClosedEnums.f__iota_TestAPI_ClosedEnums_takeSync = dylib.lookupFunction<
+        CreatedRef Function(
+            Env env,
+            UnownedRef mode,
+            OutCreatedRef _exn
+        ),
+        CreatedRef Function(
+            Env env,
+            UnownedRef mode,
+            OutCreatedRef _exn
+        )
+    >("__iota_TestAPI_ClosedEnums_takeSync");
     TestAPI.ClosedRanges.f__iota_TestAPI_ClosedRanges_echoDoubleRange = dylib.lookupFunction<
         CreatedRef Function(
             Env env,
@@ -7361,6 +7475,17 @@ final ensureLoaded = (() {
         });
     });
 
+    Loader.shared.once("setup_Function0Converter<FutureConverter<TestAPI.ClosedMode>>", () {
+        // print("setting up () throws -> Future<TestAPI.ClosedMode> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            Loader.shared.FishyJoesCommonRuntime_Function0Converter_setup<Future<TestAPI.ClosedMode>>(
+                Loader.shared.env,
+                "Function0Converter<FutureConverter<TestAPI.ClosedMode>>",
+                exn
+            );
+        });
+    });
+
     Loader.shared.once("setup_Function0Converter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>", () {
         // print("setting up () throws -> Future<Void> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
@@ -7378,6 +7503,16 @@ final ensureLoaded = (() {
             Loader.shared.FishyJoesCommonRuntime_Function0Converter_setup<int>(
                 Loader.shared.env,
                 "Function0Converter<Swift.Int>",
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_AsyncFunction0Converter<TestAPI.ClosedMode>", () {
+        // print("setting up () async throws -> ClosedMode (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            Loader.shared.FishyJoesCommonRuntime_AsyncFunction0Converter_setup(
+                Loader.shared.env,
                 exn
             );
         });
@@ -7546,6 +7681,17 @@ final ensureLoaded = (() {
         });
     });
 
+    Loader.shared.once("setup_FutureConverter<FutureConverter<TestAPI.ClosedMode>>", () {
+        // print("setting up Future<Future<TestAPI.ClosedMode>> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            Loader.shared.FishyJoesCommonRuntime_FutureConverter_setup<Future<TestAPI.ClosedMode>>(
+                Loader.shared.env,
+                "FutureConverter<FutureConverter<TestAPI.ClosedMode>>",
+                exn
+            );
+        });
+    });
+
     Loader.shared.once("setup_FutureConverter<FutureConverter<FishyJoesCommonRuntime.VoidConverter>>", () {
         // print("setting up Future<Future<Void>> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
         utils.check<void>((exn) {
@@ -7640,6 +7786,17 @@ final ensureLoaded = (() {
             Loader.shared.FishyJoesCommonRuntime_FutureConverter_setup<int>(
                 Loader.shared.env,
                 "FutureConverter<Swift.UInt>",
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_FutureConverter<TestAPI.ClosedMode>", () {
+        // print("setting up Future<TestAPI.ClosedMode> (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            Loader.shared.FishyJoesCommonRuntime_FutureConverter_setup<TestAPI.ClosedMode>(
+                Loader.shared.env,
+                "FutureConverter<TestAPI.ClosedMode>",
                 exn
             );
         });
@@ -8934,6 +9091,44 @@ final ensureLoaded = (() {
         utils.check<void>((exn) {
             TestAPI_Bytes_setup(
                 Loader.shared.env,
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_TestAPI.ClosedEnums", () {
+        // print("setting up TestAPI.ClosedEnums (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_ClosedEnums_setup(
+                Loader.shared.env,
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_TestAPI.ClosedMode", () {
+        // print("setting up TestAPI.ClosedMode (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_ClosedMode_setup(
+                Loader.shared.env,
+                ffi.Pointer.fromFunction(TestAPI.ClosedMode.enumDiscriminator, 0),
+                ffi.Pointer.fromFunction(TestAPI.ClosedMode.newA),
+                ffi.Pointer.fromFunction(TestAPI.ClosedMode.extractA),
+                ffi.Pointer.fromFunction(TestAPI.ClosedMode.newB),
+                ffi.Pointer.fromFunction(TestAPI.ClosedMode.extractB),
+                exn
+            );
+        });
+    });
+
+    Loader.shared.once("setup_TestAPI.ClosedModeHolder", () {
+        // print("setting up TestAPI.ClosedModeHolder (env=0x${Loader.shared.env.address.toRadixString(16)})...");
+        utils.check<void>((exn) {
+            TestAPI_ClosedModeHolder_setup(
+                Loader.shared.env,
+                ffi.Pointer.fromFunction(TestAPI.ClosedModeHolder.ffi_constructor),
+                ffi.Pointer.fromFunction(TestAPI.ClosedModeHolder.ffi_get_mode),
+                ffi.Pointer.fromFunction(TestAPI.ClosedModeHolder.ffi_set_mode),
                 exn
             );
         });
