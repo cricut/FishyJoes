@@ -179,6 +179,9 @@ extension CodeGen {
             )
         }
 
+        // Resolve registry dependencies first, so required modules' configs are read from where they were downloaded.
+        packageInfo = try packageInfo.resolvingRegistryDependencies()
+
         dependencyConfigs = [config.module: config]
         for moduleName in config.requiredModules {
             guard let dependencyPath = packageInfo.dependencyMap[moduleName]?.localPath else {
@@ -186,7 +189,6 @@ extension CodeGen {
             }
             dependencyConfigs[moduleName] = try ProjectConfig.readFromFile(basePath: dependencyPath)
         }
-        packageInfo = try packageInfo.resolvingRegistryDependencies()
 
         if wasm {
             platforms.append(.wasm)
