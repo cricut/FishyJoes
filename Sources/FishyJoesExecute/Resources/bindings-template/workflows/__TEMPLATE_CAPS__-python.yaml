@@ -1,15 +1,15 @@
 ---
 # __AUTOGEN_WARNING__
 
-name: "Python"
+name: "__WORKFLOW_NAME_PREFIX__Python"
 
 "on":
   workflow_dispatch:
   label:
     types: [created]
-  pull_request:
+  pull_request:__PULL_REQUEST_PATHS_FILTER__
   release:
-    types: [published]
+    types: [published]__PACKAGE_DEFAULTS__
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}-${{ github.workflow }}
@@ -42,14 +42,14 @@ jobs:
 
           SEMVER_REGEX='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
 
-          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "release"__RELEASE_TAG_PREFIX_SHELL_CONDITION__ ]]; then
               VERSION="$RELEASE_TAG"
           else
               VERSION=${GITHUB_REF#refs/*/}
-          fi
+          fi__STRIP_TAG_PREFIX__
 
           if [[ ! $VERSION =~ $SEMVER_REGEX ]]; then
-              if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+              if [[ "$GITHUB_EVENT_NAME" == "release"__RELEASE_TAG_PREFIX_SHELL_CONDITION__ ]]; then
                   echo "Unsupported release tag '$VERSION'" >&2
                   exit 1
               fi
@@ -120,7 +120,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: python-macos-wheel
-          path: bindings/python/dist/*.whl
+          path: __PACKAGE_DIR__bindings/python/dist/*.whl
           if-no-files-found: error
 
   build-test-python-linux:
@@ -181,7 +181,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: python-ubuntu-wheel
-          path: bindings/python/dist/*.whl
+          path: __PACKAGE_DIR__bindings/python/dist/*.whl
           if-no-files-found: error
 
   build-test-python-windows:
@@ -194,7 +194,7 @@ jobs:
     if: false  # TODO(fishyjoes): fix pytest hangs on windows CI
     steps:
       - name: Configure git and vcpkg
-        shell: pwsh
+        shell: pwsh__WORKING_DIRECTORY_BEFORE_CHECKOUT__
         run: |
           git config --system core.longpaths true
           echo "VCPKG_ROOT=$(Split-Path -Parent $((gcm vcpkg).Path))" >> $env:GITHUB_ENV
@@ -258,7 +258,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: python-windows-wheel
-          path: bindings/python/dist/*.whl
+          path: __PACKAGE_DIR__bindings/python/dist/*.whl
           if-no-files-found: error
 
   python-publish:
@@ -284,7 +284,7 @@ jobs:
           sudo apt-get install -y zsh
 
       - name: Retrieve artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4__DOWNLOAD_ARTIFACTS_PATH__
 
       - name: Install artifacts
         shell: zsh {0}
@@ -299,7 +299,7 @@ jobs:
 
       - name: Publish
         shell: zsh {0}
-        if: github.event_name == 'release'
+        if: github.event_name == 'release'__RELEASE_TAG_PREFIX_CONDITION__
         run: |
           set -euxo pipefail
 
