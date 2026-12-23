@@ -235,10 +235,6 @@ extension CodeGen {
             }
             #endif
 
-            // Locate sources to translate
-            let translateeSources: String
-            translateeSources = "Sources/"
-
             // Locate dependency module configuration files
             let fishyJoesModuleFiles: [String: String] = Dictionary(
                 uniqueKeysWithValues: dependencyBindingsPaths.compactMap {
@@ -469,23 +465,7 @@ extension CodeGen {
                 .run()
             defer { try? FileManager.default.removeItem(atPath: templatePath) }
 
-            try sourceryCommand(
-                [
-                    quiet ? "-q" : nil,
-                    "--disableCache",
-                    "--parseDocumentation",
-                    "--sources", translateeSources,
-                    "--templates", templatePath,
-                    "--output", ".build/sourcery-dump/"
-                ].compactMap { $0 } + config.excludeSources.flatMap { exclude in
-                    var basePath = translateeSources
-                    if !basePath.hasSuffix("/") {
-                        basePath += "/"
-                    }
-                    let path = basePath + exclude
-                    return ["--exclude-sources", path]
-                }
-            ).run()
+            try sourceryCommand(sourceryDumpArguments(templatePath: templatePath)).run()
 
             // Read the sourcery dump, and do type-directed code generation
             let sourceryDump = try cmd("cat")
@@ -597,5 +577,32 @@ extension CodeGen {
 
     func markPhase(_ name: String) {
         Log.info("Phase \(name)")
+    }
+}
+
+extension CodeGen {
+    /// The arguments of the Sourcery run that dumps the types of the package's sources to `.build/sourcery-dump/`.
+    func sourceryDumpArguments(templatePath: String) -> [String] {
+        // The sources to translate
+        let translateeSources = "Sources/"
+
+        return [
+            quiet ? "-q" : nil,
+            "--disableCache",
+            "--parseDocumentation",
+            "--sources", translateeSources,
+            "--templates", templatePath,
+            "--output", ".build/sourcery-dump/"
+        ].compactMap { $0 } + config.additionalSources.flatMap { sources in
+            // The sources of targets outside Sources/, e.g. a package sharing its sources with another one.
+            ["--sources", sources]
+        } + config.excludeSources.flatMap { exclude in
+            var basePath = translateeSources
+            if !basePath.hasSuffix("/") {
+                basePath += "/"
+            }
+            let path = basePath + exclude
+            return ["--exclude-sources", path]
+        }
     }
 }
