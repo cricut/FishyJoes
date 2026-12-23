@@ -1,0 +1,9 @@
+---
+# A package in a subdirectory of a repository publishing several packages. integration-tests/Monorepo stands for the
+# repository root, where the package's workflows are installed as Shapes-GENERATED-*.yaml.
+module: Shapes
+publishRepository: github.com/cricut/FishyJoes
+packagePath: Packages/Shapes
+tagPrefix: shapes/
+CIPreCheckoutHook: |
+  echo "PRE CHECKOUT hook"

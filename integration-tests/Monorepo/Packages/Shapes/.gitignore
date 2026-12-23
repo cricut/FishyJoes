@@ -1,0 +1,11 @@
+# The fixture checks the layout of a package in a multi-package repository, not translation, which TestAPI covers:
+# only its sources, tests and workflows are committed.
+.build
+Package.resolved
+/bindings/*/generated/
+/bindings/ts/tests/generated/
+/bindings/ts/tests/package.json
+/bindings/ts/tests/node_modules/
+/bindings/ts/packed-npm-packages/
+/bindings/packed-npm-packages/
+/bindings/dart/.dart_tool/
