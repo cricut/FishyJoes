@@ -179,6 +179,9 @@ extension CodeGen {
             )
         }
 
+        // Resolve registry dependencies first, so required modules' configs are read from where they were downloaded.
+        packageInfo = try packageInfo.resolvingRegistryDependencies()
+
         dependencyConfigs = [config.module: config]
         for moduleName in config.requiredModules {
             guard let dependencyPath = packageInfo.dependencyMap[moduleName]?.localPath else {
@@ -301,6 +304,7 @@ extension CodeGen {
             fragment.outputBlock(#"enum Dependency: Codable {"#) {
                 fragment.output(#"case local(path: String)"#)
                 fragment.output(#"case remote(url: String, _ refSpec: RefSpec)"#)
+                fragment.output(#"case registry(id: String, lowerBound: String, upperBound: String)"#)
                 fragment.outputBlock(#"enum RefSpec: Codable {"#) {
                     fragment.output(#"case branch(name: String)"#)
                     fragment.output(#"case revision(name: String)"#)
@@ -327,8 +331,22 @@ extension CodeGen {
                         fragment.dedentedOutput(#"case let .remote(url, .range(lowerBound, upperBound)):"#)
                         fragment.output(#"if bindings { fatalError("not supported") }"#)
                         fragment.output(#"return .package(url: url, Version(lowerBound)!..<Version(upperBound)!)"#)
+                        fragment.dedentedOutput(#"case let .registry(id, lowerBound, upperBound):"#)
+                        fragment.output(#"if bindings { fatalError("not supported") }"#)
+                        fragment.output(#"return .package(id: id, Version(lowerBound)!..<Version(upperBound)!)"#)
                     }
                 }
+            }
+            fragment.blankLine()
+
+            // Products of a registry package have to be referred to by its registry identity. This includes the product of
+            // the module itself, its bindings are built from a registry release when a dependent module is built.
+            fragment.outputBlock(#"func productPackage(_ name: String) -> String {"#) {
+                fragment.output(#"guard let versionSpec = env["FISHYJOES_DEPENDENCY_\(name)"] else { return name }"#)
+                fragment.outputBlock(#"if case let .registry(id, _, _) = try! JSONDecoder().decode(Dependency.self, from: versionSpec.data(using: .utf8)!) {"#) {
+                    fragment.output(#"return id"#)
+                }
+                fragment.output(#"return name"#)
             }
             fragment.blankLine()
 
@@ -359,9 +377,9 @@ extension CodeGen {
                         fragment.output(#"name: "\#(config.module)_CommonInterface","#)
                         fragment.outputBlock(#"dependencies: ["#, closeWith: "],") {
                             for module in config.requiredModules {
-                                fragment.output(#".product(name: "\#(module)", package: "\#(module)"),"#)
+                                fragment.output(#".product(name: "\#(module)", package: productPackage("\#(module)")),"#)
                             }
-                            fragment.output(#".product(name: "\#(config.module)", package: "\#(config.module)"),"#)
+                            fragment.output(#".product(name: "\#(config.module)", package: productPackage("\#(config.module)")),"#)
                         }
                         fragment.output(#"path: "Sources/CommonInterface","#)
                         fragment.output(#"swiftSettings: strictConcurrencyFlags"#)
@@ -371,7 +389,7 @@ extension CodeGen {
                         fragment.outputBlock(#"dependencies: ["#, closeWith: "],") {
                             targetDeps("node")
                             fragment.output(#".target(name: "\#(config.module)_CommonInterface"),"#)
-                            fragment.output(#".product(name: "\#(config.module)", package: "\#(config.module)"),"#)
+                            fragment.output(#".product(name: "\#(config.module)", package: productPackage("\#(config.module)")),"#)
                             fragment.output(#".product(name: "FishyJoesNodeRuntime", package: "FishyJoes"),"#)
                         }
                         fragment.output(#"path: "Sources/NodeInterface","#)
@@ -401,7 +419,7 @@ extension CodeGen {
                             fragment.outputBlock(#"dependencies: ["#, closeWith: "],") {
                                 targetDeps("java")
                                 fragment.output(#".target(name: "\#(config.module)_CommonInterface"),"#)
-                                fragment.output(#".product(name: "\#(config.module)", package: "\#(config.module)"),"#)
+                                fragment.output(#".product(name: "\#(config.module)", package: productPackage("\#(config.module)")),"#)
                                 fragment.output(#".product(name: "FishyJoesJavaRuntime", package: "FishyJoes"),"#)
                             }
                             fragment.output(#"path: "Sources/JavaInterface","#)
@@ -420,7 +438,7 @@ extension CodeGen {
                             fragment.outputBlock(#"dependencies: ["#, closeWith: "],") {
                                 targetDeps("iota")
                                 fragment.output(#".target(name: "\#(config.module)_CommonInterface"),"#)
-                                fragment.output(#".product(name: "\#(config.module)", package: "\#(config.module)"),"#)
+                                fragment.output(#".product(name: "\#(config.module)", package: productPackage("\#(config.module)")),"#)
                                 fragment.output(#".product(name: "FishyJoesIotaRuntime", package: "FishyJoes"),"#)
                             }
                             fragment.output(#"path: "Sources/IotaInterface","#)

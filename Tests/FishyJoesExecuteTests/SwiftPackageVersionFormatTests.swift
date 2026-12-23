@@ -183,6 +183,31 @@ class SwiftPackageVersionFormatTests: XCTestCase {
         XCTAssertEqual(range.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=1.0.0,<2.0.0")
     }
 
+    func testVersionFormatPythonRequirementOfRegistryAndSiblingDependencies() {
+        let registry = SwiftPackage.Dependency.registry(
+            identity: "cricut.Core",
+            requirement: .upToNextMinor(baseVersion: SemanticVersion(major: 0, minor: 5, patch: 7)),
+            path: nil
+        )
+        let sibling = SwiftPackage.Dependency.sibling(
+            identity: "core",
+            path: "/repo/Packages/Core",
+            published: .init(
+                repository: testURL,
+                packagePath: "Packages/Core",
+                tagPrefix: "core/",
+                requirement: .exact(version: SemanticVersion(major: 0, minor: 5, patch: 7))
+            )
+        )
+
+        XCTAssertEqual(registry.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==0.5.7")
+        XCTAssertEqual(registry.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: true), ">=0.5.7,<0.6.0")
+        XCTAssertEqual(sibling.versionInPythonRequirementFormat(relativeTo: nil, flexibleVersions: false), "==0.5.7")
+        // Both resolve from the package index, not from a local path.
+        XCTAssertNil(registry.pythonUVSource(relativeTo: nil, flexibleVersions: false))
+        XCTAssertNil(sibling.pythonUVSource(relativeTo: nil, flexibleVersions: false))
+    }
+
     func testTagPatternAndVersionConstraint() throws {
         let upToNextMajor = SwiftPackage.Dependency.sourceControl(
             identity: "test",
